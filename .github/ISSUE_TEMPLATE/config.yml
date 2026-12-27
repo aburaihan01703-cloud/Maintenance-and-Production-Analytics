@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+# Optional: add contact links once the repository URL and security contact are known.
+# contact_links:
+#   - name: Maintenance plan & runbooks
+#     url: https://github.com/OWNER/REPO/blob/main/maintenance/README.md
+#     about: Read the maintenance plan, schedule and breakdown runbook first.

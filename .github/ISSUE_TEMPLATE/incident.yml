@@ -1,0 +1,100 @@
+name: Incident / breakdown report
+description: Report a dashboard outage, degradation, wrong data, security concern or backup failure.
+title: "[Incident] "
+labels:
+  - incident
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Safety first:** these dashboards are not safety systems. If data looks wrong or is unavailable, tell the shift lead and use the machine HMI/local panel.
+        Follow `maintenance/BREAKDOWN_RUNBOOK.md`. For SEV1/SEV2, also call the Web Maintainer and System Owner.
+        For a suspected security breach, do not paste exploit details or secrets here — notify IT/Security privately first.
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: See maintenance/SLA table in the plan (SEV1 = critical, SEV4 = low).
+      options:
+        - SEV1 — Critical
+        - SEV2 — High
+        - SEV3 — Medium
+        - SEV4 — Low
+      default: 1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: app
+    attributes:
+      label: Affected service
+      options:
+        - IMM-01 dashboard
+        - OEE monitor
+        - Both apps
+        - PLC / S7-1200 network link
+        - Host PC / OS
+        - GitHub / CI / access
+        - Backup / restore
+        - Network / firewall / proxy
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: input
+    id: detected
+    attributes:
+      label: Detected at
+      description: Local plant time and how it was detected (daily check, operator report, alert, CI).
+      placeholder: "YYYY-MM-DD HH:MM — detected by ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and symptoms
+      description: What is broken, who is affected, exact error text and what still works. Do not include secrets or real PLC passwords.
+      placeholder: |
+        Example: IMM-01 shows PLC OFFLINE; /api/health returns connected=false; OEE monitor is unaffected.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Current status
+      options:
+        - Investigating
+        - Identified
+        - Mitigating / workaround in place
+        - Monitoring
+        - Resolved
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: actions
+    attributes:
+      label: Actions taken and workaround
+      description: Include commands, logs or screenshots (redact secrets). State whether operators are using the machine HMI.
+      placeholder: |
+        1. Confirmed ...
+        2. Workaround ...
+        3. Still needed ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmations
+      options:
+        - label: Operators have been told to use the machine HMI/local panel if dashboard data is doubtful.
+          required: true
+        - label: No secrets, tokens, .env values or data/settings.json contents are included in this issue.
+          required: true
+        - label: I understand a post-incident review is required for SEV1/SEV2 within 5/10 business days.
+        - label: A follow-up maintenance or security issue was opened if the fix is temporary.

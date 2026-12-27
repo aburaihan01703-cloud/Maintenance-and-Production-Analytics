@@ -1,0 +1,37 @@
+{
+  "name": "injection-molding-iot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IMM-01 single-wire injection molding IoT dashboard for Delta DVP-10SX - one input X0, 01 pulse per part, read-only Modbus RTU/TCP HMI, simulator and WPLSoft 2.53 ladder program.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "build:plc": "node plc/build-dvp.js"
+  },
+  "keywords": [
+    "injection-molding",
+    "delta",
+    "dvp-10sx",
+    "dvp",
+    "wplsoft",
+    "modbus",
+    "modbus-rtu",
+    "plc",
+    "iot",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "serialport": "^13.0.0",
+    "ws": "^8.23.4"
+  }
+}

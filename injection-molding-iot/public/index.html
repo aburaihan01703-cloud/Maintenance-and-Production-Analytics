@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IMM-01 · Injection Molding IoT Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1726'/%3E%3Cpath d='M6 22V10h6l4 7 4-7h6v12h-4v-6l-4 7h-4l-4-7v6z' fill='%232fd4ff'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect x="1" y="1" width="38" height="38" rx="9" fill="#0f1c30" stroke="#24395a" />
+            <rect x="7" y="14" width="10" height="12" rx="2" fill="#2fd4ff" />
+            <rect x="19" y="16" width="7" height="8" rx="1.5" fill="#ff8a3d" />
+            <rect x="28" y="12" width="5" height="16" rx="1.5" fill="#8ba0bd" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">IMM-01 <span>· Injection Molding IoT</span></div>
+          <div class="brand-sub" id="sourceInfo">Delta DVP-10SX · X0 only · 01 machine / 01 wire / 01 pulse per part</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="conn-pill neutral" id="connPill" title="Connection status">
+          <span class="dot"></span><span id="connText">Connecting…</span>
+        </div>
+        <div class="clock" id="clock">--:--:--</div>
+        <a class="btn ghost" href="/ladder.html" title="DVP-10SX ladder logic (WPLSoft 2.53)">Ladder Logic</a>
+        <button class="btn ghost" id="settingsBtn" type="button" title="Connection settings">⚙ Connection</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Machine state strip -->
+      <section class="panel state-strip">
+        <div class="state-row">
+          <div class="state-main">
+            <span class="state-label">Machine State</span>
+            <span class="state-chip state-0" id="stateChip">—</span>
+          </div>
+          <ol class="phase-steps" id="phaseSteps" aria-label="Machine states"></ol>
+        </div>
+        <div class="flags" id="flags" aria-label="Status flags"></div>
+      </section>
+
+      <!-- KPI tiles -->
+      <section class="kpis" id="kpis" aria-label="Key performance indicators"></section>
+
+      <!-- Mimic + gauges -->
+      <section class="grid-main">
+        <div class="panel mimic-panel">
+          <div class="panel-head">
+            <h2>Machine Mimic</h2>
+            <span class="hint">Schematic · X0 pulse counter only</span>
+          </div>
+          <svg id="mimic" viewBox="0 0 720 360" role="img" aria-label="Injection molding machine mimic">
+            <defs>
+              <linearGradient id="meltGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff9a3d" />
+                <stop offset="0.55" stop-color="#d96a22" />
+                <stop offset="1" stop-color="#8f451a" />
+              </linearGradient>
+              <linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c3d3e8" />
+                <stop offset="0.5" stop-color="#8ea4c2" />
+                <stop offset="1" stop-color="#68809f" />
+              </linearGradient>
+              <radialGradient id="glowGrad" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffd36b" />
+                <stop offset="0.45" stop-color="#ff8a3d" stop-opacity="0.85" />
+                <stop offset="1" stop-color="#ff8a3d" stop-opacity="0" />
+              </radialGradient>
+              <clipPath id="barrelClip"><rect x="339" y="153" width="245" height="54" rx="7" /></clipPath>
+            </defs>
+
+            <!-- bed -->
+            <rect x="16" y="292" width="688" height="16" rx="4" fill="#16233a" stroke="#22344f" />
+            <rect x="40" y="308" width="60" height="10" rx="3" fill="#101a2c" />
+            <rect x="600" y="308" width="60" height="10" rx="3" fill="#101a2c" />
+
+            <!-- tie bars -->
+            <line x1="52" y1="124" x2="252" y2="124" stroke="#2b3f5c" stroke-width="6" stroke-linecap="round" />
+            <line x1="52" y1="240" x2="252" y2="240" stroke="#2b3f5c" stroke-width="6" stroke-linecap="round" />
+
+            <!-- clamp cylinder -->
+            <rect x="24" y="146" width="74" height="68" rx="8" fill="#1b2b44" stroke="#2c4263" stroke-width="2" />
+            <line x1="40" y1="156" x2="40" y2="204" stroke="#2c4263" stroke-width="2" />
+            <line x1="50" y1="156" x2="50" y2="204" stroke="#2c4263" stroke-width="2" />
+            <!-- piston rod -->
+            <line x1="98" y1="180" x2="176" y2="180" stroke="#5c7090" stroke-width="9" stroke-linecap="round" />
+            <line x1="98" y1="180" x2="176" y2="180" stroke="#8397b5" stroke-width="3" stroke-linecap="round" />
+
+            <!-- fixed platen + fixed mold half -->
+            <rect x="252" y="104" width="20" height="156" rx="3" fill="#243654" stroke="#355078" stroke-width="2" />
+            <rect x="214" y="126" width="38" height="112" rx="3" fill="#2f4766" stroke="#42618a" stroke-width="2" />
+            <rect x="243" y="174" width="9" height="12" fill="#16233a" />
+            <line x1="222" y1="150" x2="244" y2="150" stroke="#42618a" stroke-width="1.5" opacity="0.7" />
+            <line x1="222" y1="214" x2="244" y2="214" stroke="#42618a" stroke-width="1.5" opacity="0.7" />
+
+            <!-- moving mold + moving platen (closed position; JS slides this group) -->
+            <g id="movingMold">
+              <rect x="154" y="104" width="22" height="156" rx="3" fill="#243654" stroke="#355078" stroke-width="2" />
+              <rect x="176" y="126" width="38" height="112" rx="3" fill="#33507a" stroke="#4a6e9d" stroke-width="2" />
+              <line x1="184" y1="150" x2="206" y2="150" stroke="#4a6e9d" stroke-width="1.5" opacity="0.7" />
+              <line x1="184" y1="214" x2="206" y2="214" stroke="#4a6e9d" stroke-width="1.5" opacity="0.7" />
+              <rect x="186" y="168" width="20" height="24" rx="2" fill="#22344f" stroke="#4a6e9d" />
+            </g>
+
+            <!-- nozzle + glow -->
+            <path d="M 338 168 L 300 174 L 276 177 L 276 187 L 300 190 L 338 196 Z" fill="#3a4f6e" stroke="#54708f" stroke-width="1.5" />
+            <circle id="nozzleGlow" cx="272" cy="182" r="13" fill="url(#glowGrad)" opacity="0" />
+
+            <!-- barrel -->
+            <rect x="336" y="148" width="250" height="64" rx="10" fill="#1b2b44" stroke="#355078" stroke-width="2" />
+            <rect x="339" y="153" width="245" height="54" rx="7" fill="url(#meltGrad)" />
+            <g fill="#ff8a3d" opacity="0.6">
+              <rect x="364" y="143" width="26" height="5" rx="2" />
+              <rect x="406" y="143" width="26" height="5" rx="2" />
+              <rect x="448" y="143" width="26" height="5" rx="2" />
+              <rect x="490" y="143" width="26" height="5" rx="2" />
+            </g>
+
+            <g clip-path="url(#barrelClip)">
+              <g id="screwAssembly">
+                <polygon points="340,182 354,166 354,198" fill="url(#steelGrad)" />
+                <rect x="354" y="168" width="270" height="26" fill="url(#steelGrad)" />
+                <g id="screwSpin" stroke="#30465f" stroke-width="4" opacity="0.85"></g>
+              </g>
+            </g>
+
+            <!-- hopper -->
+            <path d="M 500 146 L 520 82 L 590 82 L 574 146 Z" fill="#182740" stroke="#355078" stroke-width="2" />
+            <g fill="#ffb020" opacity="0.75">
+              <circle cx="536" cy="102" r="4" />
+              <circle cx="552" cy="98" r="4" />
+              <circle cx="568" cy="104" r="4" />
+              <circle cx="544" cy="118" r="4" />
+              <circle cx="562" cy="120" r="4" />
+              <circle cx="552" cy="134" r="4" />
+            </g>
+
+            <!-- drive unit -->
+            <rect x="590" y="150" width="98" height="60" rx="8" fill="#182740" stroke="#2c4263" stroke-width="2" />
+            <circle cx="639" cy="180" r="20" fill="none" stroke="#355078" stroke-width="2.5" />
+            <g id="driveRotor">
+              <circle cx="639" cy="180" r="6" fill="#54708f" />
+              <line x1="639" y1="163" x2="639" y2="172" stroke="#54708f" stroke-width="3" stroke-linecap="round" />
+              <line x1="655" y1="189" x2="647" y2="185" stroke="#54708f" stroke-width="3" stroke-linecap="round" />
+              <line x1="625" y1="189" x2="632" y2="185" stroke="#54708f" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <!-- section labels -->
+            <text class="mimic-label" x="61" y="96" text-anchor="middle">CLAMP UNIT</text>
+            <text class="mimic-label" x="205" y="96" text-anchor="middle">MOLD</text>
+            <text class="mimic-label" x="548" y="70" text-anchor="middle">HOPPER</text>
+            <text class="mimic-label" x="500" y="236" text-anchor="middle">BARREL / SCREW</text>
+            <text class="mimic-label" x="639" y="236" text-anchor="middle">DRIVE</text>
+
+            <!-- value callouts -->
+            <g>
+              <text class="mimic-label" x="24" y="24">LIVE CYCLE TIMER</text>
+              <text class="mimic-value" x="24" y="46"><tspan id="mimCycleTime">—</tspan><tspan class="mimic-unit" dx="4">s</tspan></text>
+            </g>
+            <g text-anchor="end">
+              <text class="mimic-label" x="696" y="24">LAST CYCLE TIME</text>
+              <text class="mimic-value" x="696" y="46"><tspan id="mimLastCycle">—</tspan><tspan class="mimic-unit" dx="4">s</tspan></text>
+            </g>
+            <g>
+              <text class="mimic-label" x="24" y="332">AVG CYCLE TIME</text>
+              <text class="mimic-value" x="24" y="352"><tspan id="mimAvgCycle">—</tspan><tspan class="mimic-unit" dx="4">s</tspan></text>
+            </g>
+            <g text-anchor="end">
+              <text class="mimic-label" x="696" y="332">TOTAL PARTS</text>
+              <text class="mimic-value" x="696" y="352"><tspan id="mimTotalParts">—</tspan><tspan class="mimic-unit" dx="4">pcs</tspan></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel gauges-panel">
+          <div class="panel-head">
+            <h2>Process Gauges</h2>
+          </div>
+          <div class="gauges" id="gauges"></div>
+        </div>
+      </section>
+
+      <!-- Trends + temperatures -->
+      <section class="grid-secondary">
+        <div class="panel trend-panel">
+          <div class="panel-head wrap">
+            <h2>Trends</h2>
+            <div class="trend-controls">
+              <div class="seg" id="trendMetric" role="tablist" aria-label="Trend signal"></div>
+              <div class="seg" id="trendRange" role="tablist" aria-label="Time range"></div>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="trendCanvas"></canvas></div>
+          <div class="legend" id="trendLegend"></div>
+        </div>
+
+        <div class="panel temp-panel">
+          <div class="panel-head">
+            <h2>Cycle Timing &amp; Alarm Limits</h2>
+            <span class="hint">High cycle 18.00 s · pulse stall 20.00 s</span>
+          </div>
+          <div class="temps" id="temps"></div>
+        </div>
+      </section>
+
+      <!-- Alarms + signals -->
+      <section class="grid-secondary">
+        <div class="panel alarm-panel">
+          <div class="panel-head">
+            <h2>Alarms</h2>
+            <span class="badge ok" id="activeAlarmCount">0 active</span>
+          </div>
+          <div class="alarm-active" id="alarmActive"></div>
+          <div class="subhead">Recent history</div>
+          <div class="alarm-history" id="alarmHistory"></div>
+        </div>
+
+        <div class="panel signals-panel">
+          <div class="panel-head">
+            <h2>PLC Signals · Modbus</h2>
+            <input id="signalSearch" type="search" placeholder="Filter signals…" autocomplete="off" />
+          </div>
+          <div class="table-wrap">
+            <table class="signals-table">
+              <thead>
+                <tr>
+                  <th>Signal</th>
+                  <th>Address</th>
+                  <th class="num">Value</th>
+                  <th>Unit</th>
+                  <th>Quality</th>
+                </tr>
+              </thead>
+              <tbody id="signalsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footerInfo">Connecting to server…</span>
+    </footer>
+
+    <!-- Connection settings -->
+    <dialog id="settingsDialog" class="dialog">
+      <form id="settingsForm" method="dialog">
+        <div class="dialog-head">
+          <h3>Connection Settings</h3>
+          <button type="button" class="icon-btn" id="settingsClose" aria-label="Close">✕</button>
+        </div>
+
+        <label class="field">
+          <span>Data source</span>
+          <select id="setMode" name="mode">
+            <option value="sim">Simulation (built-in DVP-10SX profile · X0 only)</option>
+            <option value="plc">Delta DVP-10SX PLC (live, read-only)</option>
+          </select>
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Transport (PLC mode)</span>
+            <select id="setTransport" name="transport">
+              <option value="serial">Serial · Modbus RTU</option>
+              <option value="tcp">TCP · Modbus TCP gateway</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Slave ID (PLC station = 1)</span>
+            <input id="setSlaveId" name="slaveId" type="number" min="1" max="247" step="1" />
+          </label>
+          <label class="field">
+            <span>Poll interval (ms)</span>
+            <input id="setPollMs" name="pollMs" type="number" min="200" max="10000" step="50" />
+          </label>
+        </div>
+
+        <div class="field-grid" id="serialFields">
+          <label class="field">
+            <span>Serial port</span>
+            <input id="setSerialPort" name="serialPort" type="text" placeholder="COM3" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Baud rate</span>
+            <select id="setBaud" name="baud">
+              <option value="1200">1200</option>
+              <option value="2400">2400</option>
+              <option value="4800">4800</option>
+              <option value="9600">9600</option>
+              <option value="19200">19200</option>
+              <option value="38400">38400</option>
+              <option value="57600">57600</option>
+              <option value="115200">115200</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Data bits</span>
+            <select id="setDataBits" name="dataBits">
+              <option value="8">8</option>
+              <option value="7">7</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Parity</span>
+            <select id="setParity" name="parity">
+              <option value="none">None</option>
+              <option value="even">Even</option>
+              <option value="odd">Odd</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Stop bits</span>
+            <select id="setStopBits" name="stopBits">
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-grid" id="tcpFields">
+          <label class="field">
+            <span>Gateway IP address / hostname</span>
+            <input id="setHost" name="host" type="text" placeholder="192.168.1.100" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Gateway TCP port</span>
+            <input id="setPort" name="port" type="number" min="1" max="65535" step="1" />
+          </label>
+        </div>
+
+        <p class="dialog-note">
+          The WPLSoft ladder uses <b>one wire only: X0 = 01 pulse per part</b>, sets COM2 (RS-485) to
+          <code>9600 8N1, Modbus RTU, station 1</code>, and publishes everything in <code>D2000–D2009</code>.
+          For TCP mode connect through a serial device server using <em>Modbus TCP</em> mode.
+          The dashboard reads <code>D2000–D2009</code> and <code>X0</code> only — it never writes to the PLC.
+        </p>
+
+        <div class="form-error" id="settingsError" role="alert"></div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="settingsCancel">Cancel</button>
+          <button type="submit" class="btn primary" id="settingsSave">Save &amp; Apply</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

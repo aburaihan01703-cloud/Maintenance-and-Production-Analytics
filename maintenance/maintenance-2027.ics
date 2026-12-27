@@ -1,0 +1,1643 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GitHub Web Maintenance Pack//IMM-01 and OEE//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Web Maintenance 2027 (IMM-01 & OEE)
+X-WR-CALDESC:Preventive maintenance windows in LOCAL PLANT TIME. Daily chec
+ ks are routine and not shown as events. Generated from maintenance/data/pl
+ an-data.mjs.
+BEGIN:VEVENT
+UID:pm-2027-w-2027-01-04@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270104T080000
+DTEND:20270104T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-01-05@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270105T100000
+DTEND:20270105T130000
+SUMMARY:[PM] Monthly web maintenance (January)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (January)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-01-11@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270111T080000
+DTEND:20270111T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-q-2027-01-12@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270112T090000
+DTEND:20270112T170000
+SUMMARY:[PM] Quarterly maintenance & service review (Q1)
+DESCRIPTION:Cadence: Quarterly\nTasks: PM-Q-01 PM-Q-02 PM-Q-03 PM-Q-04 PM-Q
+ -05 PM-Q-06 PM-Q-07\nLead roles: WM\, GA\, IS\, SO\nPlanned effort: 435 mi
+ n\nWindow: Second Tuesday of January\, April\, July and October\, 09:00–
+ 17:00 local\nDo not interrupt active production without approval. Times ar
+ e local plant time.\nDR drill\, access review\, rollback rehearsal and qua
+ rterly service review. Book staging/spare host and reviewers in advance.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,QUARTERLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Quarterly maintena
+ nce & service review (Q1)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-01-18@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270118T080000
+DTEND:20270118T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-01-25@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270125T080000
+DTEND:20270125T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-02-01@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270201T080000
+DTEND:20270201T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-02-02@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270202T100000
+DTEND:20270202T130000
+SUMMARY:[PM] Monthly web maintenance (February)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (February)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-02-08@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270208T080000
+DTEND:20270208T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-s-2027-02-10@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270210T090000
+DTEND:20270210T160000
+SUMMARY:[PM] Semiannual lifecycle\, tabletop & training (February)
+DESCRIPTION:Cadence: Semiannual\nTasks: PM-S-01 PM-S-02 PM-S-03\nLead roles
+ : WM\, SO\nPlanned effort: 420 min\nWindow: Second Wednesday of February a
+ nd August\, 09:00–16:00 local\nDo not interrupt active production withou
+ t approval. Times are local plant time.\nPlatform lifecycle review\, incid
+ ent tabletop exercise\, documentation and cross-training refresh.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,SEMIANNUAL
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Semiannual lifecyc
+ le\, tabletop & training (February)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-02-15@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270215T080000
+DTEND:20270215T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-02-22@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270222T080000
+DTEND:20270222T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-03-01@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270301T080000
+DTEND:20270301T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-03-02@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270302T100000
+DTEND:20270302T130000
+SUMMARY:[PM] Monthly web maintenance (March)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (March)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-03-08@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270308T080000
+DTEND:20270308T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-03-15@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270315T080000
+DTEND:20270315T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-03-22@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270322T080000
+DTEND:20270322T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-03-29@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270329T080000
+DTEND:20270329T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-04-05@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270405T080000
+DTEND:20270405T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-04-06@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270406T100000
+DTEND:20270406T130000
+SUMMARY:[PM] Monthly web maintenance (April)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (April)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-04-12@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270412T080000
+DTEND:20270412T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-q-2027-04-13@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270413T090000
+DTEND:20270413T170000
+SUMMARY:[PM] Quarterly maintenance & service review (Q2)
+DESCRIPTION:Cadence: Quarterly\nTasks: PM-Q-01 PM-Q-02 PM-Q-03 PM-Q-04 PM-Q
+ -05 PM-Q-06 PM-Q-07\nLead roles: WM\, GA\, IS\, SO\nPlanned effort: 435 mi
+ n\nWindow: Second Tuesday of January\, April\, July and October\, 09:00–
+ 17:00 local\nDo not interrupt active production without approval. Times ar
+ e local plant time.\nDR drill\, access review\, rollback rehearsal and qua
+ rterly service review. Book staging/spare host and reviewers in advance.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,QUARTERLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Quarterly maintena
+ nce & service review (Q2)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-04-19@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270419T080000
+DTEND:20270419T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-04-26@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270426T080000
+DTEND:20270426T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-05-03@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270503T080000
+DTEND:20270503T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-05-04@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270504T100000
+DTEND:20270504T130000
+SUMMARY:[PM] Monthly web maintenance (May)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (May)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-05-10@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270510T080000
+DTEND:20270510T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-05-17@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270517T080000
+DTEND:20270517T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-05-24@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270524T080000
+DTEND:20270524T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-05-31@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270531T080000
+DTEND:20270531T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-06-01@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270601T100000
+DTEND:20270601T130000
+SUMMARY:[PM] Monthly web maintenance (June)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (June)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-06-07@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270607T080000
+DTEND:20270607T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-06-14@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270614T080000
+DTEND:20270614T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-06-21@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270621T080000
+DTEND:20270621T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-06-28@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270628T080000
+DTEND:20270628T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-07-05@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270705T080000
+DTEND:20270705T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-07-06@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270706T100000
+DTEND:20270706T130000
+SUMMARY:[PM] Monthly web maintenance (July)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (July)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-07-12@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270712T080000
+DTEND:20270712T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-q-2027-07-13@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270713T090000
+DTEND:20270713T170000
+SUMMARY:[PM] Quarterly maintenance & service review (Q3)
+DESCRIPTION:Cadence: Quarterly\nTasks: PM-Q-01 PM-Q-02 PM-Q-03 PM-Q-04 PM-Q
+ -05 PM-Q-06 PM-Q-07\nLead roles: WM\, GA\, IS\, SO\nPlanned effort: 435 mi
+ n\nWindow: Second Tuesday of January\, April\, July and October\, 09:00–
+ 17:00 local\nDo not interrupt active production without approval. Times ar
+ e local plant time.\nDR drill\, access review\, rollback rehearsal and qua
+ rterly service review. Book staging/spare host and reviewers in advance.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,QUARTERLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Quarterly maintena
+ nce & service review (Q3)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-07-19@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270719T080000
+DTEND:20270719T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-07-26@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270726T080000
+DTEND:20270726T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-08-02@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270802T080000
+DTEND:20270802T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-08-03@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270803T100000
+DTEND:20270803T130000
+SUMMARY:[PM] Monthly web maintenance (August)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (August)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-08-09@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270809T080000
+DTEND:20270809T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-s-2027-08-11@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270811T090000
+DTEND:20270811T160000
+SUMMARY:[PM] Semiannual lifecycle\, tabletop & training (August)
+DESCRIPTION:Cadence: Semiannual\nTasks: PM-S-01 PM-S-02 PM-S-03\nLead roles
+ : WM\, SO\nPlanned effort: 420 min\nWindow: Second Wednesday of February a
+ nd August\, 09:00–16:00 local\nDo not interrupt active production withou
+ t approval. Times are local plant time.\nPlatform lifecycle review\, incid
+ ent tabletop exercise\, documentation and cross-training refresh.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,SEMIANNUAL
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Semiannual lifecyc
+ le\, tabletop & training (August)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-08-16@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270816T080000
+DTEND:20270816T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-08-23@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270823T080000
+DTEND:20270823T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-08-30@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270830T080000
+DTEND:20270830T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-09-06@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270906T080000
+DTEND:20270906T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-09-07@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270907T100000
+DTEND:20270907T130000
+SUMMARY:[PM] Monthly web maintenance (September)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (September)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-09-13@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270913T080000
+DTEND:20270913T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-09-20@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270920T080000
+DTEND:20270920T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-09-27@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20270927T080000
+DTEND:20270927T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-10-04@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271004T080000
+DTEND:20271004T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-10-05@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271005T100000
+DTEND:20271005T130000
+SUMMARY:[PM] Monthly web maintenance (October)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (October)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-10-11@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271011T080000
+DTEND:20271011T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-q-2027-10-12@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271012T090000
+DTEND:20271012T170000
+SUMMARY:[PM] Quarterly maintenance & service review (Q4)
+DESCRIPTION:Cadence: Quarterly\nTasks: PM-Q-01 PM-Q-02 PM-Q-03 PM-Q-04 PM-Q
+ -05 PM-Q-06 PM-Q-07\nLead roles: WM\, GA\, IS\, SO\nPlanned effort: 435 mi
+ n\nWindow: Second Tuesday of January\, April\, July and October\, 09:00–
+ 17:00 local\nDo not interrupt active production without approval. Times ar
+ e local plant time.\nDR drill\, access review\, rollback rehearsal and qua
+ rterly service review. Book staging/spare host and reviewers in advance.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,QUARTERLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Quarterly maintena
+ nce & service review (Q4)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-10-18@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271018T080000
+DTEND:20271018T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-10-25@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271025T080000
+DTEND:20271025T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-11-01@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271101T080000
+DTEND:20271101T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-11-02@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271102T100000
+DTEND:20271102T130000
+SUMMARY:[PM] Monthly web maintenance (November)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (November)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-11-08@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271108T080000
+DTEND:20271108T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-11-15@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271115T080000
+DTEND:20271115T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-11-22@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271122T080000
+DTEND:20271122T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-11-29@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271129T080000
+DTEND:20271129T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-12-06@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271206T080000
+DTEND:20271206T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-m-2027-12-07@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271207T100000
+DTEND:20271207T130000
+SUMMARY:[PM] Monthly web maintenance (December)
+DESCRIPTION:Cadence: Monthly\nTasks: PM-M-01 PM-M-02 PM-M-03 PM-M-04 PM-M-0
+ 5 PM-M-06 PM-M-07\nLead roles: WM\, OE\, GA\nPlanned effort: 220 min\nWind
+ ow: First Tuesday of each month\, 10:00–13:00 local\nDo not interrupt ac
+ tive production without approval. Times are local plant time.\nFirst Tuesd
+ ay. Patch and deploy one app at a time\; record the change and release tag
+ . Confirm the window with plant operations.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,MONTHLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Monthly web mainte
+ nance (December)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-12-13@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271213T080000
+DTEND:20271213T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-a-2027-12-13@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271213T090000
+DTEND:20271215T140000
+SUMMARY:[PM] Annual maintenance\, DR rebuild & security review
+DESCRIPTION:Cadence: Annual\nTasks: PM-A-01 PM-A-02 PM-A-03 PM-A-04 PM-A-05
+ \nLead roles: SO\, WM\, IS\nPlanned effort: 780 min\nWindow: Monday–Wedn
+ esday of the second full week of December\, 09:00–14:00 local daily (13 
+ h planned inside a 15 h window) (2027-12-13 to 2027-12-15)\nDo not interru
+ pt active production without approval. Times are local plant time.\nMulti-
+ day annual window: plan/budget review\, full DR rebuild exercise\, securit
+ y/OT review\, renewals and next-year calendar. The Monday weekly check (08
+ :00–09:00) runs immediately before day 1.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,ANNUAL
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Annual maintenance
+ \, DR rebuild & security review
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-12-20@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271220T080000
+DTEND:20271220T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pm-2027-w-2027-12-27@github-web-maintenance.local
+DTSTAMP:20261226T000000Z
+DTSTART:20271227T080000
+DTEND:20271227T090000
+SUMMARY:[PM] Weekly web maintenance (50 min)
+DESCRIPTION:Cadence: Weekly\nTasks: PM-W-01 PM-W-02 PM-W-03 PM-W-04\nLead r
+ oles: WM\nPlanned effort: 50 min\nWindow: Every Monday\, 08:00–09:00 loc
+ al (roll to next working day if Monday is a holiday)\nDo not interrupt act
+ ive production without approval. Times are local plant time.\nEvery Monday
+ \; roll to the next working day if Monday is a holiday. Do not interrupt a
+ n active production shift without approval.
+LOCATION:Plant host / staging / remote — local plant time
+CATEGORIES:MAINTENANCE,WEEKLY
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Web maintenance window starts in 15 minutes: Weekly web mainten
+ ance (50 min)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

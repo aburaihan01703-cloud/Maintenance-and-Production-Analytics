@@ -1,0 +1,113 @@
+name: Change request / upgrade
+description: Plan a patch, dependency upgrade, config change, new feature or maintenance-window activity.
+title: "[Change] "
+labels:
+  - change
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for planned changes. Routine monthly patching can be tracked with task `PM-M-01` and a PR.
+        Any PLC-side, DB1, firewall or bind-address change needs written OT/IT approval linked here before work starts.
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change type
+      options:
+        - Monthly patch / dependency update
+        - Major framework or Node.js upgrade
+        - Bug fix
+        - Configuration or setting change
+        - PLC tag / DB1 / polling change
+        - Network / firewall / reverse proxy change
+        - Feature / enhancement
+        - Documentation or CI only
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Apps / assets affected
+      options:
+        - IMM-01
+        - OEE Monitor
+        - Both apps
+        - GitHub repository / CI
+        - Host PC / OS / Node.js
+        - Network / firewall / proxy
+        - Backups / access / governance
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What will change and why
+      placeholder: Describe the change, linked task/issue and expected benefit.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - Low — no production impact expected
+        - Medium — brief dashboard interruption or behaviour change
+        - High — production outage, PLC/network impact or security-sensitive
+      default: 1
+    validations:
+      required: true
+
+  - type: input
+    id: window
+    attributes:
+      label: Proposed maintenance window
+      description: Local plant time; confirm with plant operations.
+      placeholder: "YYYY-MM-DD HH:MM–HH:MM"
+
+  - type: textarea
+    id: test_plan
+    attributes:
+      label: Test and verification plan
+      placeholder: |
+        - [ ] npm.cmd test (OEE, 17 tests)
+        - [ ] node maintenance/scripts/preventive-check.mjs
+        - [ ] Smoke/UAT on staging or simulator
+        - [ ] Post-deploy health and dashboard check
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback plan
+      description: Previous release tag/commit, config backup location (not the secret itself), and who performs rollback.
+      placeholder: |
+        Previous tag: vX.Y.Z
+        Rollback steps: ...
+        Decision owner: ...
+    validations:
+      required: true
+
+  - type: input
+    id: approver
+    attributes:
+      label: Approver(s)
+      description: System Owner plus OT/IT where required.
+      placeholder: "@name — role"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-approval checks
+      options:
+        - label: Backup of affected config/data exists and restore path is known.
+          required: true
+        - label: Rollback is rehearsed or documented with exact commands/tags.
+          required: true
+        - label: OT/IT approval is linked if PLC, DB1, firewall or bind address is touched.
+        - label: I understand no secrets are to be pasted into this issue.
+          required: true

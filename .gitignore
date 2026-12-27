@@ -1,0 +1,32 @@
+# Dependencies (IMM-01 has node_modules; OEE has none)
+node_modules/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Runtime state — never commit real plant settings or logs
+**/data/settings.json
+maintenance-dashboard/data/
+injection-molding-iot/plc/build/
+**/logs/
+*.log
+backups/
+
+# Tooling and test caches
+coverage/
+.playwright-mcp/
+
+# OS / editor / Office noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+~$*
+.idea/
+.vscode/

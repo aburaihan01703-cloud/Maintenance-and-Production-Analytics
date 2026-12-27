@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Maintenance Analytics Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #F5F8FA;
+            --primary-teal: #0B5D57;
+            --primary-teal-dark: #08433F;
+            --text-dark: #333333;
+            --text-muted: #5F6B73;
+            --card-bg: #FFFFFF;
+            --border-color: #0B5D57;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            color: var(--text-dark);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            color: var(--primary-teal);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            width: 100%;
+            justify-items: center;
+        }
+
+        /* Bottom card centered under the top 3 */
+        .grid-container .card:nth-child(4) {
+            grid-column: 2 / 3;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 320px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            padding: 24px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(11, 93, 87, 0.15);
+            background-color: #FCFEFE;
+        }
+
+        .card:focus-visible {
+            outline: 3px solid rgba(11, 93, 87, 0.5);
+            outline-offset: 4px;
+        }
+
+        .icon-wrapper {
+            width: 96px;
+            height: 96px;
+            border-radius: 18px;
+            background: #FFFFFF;
+            border: 1px solid #EAEAEA;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 2.6rem;
+            flex: none;
+        }
+
+        .card-title {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .card-sub {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            line-height: 1.35;
+            margin-top: 6px;
+        }
+
+        .footer {
+            margin-top: 44px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-container .card:nth-child(4) {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 28px 16px;
+            }
+            .header {
+                margin-bottom: 32px;
+            }
+            .header h1 {
+                font-size: 1.7rem;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .card {
+                max-width: 100%;
+                height: 220px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card {
+                transition: none;
+            }
+            .card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Maintenance Analytics Dashboard</h1>
+        <p>Select a module to begin</p>
+    </header>
+
+    <main class="grid-container">
+        <!-- Module 1: Daily Maintenance -->
+        <a class="card" href="/maintenance/daily">
+            <span class="icon-wrapper" aria-hidden="true">🛠️</span>
+            <span class="card-title">Daily Maintenance</span>
+            <span class="card-sub">Routine tasks &amp; day log</span>
+        </a>
+
+        <!-- Module 2: Daily Checking -->
+        <a class="card" href="/checking/daily">
+            <span class="icon-wrapper" aria-hidden="true">📋</span>
+            <span class="card-title">Daily Checking</span>
+            <span class="card-sub">Shift-start quick card</span>
+        </a>
+
+        <!-- Module 3: Preventive Maintenance -->
+        <a class="card" href="/maintenance/preventive">
+            <span class="icon-wrapper" aria-hidden="true">🔄</span>
+            <span class="card-title">Preventive<br>Maintenance</span>
+            <span class="card-sub">Schedule, calendar &amp; logging</span>
+        </a>
+
+        <!-- Module 4: Overall Dashboard -->
+        <a class="card" href="/dashboard/overall">
+            <span class="icon-wrapper" aria-hidden="true">⏱️</span>
+            <span class="card-title">Overall Dashboard</span>
+            <span class="card-sub">KPIs, coverage &amp; trends</span>
+        </a>
+    </main>
+
+    <footer class="footer">
+        GitHub Web Maintenance Pack · Plan year 2027 · Local plant time
+    </footer>
+</body>
+</html>
