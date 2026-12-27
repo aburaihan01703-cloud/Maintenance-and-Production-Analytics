@@ -1,13 +1,5 @@
-# CODEOWNERS — replace @YOUR_GITHUB_USERNAME with the maintainer's GitHub handle
-# (or a team such as @your-org/web-maintainers).
-#
-# GitHub only requests CODEOWNERS reviews when the branch rule
-# "Require review from Code Owners" is enabled (see maintenance/GITHUB_SETUP.md).
-# For a solo maintainer, either skip that rule or add a second reviewer/team.
+# Default code owner
+*                       @aburaihan01703-cloud
 
-*                       @YOUR_GITHUB_USERNAME
-
-/.github/               @YOUR_GITHUB_USERNAME
-/maintenance/           @YOUR_GITHUB_USERNAME
-/injection-molding-iot/ @YOUR_GITHUB_USERNAME
-/s7-1200-oee/           @YOUR_GITHUB_USERNAME
+/.github/               @aburaihan01703-cloud
+/injection-molding-iot/ @aburaihan01703-cloud

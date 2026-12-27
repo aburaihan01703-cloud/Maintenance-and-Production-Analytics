@@ -1,14 +1,8 @@
 # Normalize source text to LF in the repository and working tree.
 * text=auto eol=lf
 
-# Generated maintenance-pack artifacts carry a UTF-8 BOM (CSV) and CRLF line
-# endings; keep them byte-exact so the calendar parity tests and Excel/Outlook
-# imports behave identically on Windows and Linux.
-*.csv -text
-*.ics -text
-
-# Binary documents and images.
-*.xlsx binary
+# Binary project files and images.
+*.dvp binary
 *.png binary
 *.jpg binary
 *.jpeg binary

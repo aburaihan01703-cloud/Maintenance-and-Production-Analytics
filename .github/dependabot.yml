@@ -1,10 +1,7 @@
 version: 2
 
 updates:
-  # IMM-01 is the only project with npm dependencies (express, ws, dotenv, nodes7).
-  # Security updates are opened as soon as an advisory is published. Routine
-  # version updates open near the 1st of each month and are reviewed/merged in
-  # the first-Tuesday maintenance window (PM-M-01).
+  # IMM-01 npm dependencies (express, ws, dotenv, serialport).
   - package-ecosystem: npm
     directory: /injection-molding-iot
     schedule:
@@ -15,7 +12,6 @@ updates:
     versioning-strategy: increase
     labels:
       - dependencies
-      - maintenance
     commit-message:
       prefix: chore(deps)
     groups:

@@ -167,7 +167,7 @@ Rungs execute top-to-bottom; the last true MOVE wins. The always-true Idle MOVE 
 
 ---
 
-## 5. WPLSoft 2.53 checklist
+## 5. WPLSoft 2.53 setup steps
 
 1. **Open** `plc/IMM-01_DVP10SX.dvp` in WPLSoft 2.53. Status bar: PLC type **SX**, station 1, **160 / 15,872 Steps**. The ladder is compiled and device comments are embedded.
 2. **Source files:** `plc/IMM-01_DVP10SX.il` (pure IL), `plc/build-dvp.js` (rungs, comments and encoder), `plc/templates/DVP10SX_blank.dvp` (blank SX template saved from WPLSoft 2.53).

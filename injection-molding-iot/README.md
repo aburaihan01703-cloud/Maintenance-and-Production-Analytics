@@ -41,6 +41,7 @@ Requirements: **Node.js 18+** (tested on Node 26). `serialport` is only used for
 cd injection-molding-iot
 npm install
 npm test
+npm run smoke
 npm start
 ```
 
@@ -82,7 +83,7 @@ WPLSoft 2.53 after compiling (PLC type SX, station 1, 160 / 15,872 Steps):
 
 ![WPLSoft 2.53 ladder view](docs/wplsoft-ladder.png)
 
-All networks, the register map, Modbus addresses and the full setup checklist are in
+All networks, the register map, Modbus addresses and the full WPLSoft setup steps are in
 [`plc/LADDER.md`](plc/LADDER.md).
 
 ### 2. Dashboard side
@@ -177,11 +178,12 @@ injection-molding-iot/
 ├─ plc/
 │  ├─ IMM-01_DVP10SX.dvp      Native compiled WPLSoft 2.53 project (20 rungs, 160 words)
 │  ├─ IMM-01_DVP10SX.il       Pure instruction list (45 lines)
-│  ├─ LADDER.md               Networks, register map, WPLSoft checklist, troubleshooting
+│  ├─ LADDER.md               Networks, register map, WPLSoft setup steps, troubleshooting
 │  ├─ build-dvp.js            Rung source + DVP instruction-word encoder (npm run build:plc)
 │  ├─ templates/DVP10SX_blank.dvp  Blank SX project saved from WPLSoft 2.53
 │  └─ build/                  Generated uncompiled staging project (gitignored)
 ├─ test/                      15 Node tests
+├─ scripts/smoke.js           End-to-end simulator smoke test (npm run smoke)
 ├─ docs/                      Dashboard, ladder page and WPLSoft screenshots
 ├─ data/                      Runtime settings (data/settings.json, generated, gitignored)
 ├─ .env.example               Environment defaults
@@ -221,15 +223,18 @@ injection-molding-iot/
 
 ```powershell
 npm test
+npm run smoke
 ```
 
-15 tests cover:
+`npm test` runs 15 unit/integration tests:
 
 - 20-rung / 160-word X0-only IL encoder and the final WPLSoft-saved `.dvp` decoding to the same words and comments;
 - Modbus CRC, RTU/TCP frames, PDU parsing and a read-only TCP client against a mock slave (probe + D2000–D2009 + X0);
 - simulator one-pulse-per-cycle rule and the slow 5th cycle (stall at 20 s, cycle-high after the pulse);
 - poller rolling cycle/average/throughput, alarm decoding and history;
 - connection-settings validation.
+
+`npm run smoke` starts the server on a free port with an isolated settings file and checks 12 end-to-end items: health, tags, snapshot, history, the dashboard/ladder pages, `.dvp` and `.il` downloads, 404 JSON and the WebSocket init payload.
 
 ## Troubleshooting
 

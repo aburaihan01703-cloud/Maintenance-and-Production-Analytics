@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # Weekly preventive build: Mondays 05:15 UTC. A failure is a maintenance alert (PM-W-01).
-    - cron: '15 5 * * 1'
 
 # Least privilege: CI only reads the repository.
 permissions:
@@ -19,35 +16,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  oee:
-    name: OEE tests & docs (${{ matrix.node }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [24, 26]
-    defaults:
-      run:
-        working-directory: s7-1200-oee
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node }}
-
-      - name: Run OEE ladder/simulator tests (17)
-        run: node --test sim/oee-core.test.js sim/runtime.test.js
-
-      - name: Rebuild generated ladder docs and CSV exports
-        run: node tools/build-docs.js
-
-      - name: Fail if generated docs are stale (run npm run docs locally and commit)
-        run: git diff --exit-code -- docs plc
-
   imm:
     name: IMM-01 tests & smoke (${{ matrix.node }})
     runs-on: ubuntu-latest
@@ -76,50 +44,13 @@ jobs:
       - name: Audit production dependencies (fail on high/critical)
         run: npm audit --omit=dev --audit-level=high
 
-      - name: Syntax check server, modules, browser app and PLC build script
+      - name: Syntax check server, modules, browser app, PLC build and smoke script
         run: |
           node --check server.js
-          for f in src/*.js public/app.js plc/build-dvp.js; do node --check "$f"; done
+          for f in src/*.js public/app.js plc/build-dvp.js scripts/smoke.js; do node --check "$f"; done
 
-      - name: Automated tests (codec, .dvp parity, Modbus, simulator, poller, settings)
+      - name: Automated tests (X0-only codec, .dvp parity, Modbus, simulator, poller, settings)
         run: npm test
 
-      - name: Simulator smoke test — health, APIs, pages, PLC downloads, WebSocket (read-only)
-        working-directory: .
-        run: node maintenance/scripts/preventive-check.mjs --app imm --skip-audit
-
-  dashboard:
-    name: Maintenance dashboard tests & smoke (${{ matrix.node }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [24, 26]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node }}
-
-      - name: Syntax, unit tests, API contract and HTTP smoke (zero npm dependencies)
-        run: node maintenance/scripts/preventive-check.mjs --app dash
-
-  hygiene:
-    name: Maintenance pack & repo hygiene
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js 24
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - name: Check tracked secrets/runtime data, secret patterns and pack files
-        run: node maintenance/scripts/preventive-check.mjs --app pack
+      - name: End-to-end simulator smoke test (API, pages, PLC downloads, WebSocket)
+        run: npm run smoke

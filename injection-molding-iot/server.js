@@ -14,7 +14,9 @@ const { validateSettings } = require('./src/settings');
 
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
-const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
+const SETTINGS_FILE = process.env.SETTINGS_FILE
+  ? path.resolve(process.env.SETTINGS_FILE)
+  : path.join(DATA_DIR, 'settings.json');
 const PLC_DIR = path.join(ROOT, 'plc');
 
 function intEnv(name, fallback) {
