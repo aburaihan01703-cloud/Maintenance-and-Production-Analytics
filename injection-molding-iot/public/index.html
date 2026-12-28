@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>IMM-01 · Injection Molding IoT Dashboard</title>
+    <title>IMM Plant · Injection Molding IoT Dashboard</title>
     <link rel="stylesheet" href="styles.css" />
     <link
       rel="icon"
@@ -22,8 +22,8 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">IMM-01 <span>· Injection Molding IoT</span></div>
-          <div class="brand-sub" id="sourceInfo">Delta DVP-10SX · X0 only · 01 machine / 01 wire / 01 pulse per part</div>
+          <div class="brand-title">IMM Plant <span>· Injection Molding IoT</span></div>
+          <div class="brand-sub" id="sourceInfo">Delta DVP-10SX · X0 only · 01 wire / 01 pulse per part</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -37,6 +37,26 @@
     </header>
 
     <main class="layout">
+      <!-- Machine selector: All Machines + IMM-01 .. IMM-15 -->
+      <nav class="panel fleet-nav" id="fleetNav" aria-label="Machine selector"></nav>
+
+      <!-- Fleet overview -->
+      <div id="fleetView" class="view">
+        <section class="kpis" id="fleetKpis" aria-label="Plant summary"></section>
+        <section class="machine-grid" id="machineGrid" aria-label="Machines"></section>
+      </div>
+
+      <!-- Single machine detail -->
+      <div id="machineView" class="view hidden">
+        <section class="panel detail-bar">
+          <button type="button" class="btn ghost" id="backBtn">← All Machines</button>
+          <div class="detail-title">
+            <span class="detail-name" id="detailName">IMM-01</span>
+            <span class="hint" id="detailMeta">Slave 1 · Delta DVP-10SX · X0 only</span>
+          </div>
+          <span class="detail-status" id="detailStatus">—</span>
+        </section>
+
       <!-- Machine state strip -->
       <section class="panel state-strip">
         <div class="state-row">
@@ -246,6 +266,7 @@
           </div>
         </div>
       </section>
+      </div>
     </main>
 
     <footer class="footer">
@@ -277,8 +298,8 @@
             </select>
           </label>
           <label class="field">
-            <span>Slave ID (PLC station = 1)</span>
-            <input id="setSlaveId" name="slaveId" type="number" min="1" max="247" step="1" />
+            <span>Machines on the bus (1–32)</span>
+            <input id="setMachineCount" name="machineCount" type="number" min="1" max="32" step="1" />
           </label>
           <label class="field">
             <span>Poll interval (ms)</span>
@@ -340,10 +361,11 @@
         </div>
 
         <p class="dialog-note">
-          The WPLSoft ladder uses <b>one wire only: X0 = 01 pulse per part</b>, sets COM2 (RS-485) to
-          <code>9600 8N1, Modbus RTU, station 1</code>, and publishes everything in <code>D2000–D2009</code>.
-          For TCP mode connect through a serial device server using <em>Modbus TCP</em> mode.
-          The dashboard reads <code>D2000–D2009</code> and <code>X0</code> only — it never writes to the PLC.
+          Each machine <b>n</b> uses Modbus slave ID <b>n</b> and the matching WPLSoft project
+          <code>IMM-nn_DVP10SX.dvp</code> (Machine ID n, station n). One RS-485 bus at
+          <code>9600 8N1, Modbus RTU</code> polls slaves 1…N round-robin; <b>X0 = 01 pulse per part</b> is
+          published in <code>D2000–D2009</code>. For TCP mode use a serial device server in <em>Modbus TCP</em>
+          mode. The dashboard is read-only and never writes to the PLC.
         </p>
 
         <div class="form-error" id="settingsError" role="alert"></div>

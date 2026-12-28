@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMM-26 Light Engineering Plant — Utility Concept Design</title>
+  <meta name="description" content="Interactive concept design for a 26-machine injection moulding plant: chiller plant, cooling tower, compressed air, electrical demand, equipment schedule and budget estimate.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232dd4bf'/%3E%3Ctext x='32' y='42' font-family='Consolas,monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%2304211d'%3E26%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="IMM-26 utility demo home">
+        <span class="brand-mark" aria-hidden="true">26</span>
+        <span class="brand-text">
+          <span class="eyebrow">Light engineering · Concept utility design</span>
+          <strong>IMM-26 Plant Utilities</strong>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#chiller">Chiller plant</a>
+        <a href="#air">Compressed air</a>
+        <a href="#electrical">Electrical</a>
+        <a href="#schedule">26 IMMs</a>
+        <a href="#equipment">Equipment &amp; BOM</a>
+      </nav>
+      <div class="top-actions">
+        <span class="status-pill" title="Concept design demo — not for construction"><span class="dot"></span>Concept · Demo</span>
+        <button class="btn btn-ghost" id="reset-btn" type="button">Reset basis</button>
+        <a class="btn btn-primary" href="report.html">Engineering report</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="pulse-dot"></span> 26 IMMs · 80 to 550 tonnes · one integrated utility design</span>
+          <h2 id="hero-title">Sized from the machine up.<br><span class="grad-text">Not from a rule of thumb.</span></h2>
+          <p class="hero-lead">
+            A complete, editable concept design for a light-engineering injection moulding plant. Every chiller, pump, cooling-tower cell, air compressor and transformer is calculated from a transparent 26-machine schedule — change any assumption and the whole plant rebalances.
+          </p>
+          <div class="hero-chips" aria-label="Design highlights">
+            <span class="chip chip--teal">Water-cooled chilled water</span>
+            <span class="chip chip--blue">12 / 17°C · ΔT 5 K</span>
+            <span class="chip chip--amber">Oil-free-quality plant air · ISO 8573-1</span>
+            <span class="chip chip--violet">11 kV / 415 V · PF 0.97</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#chiller">Explore the sizing</a>
+            <a class="btn btn-ghost btn-lg" href="report.html">Read the report</a>
+            <button class="btn btn-link" type="button" data-download="json">Download scenario JSON</button>
+          </div>
+          <p class="hero-meta" id="scenario-meta">Rev 0 · Concept / demo · Baseline design basis</p>
+        </div>
+        <aside class="basis-card" aria-label="Design basis at a glance">
+          <div class="basis-head">
+            <div>
+              <span class="eyebrow">Design basis</span>
+              <h3>One-page assumptions</h3>
+            </div>
+            <span class="basis-badge">FEED-level</span>
+          </div>
+          <dl class="basis-list" id="basis-list"></dl>
+          <p class="basis-foot">Demo defaults are typical catalogue values. Replace them with nameplate and vendor data before procurement.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== KPI STRIP ============================== -->
+    <section class="container kpi-section" aria-label="Plant at a glance">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="checks" id="checks" aria-live="polite"></div>
+      <div class="notes" id="notes" aria-live="polite"></div>
+    </section>
+
+    <!-- ============================== UTILITY FLOW ============================== -->
+    <section class="container block" id="systems" aria-labelledby="systems-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 · System architecture</span>
+          <h3 id="systems-title">How the plant fits together</h3>
+        </div>
+        <p class="section-lead">Four physical systems, each with duty and standby capacity, fed from the same 26-machine load build-up. All values update live with your assumptions.</p>
+      </div>
+      <div class="panel flow-board" id="flow-board"></div>
+    </section>
+
+    <!-- ============================== CHILLER PLANT ============================== -->
+    <section class="container block" id="chiller" aria-labelledby="chiller-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 · Chilled water &amp; heat rejection</span>
+          <h3 id="chiller-title">Chiller plant sizing</h3>
+          <p class="section-sub">Water-cooled screw chillers with N+1 redundancy, variable-primary chilled water, and a cooling tower sized for tropical wet-bulb design.</p>
+        </div>
+        <div class="section-badges">
+          <span class="badge badge--teal">Chilled water 12 / 17°C</span>
+          <span class="badge badge--blue">Condenser water 37 / 32°C</span>
+          <span class="badge badge--amber">Design WB 28°C</span>
+        </div>
+      </div>
+
+      <div class="tile-grid" id="cooling-tiles"></div>
+
+      <div class="split-grid">
+        <aside class="panel controls-panel" aria-label="Chiller plant inputs">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Live inputs</span>
+              <h4>Chilled-water assumptions</h4>
+            </div>
+            <span class="live-pill"><span></span>recalculates</span>
+          </div>
+          <div class="controls-grid">
+            <label class="field">
+              <span class="field-label">CHW supply <em>°C</em></span>
+              <input type="number" data-path="cooling.chwSupplyC" min="4" max="20" step="0.5" inputmode="decimal">
+              <span class="field-hint">To molds &amp; MTCs</span>
+            </label>
+            <label class="field">
+              <span class="field-label">CHW return <em>°C</em></span>
+              <input type="number" data-path="cooling.chwReturnC" min="5" max="25" step="0.5" inputmode="decimal">
+              <span class="field-hint">ΔT drives flow</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Process energy <em>kWh/kg</em></span>
+              <input type="number" data-path="cooling.processEnergyKwhPerKg" min="0.15" max="0.8" step="0.01" inputmode="decimal">
+              <span class="field-hint">Melt + process heat to cooling water</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Design margin <em>%</em></span>
+              <input type="number" data-path="cooling.designMarginPct" min="0" max="50" step="1" inputmode="decimal">
+              <span class="field-hint">Applied before chiller selection</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Chiller COP <em>—</em></span>
+              <input type="number" data-path="cooling.chillerCop" min="2.5" max="8" step="0.1" inputmode="decimal">
+              <span class="field-hint">At 37°C entering condenser water</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Tower cycles <em>COC</em></span>
+              <input type="number" data-path="cooling.towerCop" min="2" max="8" step="0.5" inputmode="decimal">
+              <span class="field-hint">Controls blowdown &amp; make-up</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Condenser entering <em>°C</em></span>
+              <input type="number" data-path="cooling.condenserEnteringC" min="25" max="45" step="0.5" inputmode="decimal">
+              <span class="field-hint">From cooling tower</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Condenser leaving <em>°C</em></span>
+              <input type="number" data-path="cooling.condenserLeavingC" min="20" max="40" step="0.5" inputmode="decimal">
+              <span class="field-hint">Back to chillers</span>
+            </label>
+          </div>
+          <p class="controls-note">Changing supply/return temperatures resizes flow, pumps and headers — the cooling load itself is unchanged.</p>
+        </aside>
+
+        <div class="panel calc-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Calculation trail</span>
+              <h4>From machine heat to chiller selection</h4>
+            </div>
+            <span class="badge badge--muted">SI units</span>
+          </div>
+          <ol class="steps" id="cooling-steps"></ol>
+        </div>
+      </div>
+
+      <div class="sub-head">
+        <h4>Selected cooling-plant equipment</h4>
+        <p>Indicative selections from standard sizes — confirm against vendor performance data.</p>
+      </div>
+      <div class="equip-grid" id="cooling-equipment"></div>
+      <div class="panel water-panel" id="cooling-water"></div>
+    </section>
+
+    <!-- ============================== COMPRESSED AIR ============================== -->
+    <section class="container block" id="air" aria-labelledby="air-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03 · Compressed air</span>
+          <h3 id="air-title">Compressor &amp; air-treatment sizing</h3>
+          <p class="section-sub">VFD oil-flooded rotary screw compressors with full N+1 treatment, storage and a low-pressure-drop ring main for all 26 machines.</p>
+        </div>
+        <div class="section-badges">
+          <span class="badge badge--amber">7.5 bar working pressure</span>
+          <span class="badge badge--amber">3°C pressure dew point</span>
+          <span class="badge badge--muted">ISO 8573-1:2010 Class 2.4.1</span>
+        </div>
+      </div>
+
+      <div class="tile-grid" id="air-tiles"></div>
+
+      <div class="split-grid">
+        <aside class="panel controls-panel" aria-label="Compressed air inputs">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Live inputs</span>
+              <h4>Demand &amp; loss assumptions</h4>
+            </div>
+            <span class="live-pill"><span></span>recalculates</span>
+          </div>
+          <div class="controls-grid controls-grid--single">
+            <label class="field">
+              <span class="field-label">Distribution leakage <em>%</em></span>
+              <input type="number" data-path="air.leakagePct" min="0" max="50" step="1" inputmode="decimal">
+              <span class="field-hint">Typical well-maintained plant: 10–15%</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Future expansion <em>%</em></span>
+              <input type="number" data-path="air.futurePct" min="0" max="50" step="1" inputmode="decimal">
+              <span class="field-hint">Applied after leakage</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Working pressure <em>bar(g)</em></span>
+              <input type="number" data-path="air.pressureBar" min="4" max="13" step="0.5" inputmode="decimal">
+              <span class="field-hint">Sizes pipe velocity and storage</span>
+            </label>
+          </div>
+          <div class="air-waterfall" id="air-balance"></div>
+          <p class="controls-note">Each compressor is selected at 30 kW / 5.0 m³/min FAD. Changing demand can change the number of duty compressors, dryers and vent fans.</p>
+        </aside>
+
+        <div class="panel calc-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Calculation trail</span>
+              <h4>From machine air use to ring main</h4>
+            </div>
+            <span class="badge badge--muted">SI units</span>
+          </div>
+          <ol class="steps" id="air-steps"></ol>
+        </div>
+      </div>
+
+      <div class="sub-head">
+        <h4>Selected compressed-air equipment</h4>
+        <p>Duty and standby units are piped in parallel with isolation valves so standby capacity is available during service work.</p>
+      </div>
+      <div class="equip-grid" id="air-equipment"></div>
+    </section>
+
+    <!-- ============================== ELECTRICAL ============================== -->
+    <section class="container block" id="electrical" aria-labelledby="electrical-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">04 · Power distribution</span>
+          <h3 id="electrical-title">Electrical demand &amp; transformer sizing</h3>
+          <p class="section-sub">Connected load, diversified maximum demand, automatic power-factor correction, a 1,600 kVA transformer and a standby generator sized for essential loads.</p>
+        </div>
+        <div class="section-badges">
+          <span class="badge badge--violet">11 kV / 415 V · 50 Hz</span>
+          <span class="badge badge--violet">TN-S / TN-C-S earthing</span>
+        </div>
+      </div>
+
+      <div class="panel controls-inline" aria-label="Electrical assumptions">
+        <div class="controls-inline-head">
+          <span class="eyebrow">Live inputs</span>
+          <strong>Building &amp; power-factor assumptions</strong>
+        </div>
+        <label class="field">
+          <span class="field-label">Building services <em>kW connected</em></span>
+          <input type="number" data-path="electrical.buildingConnectedKw" min="0" max="2000" step="10" inputmode="decimal">
+          <span class="field-hint">HVAC, lighting, office/IT — provisional</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Power factor before <em>—</em></span>
+          <input type="number" data-path="electrical.pfBefore" min="0.6" max="0.99" step="0.01" inputmode="decimal">
+          <span class="field-hint">Uncompensated plant PF</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Target power factor <em>—</em></span>
+          <input type="number" data-path="electrical.pfTarget" min="0.85" max="0.999" step="0.005" inputmode="decimal">
+          <span class="field-hint">APFC controller set point</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Transformer spare <em>%</em></span>
+          <input type="number" data-path="electrical.transformerSparePct" min="0" max="50" step="5" inputmode="decimal">
+          <span class="field-hint">Spare capacity after PF correction</span>
+        </label>
+      </div>
+
+      <div class="tile-grid" id="elec-tiles"></div>
+
+      <div class="split-grid split-grid--wide-left">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Load schedule</span>
+              <h4>Where the electrical demand comes from</h4>
+            </div>
+            <button class="btn btn-small btn-ghost" type="button" data-download="loads">Download CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Load category</th>
+                  <th class="num">Connected kW</th>
+                  <th class="num">Demand factor</th>
+                  <th class="num">Demand kW</th>
+                  <th class="bar-col">Share of demand</th>
+                </tr>
+              </thead>
+              <tbody id="load-table-body"></tbody>
+              <tfoot id="load-totals"></tfoot>
+            </table>
+          </div>
+          <p class="table-note">IMM motors and heaters are diversified because they do not draw rated input continuously; chiller and air plants use the calculated full-duty / design operating power.</p>
+        </div>
+        <div class="panel power-panel" id="power-summary"></div>
+      </div>
+    </section>
+
+    <!-- ============================== ENERGY ============================== -->
+    <section class="container block" id="energy" aria-labelledby="energy-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">05 · Operating cost</span>
+          <h3 id="energy-title">Energy, water &amp; annual OPEX</h3>
+          <p class="section-sub">Order-of-magnitude operating estimate for the central utility plant only. Machine-side process energy, labour and consumables are excluded.</p>
+        </div>
+        <div class="section-badges">
+          <span class="badge badge--muted">Indicative · ±30%</span>
+        </div>
+      </div>
+
+      <div class="panel controls-inline" aria-label="Energy assumptions">
+        <div class="controls-inline-head">
+          <span class="eyebrow">Live inputs</span>
+          <strong>Operating pattern &amp; tariffs</strong>
+        </div>
+        <label class="field">
+          <span class="field-label">Operating hours <em>h/day</em></span>
+          <input type="number" data-path="plant.hoursPerDay" min="1" max="24" step="1" inputmode="decimal">
+          <span class="field-hint">Two shifts = 16 h</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Working days <em>days/yr</em></span>
+          <input type="number" data-path="plant.daysPerYear" min="1" max="366" step="1" inputmode="decimal">
+          <span class="field-hint">300 days ≈ 6-day week</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Average load factor <em>%</em></span>
+          <input type="number" data-path="plant.loadFactorPct" min="10" max="100" step="5" inputmode="decimal">
+          <span class="field-hint">Average loading vs design load</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Electricity tariff <em>USD/kWh</em></span>
+          <input type="number" data-path="plant.electricityTariffUsdPerKwh" min="0.01" max="1" step="0.01" inputmode="decimal">
+          <span class="field-hint">All-in industrial tariff</span>
+        </label>
+      </div>
+
+      <div class="tile-grid" id="energy-tiles"></div>
+      <div class="panel energy-panel" id="energy-breakdown"></div>
+    </section>
+
+    <!-- ============================== SCHEDULE ============================== -->
+    <section class="container block" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">06 · Machine schedule</span>
+          <h3 id="schedule-title">The 26 injection moulding machines</h3>
+          <p class="section-sub">Every utility number traces back to this table. Change clamp size, machine type, utilisation, motor, shot weight, cycle or air demand — the model recalculates everything above.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-small btn-ghost" type="button" data-download="schedule">Download schedule CSV</button>
+        </div>
+      </div>
+
+      <div class="panel mix-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Machine mix</span>
+            <h4>Clamp tonnage groups</h4>
+          </div>
+          <div class="legend">
+            <span><i style="background:#34d399"></i>All-electric</span>
+            <span><i style="background:#38bdf8"></i>Servo-hydraulic</span>
+            <span><i style="background:#f59e0b"></i>Hydraulic</span>
+          </div>
+        </div>
+        <div class="mix-strip" id="mix-strip"></div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table class="data-table schedule-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Machine</th>
+                <th>Clamp (T)</th>
+                <th>Type</th>
+                <th class="num">Util %</th>
+                <th class="num">Motor kW</th>
+                <th class="num">Shot g</th>
+                <th class="num">Cycle s</th>
+                <th class="num">Air Nm³/min</th>
+                <th class="num">Cooling kW</th>
+                <th class="num">Cooling TR</th>
+                <th class="num">Air op. Nm³/min</th>
+                <th class="num">Connected kW</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+            <tfoot id="schedule-totals"></tfoot>
+          </table>
+        </div>
+        <p class="table-note">
+          <strong>Editable columns:</strong> clamp, type, utilisation, motor, shot weight, cycle time and air demand. Heater, MTC, dryer and robot kW are auto-filled from the clamp-size catalogue when clamp tonnage changes. Type factors for hydraulic cooling: hydraulic 0.38, servo-hydraulic 0.22, all-electric 0.08 of motor kW.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== EQUIPMENT & BOM ============================== -->
+    <section class="container block" id="equipment" aria-labelledby="equipment-title">
+      <div class="section-head">
+        <div>
+          <span class="section-index">07 · Equipment &amp; budget</span>
+          <h3 id="equipment-title">What to buy, and what it may cost</h3>
+          <p class="section-sub">A concept equipment schedule for vendor enquiries and a ±30% budget estimate for the central utility package. The estimate is synced to the live design.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-small btn-ghost" type="button" data-download="equipment">Equipment CSV</button>
+          <button class="btn btn-small btn-ghost" type="button" data-download="budget">Budget CSV</button>
+        </div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="tabbar" role="tablist" aria-label="Equipment and budget views">
+          <button class="tab-btn is-active" type="button" role="tab" id="tab-equipment" aria-selected="true" aria-controls="panel-equipment" data-tab-target="panel-equipment">Major equipment schedule</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-budget" aria-selected="false" aria-controls="panel-budget" data-tab-target="panel-budget">Budget estimate</button>
+        </div>
+
+        <div class="tab-panel" id="panel-equipment" role="tabpanel" aria-labelledby="tab-equipment">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Equipment</th>
+                  <th>Concept specification</th>
+                  <th class="num">Qty</th>
+                  <th>Duty / standby</th>
+                  <th class="num">kW each</th>
+                </tr>
+              </thead>
+              <tbody id="equipment-table-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Rated kW is shown for motor-driven equipment; 0 means no continuous motor load (vessels, panels, filter sets). Final selections require vendor performance data, pressure-drop calculations and a coordinated layout.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
+          <div class="budget-summary" id="budget-summary"></div>
+          <div class="table-wrap">
+            <table class="data-table budget-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Line item</th>
+                  <th class="num">Qty</th>
+                  <th>Unit</th>
+                  <th class="num">Unit range (USD)</th>
+                  <th class="num">Low (USD)</th>
+                  <th class="num">High (USD)</th>
+                </tr>
+              </thead>
+              <tbody id="budget-table-body"></tbody>
+              <tfoot id="budget-totals"></tfoot>
+            </table>
+          </div>
+          <div class="exclusions">
+            <strong>Estimate basis &amp; exclusions.</strong> Budget ranges are indicative 2026 order-of-magnitude figures for a South-Asian light-engineering project, ±30%, excluding VAT, customs duty, taxes, land, main factory building, the 26 IMMs themselves, mold temperature controllers, hopper dryers/loaders/robots, HT utility connection deposits, financing and owner's contingency. BDT figures use the editable FX assumption shown in the summary.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== REPORT CTA ============================== -->
+    <section class="container block" aria-labelledby="report-cta-title">
+      <div class="cta-panel">
+        <div>
+          <span class="eyebrow">The complete document</span>
+          <h3 id="report-cta-title">Engineering report, ready to print or share</h3>
+          <p>Design basis, step-by-step calculations, equipment schedule, electrical load list, budget, layout concept, commissioning plan, risks and exclusions — generated from the same model as this dashboard.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="report.html">Open printable report</a>
+          <button class="btn btn-ghost btn-lg" type="button" data-download="pack">Download CSV pack</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>IMM-26 Light Engineering Plant — Utility Concept Design</strong>
+        <p>Concept / demo model for teaching, feasibility and vendor-enquiry preparation. Not for construction. Final design must be completed by qualified mechanical, electrical and structural engineers using actual machine data, site survey, vendor selections and applicable codes.</p>
+      </div>
+      <div class="footer-meta">
+        <span id="footer-date"></span>
+        <span>No external libraries · runs offline</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

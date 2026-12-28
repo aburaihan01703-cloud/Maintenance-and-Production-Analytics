@@ -69,7 +69,7 @@ const TAGS = [
   { key: 'avgCycleTime', label: 'Avg Cycle Time (dashboard, last 20)', address: 'calculated from X0 pulses', type: 'REAL', unit: 's', decimals: 2, group: 'Process' },
   { key: 'throughput', label: 'Throughput (dashboard)', address: '3600 / avg cycle', type: 'REAL', unit: 'pcs/h', decimals: 0, group: 'Process' },
   { key: 'machineState', label: 'Machine State (0 Idle · 2 Producing · 7 Stalled)', address: 'D2002', type: 'UINT16', unit: '', decimals: 0, group: 'Status' },
-  { key: 'partPulse', label: 'X0 Part Pulse Input (only wire)', address: 'X0', type: 'BOOL', unit: '', group: 'Digital Input' },
+  { key: 'partPulse', label: 'Part Pulse Input (per-machine X input)', address: 'X0…X16', type: 'BOOL', unit: '', group: 'Digital Input' },
   { key: 'pulseSeen', label: 'Pulse Seen (first X0 pulse latched)', address: 'D2007', type: 'BOOL', unit: '', group: 'Status' },
   { key: 'alarmPulseStall', label: 'Alarm 0 · Pulse Stall (20 s)', address: 'D2008', type: 'BOOL', unit: '', group: 'Alarm' },
   { key: 'alarmCycleHigh', label: 'Alarm 1 · Cycle Time High (18 s)', address: 'D2009', type: 'BOOL', unit: '', group: 'Alarm' },

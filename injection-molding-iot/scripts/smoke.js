@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * End-to-end simulator smoke test for IMM-01 (no extra dependencies).
+ * End-to-end simulator smoke test for the IMM-01…IMM-15 fleet (no extra dependencies).
  * Starts server.js on a free localhost port with an isolated settings file,
  * checks the API, pages, PLC downloads and WebSocket init, then stops it.
  */
@@ -81,7 +81,10 @@ async function main() {
     await waitHealth(base, 15000);
 
     const health = await (await fetch(`${base}/api/health`)).json();
-    check('health', health.ok === true && health.mode === 'sim' && health.connected === true);
+    check(
+      'health',
+      health.ok === true && health.mode === 'sim' && health.connected === true && health.machines === 15 && health.online === 15
+    );
 
     const tagsRes = await fetch(`${base}/api/tags`);
     const tags = await tagsRes.json();
@@ -94,22 +97,45 @@ async function main() {
         Array.isArray(tags.alarms) &&
         tags.alarms.length === 2 &&
         tags.states &&
-        Object.keys(tags.states).length === 3
+        Object.keys(tags.states).length === 3 &&
+        tags.machineCount === 15 &&
+        Array.isArray(tags.machines) &&
+        tags.machines.length === 15
     );
 
-    const snap = await (await fetch(`${base}/api/snapshot`)).json();
+    const fleet = await (await fetch(`${base}/api/snapshot`)).json();
+    const m1 = fleet.machines && fleet.machines[0];
     check(
-      'snapshot',
-      snap.connected === true &&
-        snap.values &&
-        typeof snap.values.totalParts === 'number' &&
-        typeof snap.values.lastCycleTime === 'number' &&
-        typeof snap.values.liveCycleTime === 'number'
+      'fleet snapshot',
+      fleet.type === 'fleet' &&
+        fleet.connected === true &&
+        Array.isArray(fleet.machines) &&
+        fleet.machines.length === 15 &&
+        fleet.summary &&
+        fleet.summary.online === 15 &&
+        fleet.summary.total === 15 &&
+        m1.name === 'IMM-01' &&
+        m1.connected === true &&
+        typeof m1.values.totalParts === 'number' &&
+        typeof m1.values.lastCycleTime === 'number' &&
+        typeof m1.values.liveCycleTime === 'number'
     );
+
+    const single = await (await fetch(`${base}/api/snapshot?machine=7`)).json();
+    check('single machine snapshot', single.id === 7 && single.name === 'IMM-07' && single.connected === true);
+
+    const machinesRes = await (await fetch(`${base}/api/machines`)).json();
+    check('machines list', Array.isArray(machinesRes.machines) && machinesRes.machines.length === 15);
 
     await sleep(700);
-    const history = await (await fetch(`${base}/api/history`)).json();
-    check('history', Array.isArray(history.fields) && history.fields.length === 6 && history.history.length > 0);
+    const history = await (await fetch(`${base}/api/history?machine=2`)).json();
+    check(
+      'history',
+      history.machine === 2 && Array.isArray(history.fields) && history.fields.length === 6 && history.history.length > 0
+    );
+
+    const badHistory = await fetch(`${base}/api/history?machine=99`);
+    check('history 404', badHistory.status === 404);
 
     for (const page of ['/', '/ladder.html', '/app.js', '/styles.css']) {
       const res = await fetch(`${base}${page}`);
@@ -123,6 +149,19 @@ async function main() {
     const ilRes = await fetch(`${base}/plc/IMM-01_DVP10SX.il`);
     const ilText = await ilRes.text();
     check('download .il', ilRes.status === 200 && ilText.includes('LD M1002') && ilText.includes('LDP X0'));
+
+    const variantRes = await fetch(`${base}/plc/machines/IMM-07_DVP10SX.dvp`);
+    const variantLen = (await variantRes.arrayBuffer()).byteLength;
+    check('download machine 07 .dvp', variantRes.status === 200 && variantLen === dvpLen);
+
+    const variantIl = await (await fetch(`${base}/plc/machines/IMM-07_DVP10SX.il`)).text();
+    check('download machine 07 .il', variantIl.includes('MOV K7 D1121') && variantIl.includes('MOV K7 D2000'));
+
+    const manifest = await (await fetch(`${base}/api/plc-programs`)).json();
+    check('plc programs manifest', Array.isArray(manifest.machines) && manifest.machines.length === 15);
+
+    const traveral = await fetch(`${base}/plc/machines/..%2F..%2Fserver.js`);
+    check('plc path guard', traveral.status === 404);
 
     const notFound = await fetch(`${base}/api/does-not-exist`);
     const notFoundJson = await notFound.json().catch(() => ({}));
@@ -151,10 +190,15 @@ async function main() {
             if (msg.type !== 'init') return;
             const ok =
               msg.meta &&
-              msg.meta.machineName === 'IMM-01' &&
+              msg.meta.machineCount === 15 &&
+              Array.isArray(msg.meta.machines) &&
+              msg.meta.machines.length === 15 &&
               Array.isArray(msg.meta.tags) &&
               msg.meta.tags.length === 12 &&
               msg.snapshot &&
+              msg.snapshot.type === 'fleet' &&
+              Array.isArray(msg.snapshot.machines) &&
+              msg.snapshot.machines.length === 15 &&
               Array.isArray(msg.history);
             finish(ok ? null : new Error('unexpected WebSocket init payload'));
           } catch (err) {

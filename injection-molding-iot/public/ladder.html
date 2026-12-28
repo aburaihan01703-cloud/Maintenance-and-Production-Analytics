@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>IMM-01 · Delta DVP-10SX Single-Wire Ladder Logic (X0 only, WPLSoft 2.53)</title>
+    <title>IMM-01…IMM-15 · Delta DVP-10SX Single-Wire Ladder Logic (X0…X16 inputs, WPLSoft 2.53)</title>
     <link rel="stylesheet" href="styles.css" />
     <link
       rel="icon"
@@ -22,14 +22,14 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">IMM-01 <span>· PLC Ladder Logic</span></div>
-          <div class="brand-sub">Delta DVP-10SX · WPLSoft 2.53 · 01 machine · 01 wire · X0 only · 01 pulse/part</div>
+          <div class="brand-title">IMM-01…IMM-15 <span>· PLC Ladder Logic</span></div>
+          <div class="brand-sub">Delta DVP-10SX · WPLSoft 2.53 · 15 machines · 01 input each (X0…X16) · 01 pulse/part</div>
         </div>
       </div>
       <div class="topbar-right">
         <a class="btn ghost" href="/">← Dashboard</a>
-        <a class="btn ghost" href="/plc/IMM-01_DVP10SX.dvp" download title="Native WPLSoft 2.53 project for DVP-SX">Download .dvp</a>
-        <a class="btn ghost" href="/plc/IMM-01_DVP10SX.il" target="_blank" rel="noopener" title="Instruction list source (pure IL)">View .il</a>
+        <a class="btn ghost" href="#machines" title="15 compiled machine programs">15 machine programs ↓</a>
+        <a class="btn ghost" href="/plc/machines/manifest.json" target="_blank" rel="noopener" title="Machine list and file URLs (JSON)">Manifest</a>
         <button class="btn ghost" type="button" onclick="window.print()">Print / PDF</button>
       </div>
     </header>
@@ -42,34 +42,38 @@
           <div class="s">DVP10SX11R / 11T · 24 VDC · COM2 RS-485 Modbus RTU</div>
         </div>
         <div class="info-tile">
-          <div class="k">Program</div>
-          <div class="v">IMM-01_DVP10SX.dvp</div>
-          <div class="s">WPLSoft 2.53 · 20 rungs · 160 instruction words · SX project</div>
+          <div class="k">Programs</div>
+          <div class="v">IMM-01 … IMM-15_DVP10SX.dvp</div>
+          <div class="s">WPLSoft 2.53 · 15 compiled variants · 20 rungs · 160 words each</div>
         </div>
         <div class="info-tile">
           <div class="k">Wiring</div>
-          <div class="v">X0 only · 1 wire</div>
-          <div class="s">No X1–X3, no Y outputs, no analog · 01 pulse per completed part</div>
+          <div class="v">1 input per machine · X0…X16</div>
+          <div class="s">IMM-01 → X0, IMM-02 → X1 … IMM-15 → X16 · no Y outputs, no analog</div>
         </div>
         <div class="info-tile">
           <div class="k">IoT interface</div>
-          <div class="v">D2000–D2009 + X0</div>
-          <div class="s">10 holding registers (function 03) + X0 discrete input (function 02)</div>
+          <div class="v">D2000–D2009 + Xk</div>
+          <div class="s">10 holding registers (function 03) + that machine's discrete input (function 02, start 0x0400 + n−1)</div>
         </div>
       </section>
 
       <section class="panel">
         <div class="panel-head"><h2>How the program works</h2></div>
         <p class="lead">
-          Only one physical signal is wired: <b>X0 = 01 pulse per completed part</b>. On the first scan the ladder
-          configures COM2 (RS-485) as a Modbus RTU slave (<code>9600 8N1, station 1</code>). A free-running 10 ms
-          timer <code>T200</code> measures the time between X0 pulses. Every X0 rising edge increments the 32-bit
-          parts counter, stores the elapsed cycle time, latches a “pulse seen” flag and restarts the timer. From that
-          timing alone the PLC derives two alarms and a three-state status, published in <code>D2000–D2009</code>.
-          The web dashboard reads those 10 registers and X0; it never writes to the PLC.
+          Only one physical signal is wired per machine: its own input <b>Xk = 01 pulse per completed part</b>
+          (IMM-01 → X0, IMM-02 → X1 … IMM-08 → X7, IMM-09 → X10 … IMM-15 → X16). On the first scan the ladder
+          configures COM2 (RS-485) as a Modbus RTU slave (<code>9600 8N1, station n</code>, where <b>n</b> = machine
+          number 1…15). The logic is identical for all 15 machines — only <code>MOV Kn D1121</code> (slave address),
+          <code>MOV Kn D2000</code> (Machine ID) and the five <code>LDP Xk</code> contacts differ per variant; the
+          diagram below shows <code>Kn = K1</code> and <code>Xk = X0</code> for IMM-01. A free-running 10 ms timer
+          <code>T200</code> measures the time between pulses. Every Xk rising edge increments the 32-bit parts counter,
+          stores the elapsed cycle time, latches a “pulse seen” flag and restarts the timer. From that timing alone the
+          PLC derives two alarms and a three-state status, published in <code>D2000–D2009</code>. The web dashboard reads
+          those 10 registers and Xk; it never writes to the PLC.
         </p>
         <ul class="notes">
-          <li><b>01 machine · 01 wire · 01 pulse:</b> the machine's cycle-complete relay or part sensor closes a dry contact on X0 once per completed shot. The rising edge counts once, even if the contact stays closed longer.</li>
+          <li><b>01 PLC per machine · 01 input · 01 pulse:</b> each machine's cycle-complete relay or part sensor closes a dry contact on its PLC's input Xk once per completed shot (IMM-01 → X0 … IMM-15 → X16). The rising edge counts once, even if the contact stays closed longer.</li>
           <li><b>Parts counter:</b> 32-bit total in <code>D2003:D2004</code> (low word first). Carry into the high word is taken when the low word wraps to zero.</li>
           <li><b>Cycle timing:</b> <code>D2005</code> = last cycle in 0.01 s units; <code>D2006</code> = live time since the last X0 pulse, saturating at 327.67 s; <code>D2007</code> = 0 before the first pulse, 1 afterwards.</li>
           <li><b>States (D2002):</b> 0 Idle (no pulse yet) → 2 Producing (pulse seen and last pulse &lt; 20 s ago) → 7 Stalled (no pulse ≥ 20 s).</li>
@@ -78,17 +82,60 @@
         </ul>
       </section>
 
+      <section class="panel table-panel" id="machines">
+        <div class="panel-head">
+          <h2>15 machine programs — identical 20-rung ladder, Machine ID &amp; COM2 slave = machine number</h2>
+          <span class="hint">compiled WPLSoft 2.53 .dvp + pure .il · download one per machine</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Machine</th><th>COM2 slave address (D1121)</th><th>Machine ID (D2000)</th><th>Compiled WPLSoft project</th><th>Instruction list (IL)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>IMM-01</b></td><td class="addr">1 · K1</td><td class="addr">1 · K1</td><td><a href="/plc/machines/IMM-01_DVP10SX.dvp" download>IMM-01_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-01_DVP10SX.il" target="_blank" rel="noopener">IMM-01_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-02</b></td><td class="addr">2 · K2</td><td class="addr">2 · K2</td><td><a href="/plc/machines/IMM-02_DVP10SX.dvp" download>IMM-02_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-02_DVP10SX.il" target="_blank" rel="noopener">IMM-02_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-03</b></td><td class="addr">3 · K3</td><td class="addr">3 · K3</td><td><a href="/plc/machines/IMM-03_DVP10SX.dvp" download>IMM-03_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-03_DVP10SX.il" target="_blank" rel="noopener">IMM-03_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-04</b></td><td class="addr">4 · K4</td><td class="addr">4 · K4</td><td><a href="/plc/machines/IMM-04_DVP10SX.dvp" download>IMM-04_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-04_DVP10SX.il" target="_blank" rel="noopener">IMM-04_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-05</b></td><td class="addr">5 · K5</td><td class="addr">5 · K5</td><td><a href="/plc/machines/IMM-05_DVP10SX.dvp" download>IMM-05_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-05_DVP10SX.il" target="_blank" rel="noopener">IMM-05_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-06</b></td><td class="addr">6 · K6</td><td class="addr">6 · K6</td><td><a href="/plc/machines/IMM-06_DVP10SX.dvp" download>IMM-06_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-06_DVP10SX.il" target="_blank" rel="noopener">IMM-06_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-07</b></td><td class="addr">7 · K7</td><td class="addr">7 · K7</td><td><a href="/plc/machines/IMM-07_DVP10SX.dvp" download>IMM-07_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-07_DVP10SX.il" target="_blank" rel="noopener">IMM-07_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-08</b></td><td class="addr">8 · K8</td><td class="addr">8 · K8</td><td><a href="/plc/machines/IMM-08_DVP10SX.dvp" download>IMM-08_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-08_DVP10SX.il" target="_blank" rel="noopener">IMM-08_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-09</b></td><td class="addr">9 · K9</td><td class="addr">9 · K9</td><td><a href="/plc/machines/IMM-09_DVP10SX.dvp" download>IMM-09_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-09_DVP10SX.il" target="_blank" rel="noopener">IMM-09_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-10</b></td><td class="addr">10 · K10</td><td class="addr">10 · K10</td><td><a href="/plc/machines/IMM-10_DVP10SX.dvp" download>IMM-10_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-10_DVP10SX.il" target="_blank" rel="noopener">IMM-10_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-11</b></td><td class="addr">11 · K11</td><td class="addr">11 · K11</td><td><a href="/plc/machines/IMM-11_DVP10SX.dvp" download>IMM-11_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-11_DVP10SX.il" target="_blank" rel="noopener">IMM-11_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-12</b></td><td class="addr">12 · K12</td><td class="addr">12 · K12</td><td><a href="/plc/machines/IMM-12_DVP10SX.dvp" download>IMM-12_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-12_DVP10SX.il" target="_blank" rel="noopener">IMM-12_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-13</b></td><td class="addr">13 · K13</td><td class="addr">13 · K13</td><td><a href="/plc/machines/IMM-13_DVP10SX.dvp" download>IMM-13_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-13_DVP10SX.il" target="_blank" rel="noopener">IMM-13_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-14</b></td><td class="addr">14 · K14</td><td class="addr">14 · K14</td><td><a href="/plc/machines/IMM-14_DVP10SX.dvp" download>IMM-14_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-14_DVP10SX.il" target="_blank" rel="noopener">IMM-14_DVP10SX.il</a></td></tr>
+              <tr><td><b>IMM-15</b></td><td class="addr">15 · K15</td><td class="addr">15 · K15</td><td><a href="/plc/machines/IMM-15_DVP10SX.dvp" download>IMM-15_DVP10SX.dvp</a></td><td><a href="/plc/machines/IMM-15_DVP10SX.il" target="_blank" rel="noopener">IMM-15_DVP10SX.il</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="net-foot" style="border-top: 1px solid var(--line)">
+          Every variant is the same compiled 160-word program; only <code>MOV Kn D1121</code> (COM2 slave address),
+          <code>MOV Kn D2000</code> (Machine ID), the input-address words of the five <code>LDP Xk</code> contacts and
+          the equal-length device comments differ.<br />
+          <b>Pulse input per machine:</b> IMM-01 → <code>X0</code>, IMM-02 → <code>X1</code>, IMM-03 → <code>X2</code>,
+          IMM-04 → <code>X3</code>, IMM-05 → <code>X4</code>, IMM-06 → <code>X5</code>, IMM-07 → <code>X6</code>,
+          IMM-08 → <code>X7</code>, IMM-09 → <code>X10</code>, IMM-10 → <code>X11</code>, IMM-11 → <code>X12</code>,
+          IMM-12 → <code>X13</code>, IMM-13 → <code>X14</code>, IMM-14 → <code>X15</code>, IMM-15 → <code>X16</code>
+          (Delta X addresses are octal — no X8/X9). <b>X0–X3 are onboard</b> on the DVP-10SX; <b>X4 and above need
+          input expansion modules</b>. The dashboard reads discrete input <code>0x0400 + (n − 1)</code> for machine n
+          and polls slaves 1…15 round-robin on one RS-485 bus (or one Modbus TCP gateway).
+        </div>
+      </section>
+
       <section class="two-col">
         <div class="panel table-panel">
-          <div class="panel-head"><h2>Wiring — only X0</h2><span class="hint">X0 · 24 VDC sink/source</span></div>
+          <div class="panel-head"><h2>Wiring — one pulse input Xk per machine</h2><span class="hint">X0…X16 · 24 VDC sink/source</span></div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr><th>Address</th><th>Symbol</th><th>Meaning (1 = ON)</th></tr>
               </thead>
               <tbody>
-                <tr><td class="addr">X0</td><td><code>PART_PULSE</code></td><td><b>Only physical input:</b> part-complete pulse, <b>01 pulse per part</b> (dry contact / sensor, pulse &gt; ~30 ms)</td></tr>
-                <tr><td class="addr">X1–X3</td><td>—</td><td>Not used — leave unconnected</td></tr>
+                <tr><td class="addr">Xk</td><td><code>PART_PULSE</code></td><td><b>Only physical input:</b> part-complete pulse, <b>01 pulse per part</b> (dry contact / sensor, pulse &gt; ~30 ms). Machine n input = Xk: IMM-01 → X0 … IMM-08 → X7, IMM-09 → X10 … IMM-15 → X16; diagram shows IMM-01 (X0)</td></tr>
+                <tr><td class="addr">X4+</td><td>—</td><td>Expansion inputs — required for IMM-05…IMM-15 (DVP-10SX has X0–X3 onboard)</td></tr>
                 <tr><td class="addr">Y0–Y1</td><td>—</td><td>Not used — no outputs driven</td></tr>
                 <tr><td class="addr">AI0/AI1/AO0/AO1</td><td>—</td><td>Not used — no analog wiring or scaling</td></tr>
               </tbody>
@@ -110,7 +157,7 @@
                 <tr><td class="addr">D1120</td><td>COM2 format = <code>K129</code> (<code>H0081</code>: 9600 bps, 8 data, no parity, 1 stop)</td></tr>
                 <tr><td class="addr">M1120</td><td>Retain COM2 format</td></tr>
                 <tr><td class="addr">M1143</td><td>COM2 mode: ON = Modbus RTU</td></tr>
-                <tr><td class="addr">D1121</td><td>PLC station / slave ID (set to 1)</td></tr>
+                <tr><td class="addr">D1121</td><td>PLC station / slave ID = machine number <b>n</b> (1…15)</td></tr>
               </tbody>
             </table>
           </div>
@@ -120,9 +167,9 @@
       <section class="panel">
         <div class="panel-head"><h2>Ladder notation (Delta / WPLSoft)</h2></div>
         <div class="legend-grid">
-          <span><code>┤ X0 ├</code> normally open contact (<code>LD</code> / <code>AND</code>)</span>
+          <span><code>┤ Xk ├</code> normally open contact (<code>LD</code> / <code>AND</code>; k = machine input)</span>
           <span><code>┤/ T200 ├</code> normally closed contact</span>
-          <span><code>┤↑X0 ├</code> rising-edge contact (<code>LDP X0</code>)</span>
+          <span><code>┤↑Xk ├</code> rising-edge contact (<code>LDP Xk</code>; IMM-01 = X0, IMM-02 = X1 …)</span>
           <span><code>( SET M1120 )</code> latch relay (<code>SET</code>)</span>
           <span><code>( RST T200 )</code> reset timer (<code>RST</code>)</span>
           <span><code>[ TMR T200 K32767 ]</code> 10 ms timer (T200–T239 base = 10 ms)</span>
@@ -145,11 +192,12 @@
 ──┤ M1002 ├───────────────────────────────────────────[ MOV K129 D1120 ]  9600 bps, 8 data, no parity, 1 stop
 ──┤ M1002 ├───────────────────────────────────────────( SET M1120 )       retain COM2 format
 ──┤ M1002 ├───────────────────────────────────────────( SET M1143 )       COM2 = Modbus RTU (OFF = ASCII)
-──┤ M1002 ├───────────────────────────────────────────[ MOV K1 D1121 ]    PLC station / slave ID = 1</pre>
+──┤ M1002 ├───────────────────────────────────────────[ MOV Kn D1121 ]    PLC station / slave ID = n (K1 shown → IMM-01)</pre>
         <div class="net-foot">
           <code>K129</code> = <code>H0081</code> (baud 8 = 9600, stop 0 = 1 bit, parity 00 = none, data 1 = 8 bits).
-          <code>M1002</code> is ON for one scan after RUN. The dashboard defaults to <code>9600 8N1, Modbus RTU, slave 1</code>.
-          <span class="eq">D1120 := K129 · SET M1120 · SET M1143 · D1121 := K1   (when M1002 = ON)</span>
+          <code>M1002</code> is ON for one scan after RUN. Variant <b>n</b> writes <code>MOV Kn D1121</code>, so machine
+          <b>IMM-nn</b> answers on Modbus slave ID <b>n</b>. The dashboard polls slaves 1…N (N = machines on the bus).
+          <span class="eq">D1120 := K129 · SET M1120 · SET M1143 · D1121 := Kn   (n = 1…15, when M1002 = ON)</span>
         </div>
       </section>
 
@@ -162,7 +210,7 @@
         </div>
         <pre class="ladder">
   M1000
-──┤ M1000 ├───────────────────────────────────────────[ MOV K1 D2000 ]     machine ID = 01
+──┤ M1000 ├───────────────────────────────────────────[ MOV Kn D2000 ]     machine ID = n (K1 shown → IMM-01)
 ──┤ M1000 ├───────────────────────────────────────────[ MOV K102 D2001 ]   program version = v1.02
 ──┤ M1000 ├───────────────────────────────────────────[ TMR T200 K32767 ]  free-running 10 ms timer, 327.67 s max
 ──┤ M1000 ├───────────────────────────────────────────[ MOV T200 D2006 ]   live time since last pulse × 0.01 s</pre>
@@ -177,22 +225,24 @@
       <section class="net">
         <div class="net-head">
           <span class="net-no">NETWORK 3</span>
-          <span class="net-title">X0 pulse handling — 01 pulse = 01 part</span>
-          <span class="net-sub">5 rungs · LDP X0 · D2005 · D2003:D2004 · D2007 · RST T200</span>
+          <span class="net-title">Xk pulse handling — 01 pulse = 01 part</span>
+          <span class="net-sub">5 rungs · LDP Xk · D2005 · D2003:D2004 · D2007 · RST T200</span>
         </div>
         <pre class="ladder">
-  X0 ↑
-──┤↑X0 ├──────────────────────────────────────────────[ MOV T200 D2005 ]     last cycle time × 0.01 s
-──┤↑X0 ├──────────────────────────────────────────────[ ADD D2003 K1 D2003 ] total parts low word + 1
-──┤↑X0 ├──┤= D2003 K0 ├───────────────────────────────[ ADD D2004 K1 D2004 ] carry → total parts high word
-──┤↑X0 ├──────────────────────────────────────────────[ MOV K1 D2007 ]       pulse seen = 1
-──┤↑X0 ├──────────────────────────────────────────────( RST T200 )           restart timer for the next part</pre>
+  Xk ↑   (IMM-01 = X0, IMM-02 = X1 … IMM-08 = X7, IMM-09 = X10 … IMM-15 = X16)
+──┤↑Xk ├──────────────────────────────────────────────[ MOV T200 D2005 ]     last cycle time × 0.01 s
+──┤↑Xk ├──────────────────────────────────────────────[ ADD D2003 K1 D2003 ] total parts low word + 1
+──┤↑Xk ├──┤= D2003 K0 ├───────────────────────────────[ ADD D2004 K1 D2004 ] carry → total parts high word
+──┤↑Xk ├──────────────────────────────────────────────[ MOV K1 D2007 ]       pulse seen = 1
+──┤↑Xk ├──────────────────────────────────────────────( RST T200 )           restart timer for the next part</pre>
         <div class="net-foot">
-          Only the rising edge of X0 acts (<code>LDP X0</code>), so a held contact counts once. 32-bit total parts =
+          Only the rising edge of Xk acts (<code>LDP Xk</code>), so a held contact counts once. Variant <b>n</b> replaces
+          all five contacts with its own input: IMM-01 → <code>LDP X0</code>, IMM-02 → <code>LDP X1</code>, …,
+          IMM-08 → <code>LDP X7</code>, IMM-09 → <code>LDP X10</code>, …, IMM-15 → <code>LDP X16</code>. 32-bit total parts =
           <code>D2004 × 65536 + D2003</code>; carry is taken when the low word wraps to 0. <code>D2005 = 1375</code>
           means 13.75 s. T200 starts at RUN, so the first interval includes the time from RUN to the first pulse (capped
           at 327.67 s).
-          <span class="eq">on ↑X0:  D2005 := T200;  D2003:D2004 := D2003:D2004 + 1;  D2007 := 1;  RST T200</span>
+          <span class="eq">on ↑Xk:  D2005 := T200;  D2003:D2004 := D2003:D2004 + 1;  D2007 := 1;  RST T200</span>
         </div>
       </section>
 
@@ -266,7 +316,7 @@
         </div>
         <div class="net-foot">
           <b>Only these Modbus reads are used:</b> function 03, PDU start <code>0x17D0</code>, quantity 10 (D2000–D2009) and
-          function 02, PDU start <code>0x0400</code>, quantity 1 (X0). Average cycle time, throughput, pulse rate and
+          function 02, PDU start <code>0x0400 + (n − 1)</code>, quantity 1 (machine n input Xk). Average cycle time, throughput, pulse rate and
           <code>alarmWord</code> are calculated by the dashboard/server, not stored in the PLC.
         </div>
       </section>
@@ -274,22 +324,22 @@
       <section class="panel">
         <div class="panel-head"><h2>WPLSoft 2.53 setup steps</h2><span class="hint">20 rungs · 160 words · PLC type SX</span></div>
         <ol class="step-list">
-          <li><b>Open the project:</b> in WPLSoft 2.53 choose <em>File → Open</em> and select <code>plc/IMM-01_DVP10SX.dvp</code> (or download it from this page). The status bar should show PLC type <b>SX</b>, station address 1 and <b>160 / 15,872 Steps</b>.</li>
-          <li><b>Check the ladder:</b> the delivered project was compiled in WPLSoft 2.53 with <em>Compiler → Instruction =&gt; Ladder</em> (“Diagram is complete!”) and <em>Compiler → Ladder =&gt; Instruction</em> (“Compiling is complete!”). Device comments are embedded.</li>
-          <li><b>Source files:</b> <code>plc/build-dvp.js</code> (rungs + encoder), <code>plc/IMM-01_DVP10SX.il</code> (45-line pure IL), <code>plc/templates/DVP10SX_blank.dvp</code> (blank SX template). To rebuild: <code>npm run build:plc</code>, open <code>plc/build/IMM-01_DVP10SX_uncompiled.dvp</code> in WPLSoft, run <em>Compiler → Instruction =&gt; Ladder</em>, then <em>File → Save As</em> over the deliverable after review.</li>
-          <li><b>Wire only X0:</b> +24 VDC supply (20.4–28.8 VDC), machine part-complete dry contact → <b>X0</b> (sink or source per S/S wiring), RS-485 COM2 A/B for Modbus. Do not wire X1–X3 or Y0–Y1. COM1 RS-232 is the WPLSoft programming port.</li>
-          <li><b>Download &amp; run:</b> download via COM1 and set RUN/STOP to RUN. First scan configures COM2 at 9600 8N1, RTU, slave 1.</li>
-          <li><b>Test the simulator:</b> <code>npm start</code> → <code>http://localhost:3000</code> (Simulation mode). One pulse per ~13.75 s cycle; every 5th cycle is ~21.7 s to demonstrate the stall and cycle-high alarms.</li>
-          <li><b>Connect the dashboard:</b> <em>⚙ Connection</em> → Data source <em>Delta DVP-10SX PLC</em> → Transport <em>Serial · Modbus RTU</em> → COM port, <code>9600</code>, <code>8</code>, <code>None</code>, <code>1</code>, slave <code>1</code> → <em>Save &amp; Apply</em>. For a serial device server choose <em>TCP · Modbus TCP gateway</em> (server in Modbus TCP mode).</li>
-          <li><b>Verify one pulse:</b> close X0 once. D2003 increments by 1, D2005 captures the cycle time ×100, D2006 resets to 0, D2007 becomes 1. The dashboard Total Parts, Last/Avg Cycle, Throughput and Signals table should follow.</li>
+          <li><b>Open the project for this machine:</b> in WPLSoft 2.53 choose <em>File → Open</em> and select <code>plc/machines/IMM-nn_DVP10SX.dvp</code> from the table above (machine <b>nn</b> = 01…15). The status bar should show PLC type <b>SX</b>, station address <b>nn</b> and <b>160 / 15,872 Steps</b>. The delivered projects were saved with the compiled ladder and device comments embedded.</li>
+          <li><b>Check the ladder:</b> the project for each machine is the same 20-rung ladder. Only <code>MOV Kn D1121</code> (COM2 slave address), <code>MOV Kn D2000</code> (Machine ID) and the <code>Machine ID = nn</code> comment differ between variants.</li>
+          <li><b>Source files:</b> <code>plc/build-dvp.js</code> (rungs + encoder), <code>plc/machines/IMM-nn_DVP10SX.il</code> (45-line pure IL each), <code>plc/templates/DVP10SX_blank.dvp</code> (blank SX template). To rebuild all 15: <code>npm run build:plc:machines</code> (derives IMM-02…15 from the compiled IMM-01 project and verifies the 160 instruction words). The original IMM-01 staging flow remains <code>npm run build:plc</code>.</li>
+          <li><b>Wire one input Xk on each machine:</b> +24 VDC supply (20.4–28.8 VDC), machine part-complete dry contact → that machine's input <b>Xk</b> (IMM-01 → X0 … IMM-08 → X7, IMM-09 → X10 … IMM-15 → X16; sink or source per S/S wiring). X0–X3 are onboard; X4+ need input expansion modules. Do not wire Y0–Y1. COM1 RS-232 is the WPLSoft programming port. Connect every PLC's RS-485 <b>COM2 A/B</b> to the common Modbus bus (120 Ω termination at both ends).</li>
+          <li><b>Download &amp; run:</b> download variant <code>IMM-nn_DVP10SX.dvp</code> to machine <b>nn</b> via its COM1 programming port and set RUN/STOP to RUN. First scan configures COM2 at 9600 8N1, RTU, slave address = machine number <b>n</b>.</li>
+          <li><b>Test the simulator:</b> <code>npm start</code> → <code>http://localhost:3000</code> (Simulation mode, 15 machines). IMM-06 starts Idle (no pulse yet); IMM-09 and IMM-14 are stopped/Stalled with the 20 s pulse-stall alarm; the other machines run staggered cycles with slow cycles spread across different cycle numbers.</li>
+          <li><b>Connect the dashboard:</b> <em>⚙ Connection</em> → Data source <em>Delta DVP-10SX PLC</em> → Transport <em>Serial · Modbus RTU</em> → COM port (e.g. <code>COM4</code>), <code>9600</code>, <code>8</code>, <code>None</code>, <code>1</code>, <b>Machines on the bus = 15</b> → <em>Save &amp; Apply</em>. The dashboard polls slave IDs 1…15 on that port and shows <b>IMM-01 … IMM-15</b>. For a serial device server choose <em>TCP · Modbus TCP gateway</em> (server in Modbus TCP mode).</li>
+          <li><b>Verify one pulse per machine:</b> close that machine's input Xk once on machine <b>nn</b>. D2000 reads <b>nn</b>, D2003 increments by 1, D2005 captures the cycle time ×100, D2006 resets to 0, D2007 becomes 1. In the dashboard, card <b>IMM-nn</b> updates its Total Parts, Last/Avg Cycle, Throughput and Signals table while the other machines keep their own values.</li>
         </ol>
       </section>
     </main>
 
     <footer class="footer">
       <span>
-        IMM-01 · Delta DVP-10SX (DVP10SX11R/T) · WPLSoft 2.53 · 20 rungs / 160 words · 01 machine · 01 wire · X0 only · 01 pulse per part ·
-        D2000–D2009 + X0 — IoT/monitoring reference, not a safety function.
+        IMM-01…IMM-15 · Delta DVP-10SX (DVP10SX11R/T) · WPLSoft 2.53 · 20 rungs / 160 words each · 01 input per machine (X0…X16) · 01 pulse per part ·
+        D2000–D2009 + Xk — IoT/monitoring reference, not a safety function.
       </span>
     </footer>
   </body>

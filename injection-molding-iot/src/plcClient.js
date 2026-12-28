@@ -147,14 +147,21 @@ class PlcClient {
     pending.reject(err);
   }
 
-  async connect() {
-    if (this.connected) return;
+  /** Open the transport only (no slave probe). Used by the multi-machine fleet poller. */
+  async open() {
+    if (this.link) return;
     if (this.opts.transport === 'tcp') await this._openTcp();
     else await this._openSerial();
+    this.connected = true;
+  }
+
+  async connect() {
+    if (this.connected) return;
+    await this.open();
 
     try {
       // Probe one holding register so PLC ONLINE means "real Modbus reply received".
-      await this._request(readHoldingPdu(MODBUS.dataBlock.start, 1));
+      await this._request(readHoldingPdu(MODBUS.dataBlock.start, 1), this.opts.slaveId);
       this.connected = true;
     } catch (err) {
       await this.drop();
@@ -251,7 +258,7 @@ class PlcClient {
     });
   }
 
-  _request(pdu) {
+  _request(pdu, slaveId = this.opts.slaveId) {
     if (!this.link) return Promise.reject(new Error('Not connected to PLC'));
     if (this._pending) return Promise.reject(new Error('A Modbus request is already in progress'));
 
@@ -265,6 +272,7 @@ class PlcClient {
 
       const pending = {
         pdu,
+        slaveId: slaveId & 0xff,
         txnId: (this._txn = (this._txn + 1) & 0xffff),
         resolve: (value) => {
           clearTimeout(timer);
@@ -280,9 +288,9 @@ class PlcClient {
 
       try {
         if (this.opts.transport === 'tcp') {
-          this.link.write(buildTcpRequest(pending.txnId, this.opts.slaveId, pdu));
+          this.link.write(buildTcpRequest(pending.txnId, pending.slaveId, pdu));
         } else {
-          this.link.write(buildRtuRequest(this.opts.slaveId, pdu));
+          this.link.write(buildRtuRequest(pending.slaveId, pdu));
         }
       } catch (err) {
         this._pending = null;
@@ -310,7 +318,7 @@ class PlcClient {
         const txnId = frame.readUInt16BE(0);
         const unitId = frame[6];
         if (txnId !== pending.txnId) throw new Error('Mismatched Modbus TCP transaction id');
-        if (unitId !== (this.opts.slaveId & 0xff)) throw new Error(`Unexpected Modbus slave id ${unitId}`);
+        if (unitId !== pending.slaveId) throw new Error(`Unexpected Modbus slave id ${unitId}`);
         const responsePdu = frame.subarray(7, total);
         const value = parsePduResponse(pending.pdu, responsePdu);
         this._pending = null;
@@ -320,7 +328,7 @@ class PlcClient {
 
       // Modbus RTU
       if (this._rx.length < 5) return;
-      if (this._rx[0] !== (this.opts.slaveId & 0xff)) throw new Error(`Unexpected Modbus slave id ${this._rx[0]}`);
+      if (this._rx[0] !== pending.slaveId) throw new Error(`Unexpected Modbus slave id ${this._rx[0]}`);
       const fn = this._rx[1];
       if (fn === (pending.pdu[0] | 0x80)) {
         const frame = this._rx.subarray(0, 5);
@@ -354,14 +362,20 @@ class PlcClient {
   }
 
   /**
-   * Read the complete single-wire IMM-01 snapshot:
+   * Read the complete single-wire IMM-01 snapshot from one slave:
    * D2000..D2009 and X0 only.
    * Resolves { registers, inputs }.
    */
-  async read() {
+  async read(slaveId = this.opts.slaveId, inputStart = MODBUS.discreteInputs.start) {
     if (!this.link || !this.connected) throw new Error('Not connected to PLC');
-    const registers = await this._request(readHoldingPdu(MODBUS.dataBlock.start, MODBUS.dataBlock.quantity));
-    const inputs = await this._request(readBitsPdu(0x02, MODBUS.discreteInputs.start, MODBUS.discreteInputs.quantity));
+    const registers = await this._request(
+      readHoldingPdu(MODBUS.dataBlock.start, MODBUS.dataBlock.quantity),
+      slaveId
+    );
+    const inputs = await this._request(
+      readBitsPdu(0x02, inputStart, MODBUS.discreteInputs.quantity),
+      slaveId
+    );
     return { registers, inputs };
   }
 

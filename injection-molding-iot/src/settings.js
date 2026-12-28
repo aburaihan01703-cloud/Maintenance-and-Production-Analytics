@@ -2,6 +2,7 @@
 
 const BAUD_RATES = [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200];
 const PARITIES = ['none', 'even', 'odd'];
+const MAX_MACHINES = 32;
 
 /** Validate a (partial) dashboard connection-settings object. Returns { data } or { error }. */
 function validateSettings(input) {
@@ -64,6 +65,20 @@ function validateSettings(input) {
     }
     out.slaveId = slaveId;
   }
+  if (input.machineCount !== undefined) {
+    const machineCount = Number(input.machineCount);
+    if (!Number.isInteger(machineCount) || machineCount < 1 || machineCount > MAX_MACHINES) {
+      return { error: `Machine count must be an integer between 1 and ${MAX_MACHINES}` };
+    }
+    out.machineCount = machineCount;
+  }
+  if (input.readTimeoutMs !== undefined) {
+    const readTimeoutMs = Number(input.readTimeoutMs);
+    if (!Number.isInteger(readTimeoutMs) || readTimeoutMs < 100 || readTimeoutMs > 5000) {
+      return { error: 'Read timeout must be an integer between 100 and 5000 ms' };
+    }
+    out.readTimeoutMs = readTimeoutMs;
+  }
   if (input.host !== undefined) {
     const host = String(input.host).trim();
     if (!host || host.length > 253 || /\s/.test(host)) {
@@ -91,4 +106,4 @@ function validateSettings(input) {
   return { data: out };
 }
 
-module.exports = { BAUD_RATES, PARITIES, validateSettings };
+module.exports = { BAUD_RATES, PARITIES, MAX_MACHINES, validateSettings };

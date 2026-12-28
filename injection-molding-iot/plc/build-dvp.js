@@ -43,20 +43,47 @@ const MUL = (a, b, dst, note) => ({ kind: 'MUL', args: [a, b, dst], note });
 const DIV = (a, b, dst, note) => ({ kind: 'DIV', args: [a, b, dst], note });
 
 // ---------------------------------------------------------------------------
-// IMM-01 program — Machine 01 / 01 wire / X0 only / 01 pulse per part
+// IMM-01…IMM-15 program — same single-wire logic, one physical input per machine.
+// What differs per machine:
+//   D1121 (COM2 Modbus RTU slave address) = machine number 1..15
+//   D2000 (Machine ID)                    = machine number 1..15
+//   Pulse input Xk                        = X0, X1 … X7, X10 … X16 (octal X addressing)
+// X0–X3 are the DVP-10SX onboard inputs; X4 and above need input expansion modules.
 // ---------------------------------------------------------------------------
-const PROGRAM = [
+const TOTAL_MACHINES = 15;
+const MACHINES_DIR = path.join(HERE, 'machines');
+
+function machineTag(machineNo) {
+  const n = Number(machineNo);
+  if (!Number.isInteger(n) || n < 1 || n > TOTAL_MACHINES) {
+    throw new Error(`machine number must be an integer 1..${TOTAL_MACHINES}`);
+  }
+  return String(n).padStart(2, '0');
+}
+
+/** Machine n pulse input: octal X address X0..X7, X10..X16 (no X8/X9 on Delta). */
+function machineInput(machineNo = 1) {
+  const n = Number(machineNo);
+  machineTag(n);
+  return 'X' + (n - 1).toString(8);
+}
+
+function buildProgram(machineNo = 1) {
+  const n = Number(machineNo);
+  const tag = machineTag(n);
+  const input = machineInput(n);
+  return [
   // --- COM2 (RS-485) slave setup on first scan ------------------------------
   {
-    comment: 'COM2 setup: 9600 8N1, Modbus RTU, station 1',
+    comment: `COM2 setup: 9600 8N1, Modbus RTU, station ${n}`,
     elements: [NO('M1002'), MOV('K129', 'D1120', 'COM2 = 9600 8N1')],
   },
   { comment: 'Retain COM2 format', elements: [NO('M1002'), SET('M1120', 'Retain COM2 format')] },
   { comment: 'Select Modbus RTU mode', elements: [NO('M1002'), SET('M1143', 'COM2 = RTU mode')] },
-  { comment: 'Slave address = 1', elements: [NO('M1002'), MOV('K1', 'D1121', 'PLC station = 1')] },
+  { comment: `Slave address = ${n}`, elements: [NO('M1002'), MOV(`K${n}`, 'D1121', `PLC station = ${n}`)] },
 
   // --- Identity -------------------------------------------------------------
-  { comment: 'Machine ID = 01', elements: [NO('M1000'), MOV('K1', 'D2000', 'Machine ID = 01')] },
+  { comment: `Machine ID = ${tag}`, elements: [NO('M1000'), MOV(`K${n}`, 'D2000', `Machine ID = ${tag}`)] },
   { comment: 'Program version 1.02', elements: [NO('M1000'), MOV('K102', 'D2001', 'Program version 1.02')] },
 
   // --- Free-running 10 ms timer T200 (saturates at 327.67 s) ----------------
@@ -69,26 +96,26 @@ const PROGRAM = [
     elements: [NO('M1000'), MOV('T200', 'D2006', 'Live cycle timer x100')],
   },
 
-  // --- Only physical input: X0 = 01 pulse per completed part ----------------
+  // --- Only physical input: Xk = 01 pulse per completed part ----------------
   {
-    comment: 'X0 rising edge: capture cycle time in 0.01 s units',
-    elements: [RISE('X0'), MOV('T200', 'D2005', 'Last cycle time x100')],
+    comment: `${input} rising edge: capture cycle time in 0.01 s units`,
+    elements: [RISE(input), MOV('T200', 'D2005', 'Last cycle time x100')],
   },
   {
-    comment: 'X0 rising edge: increment 32-bit total parts (low word)',
-    elements: [RISE('X0'), ADD('D2003', 'K1', 'D2003', 'Total parts low + 1')],
+    comment: `${input} rising edge: increment 32-bit total parts (low word)`,
+    elements: [RISE(input), ADD('D2003', 'K1', 'D2003', 'Total parts low + 1')],
   },
   {
-    comment: 'X0 rising edge: carry into total parts high word on 16-bit wrap',
-    elements: [RISE('X0'), CMP('EQ', 'D2003', 'K0'), ADD('D2004', 'K1', 'D2004', 'Total parts high + 1')],
+    comment: `${input} rising edge: carry into total parts high word on 16-bit wrap`,
+    elements: [RISE(input), CMP('EQ', 'D2003', 'K0'), ADD('D2004', 'K1', 'D2004', 'Total parts high + 1')],
   },
   {
-    comment: 'X0 rising edge: latch pulse-seen flag',
-    elements: [RISE('X0'), MOV('K1', 'D2007', 'Pulse seen = 1')],
+    comment: `${input} rising edge: latch pulse-seen flag`,
+    elements: [RISE(input), MOV('K1', 'D2007', 'Pulse seen = 1')],
   },
   {
-    comment: 'X0 rising edge: restart timer for the next cycle',
-    elements: [RISE('X0'), RST('T200', 'Restart cycle timer')],
+    comment: `${input} rising edge: restart timer for the next cycle`,
+    elements: [RISE(input), RST('T200', 'Restart cycle timer')],
   },
 
   // --- Alarms derived only from X0 timing -----------------------------------
@@ -122,23 +149,35 @@ const PROGRAM = [
     comment: 'State 7 = Stalled (no X0 pulse for 20 s or more)',
     elements: [CMP('EQ', 'D2007', 'K1'), CMP('GE', 'D2006', 'K2000'), MOV('K7', 'D2002', 'State 7 Stalled')],
   },
-];
+  ];
+}
 
+function buildDeviceComments(machineNo = 1) {
+  const tag = machineTag(machineNo);
+  const input = machineInput(machineNo);
+  return {
+    [input]: `ONLY physical input: ${input.length === 2 ? '01' : '1'} pulse per part`,
+    D1120: 'COM2 protocol (9600 8N1)',
+    D1121: 'PLC station address',
+    T200: '10 ms cycle timer (327.67 s max)',
+    D2000: `Machine ID = ${tag}`,
+    D2001: 'Program version = 1.02',
+    D2002: 'State: 0 Idle, 2 Producing, 7 Stalled',
+    D2003: 'Total X0 pulses low word',
+    D2004: 'Total X0 pulses high word',
+    D2005: 'Last cycle time x0.01 s',
+    D2006: 'Time since last pulse x0.01 s',
+    D2007: 'Pulse seen flag (0/1)',
+    D2008: 'Alarm 0: pulse stall 20 s',
+    D2009: 'Alarm 1: cycle time >18 s',
+  };
+}
+
+// Machine 01 defaults (kept for backward compatibility with tests and the legacy build).
+const PROGRAM = buildProgram(1);
 const DEVICE_COMMENTS = {
-  X0: 'ONLY physical input: 01 pulse per part',
-  D1120: 'COM2 protocol (9600 8N1)',
+  ...buildDeviceComments(1),
   D1121: 'PLC station address',
-  T200: '10 ms cycle timer (327.67 s max)',
-  D2000: 'Machine ID = 01',
-  D2001: 'Program version = 1.02',
-  D2002: 'State: 0 Idle, 2 Producing, 7 Stalled',
-  D2003: 'Total X0 pulses low word',
-  D2004: 'Total X0 pulses high word',
-  D2005: 'Last cycle time x0.01 s',
-  D2006: 'Time since last pulse x0.01 s',
-  D2007: 'Pulse seen flag (0/1)',
-  D2008: 'Alarm 0: pulse stall 20 s',
-  D2009: 'Alarm 1: cycle time >18 s',
 };
 
 // ---------------------------------------------------------------------------
@@ -285,9 +324,9 @@ function encodeInstruction([mnemonic, args]) {
   throw new Error(`cannot encode instruction ${mnemonic} ${args.join(' ')}`);
 }
 
-function buildIL() {
+function buildIL(machineNo = 1) {
   const lines = [];
-  for (const rung of PROGRAM) {
+  for (const rung of buildProgram(machineNo)) {
     for (const [mnemonic, args] of encodeRung(rung)) {
       lines.push([`${mnemonic}${args.length ? ' ' + args.join(' ') : ''}`, encodeInstruction([mnemonic, args])]);
     }
@@ -323,12 +362,127 @@ function patchProject(template, words, deviceComments) {
   return Buffer.concat([out.subarray(0, bodyStart), body, out.subarray(bodyEnd)]);
 }
 
+function decodeProgramWords(buf) {
+  const key = buf[0x5e];
+  const keyWord = key | (key << 8);
+  const words = [];
+  for (let pos = 0x100; pos < buf.length - 1; pos += 2) {
+    const w = buf.readUInt16LE(pos) ^ keyWord;
+    if (w === EMPTY) break;
+    words.push(w);
+  }
+  return words;
+}
+
+/**
+ * Build a compiled WPLSoft variant for machine n from the WPLSoft-compiled
+ * IMM-01 project. Only the two instruction operands (station address and
+ * machine ID) and the two-digit "Machine ID = NN" device comment change, so
+ * the compiled ladder layout and every section offset stay valid.
+ */
+function patchCompiledProject(compiledBase, machineNo = 1) {
+  const n = Number(machineNo);
+  const tag = machineTag(n);
+  const out = Buffer.from(compiledBase);
+  const key = out[0x5e];
+  const keyWord = key | (key << 8);
+
+  const baseWords = decodeProgramWords(out);
+  const expected1 = buildIL(1).flatMap(([, w]) => w);
+  if (baseWords.length !== expected1.length || baseWords.some((w, i) => w !== expected1[i])) {
+    throw new Error('compiled base project does not match the IMM-01 rung source');
+  }
+
+  const expectedN = buildIL(n).flatMap(([, w]) => w);
+  if (expectedN.length !== baseWords.length) throw new Error('unexpected program length change');
+  for (let i = 0; i < expectedN.length; i++) {
+    if (expectedN[i] !== baseWords[i]) out.writeUInt16LE(expectedN[i] ^ keyWord, 0x100 + i * 2);
+  }
+
+  // Equal-length text replacement keeps every compiled section offset intact.
+  const from = Buffer.from('D2000$&Machine ID = 01', 'latin1');
+  const to = Buffer.from(`D2000$&Machine ID = ${tag}`, 'latin1');
+  if (from.length !== to.length) throw new Error('device comment patch must keep the same length');
+  const at = out.indexOf(from);
+  if (at < 0) throw new Error('Machine ID device comment not found in compiled base project');
+  to.copy(out, at);
+
+  // Equal-length patch of the input device comment: X0 -> Xk (X10+ shortens "01" to "1").
+  const input = machineInput(n);
+  const fromInput = Buffer.from('X0$&ONLY physical input: 01 pulse per part', 'latin1');
+  const toInput = Buffer.from(
+    `${input}$&ONLY physical input: ${input.length === 2 ? '01' : '1'} pulse per part`,
+    'latin1'
+  );
+  if (fromInput.length !== toInput.length) throw new Error('input comment patch must keep the same length');
+  const atInput = out.indexOf(fromInput);
+  if (atInput < 0) throw new Error('input device comment not found in compiled base project');
+  toInput.copy(out, atInput);
+  return out;
+}
+
+/** Build the compiled WPLSoft project + IL for all 15 machines into plc/machines/. */
+function buildAllMachines({ basePath = path.join(HERE, 'IMM-01_DVP10SX.dvp'), outDir = MACHINES_DIR } = {}) {
+  const base = fs.readFileSync(basePath);
+  fs.mkdirSync(outDir, { recursive: true });
+  const manifest = {
+    base: path.basename(basePath),
+    programVersion: 102,
+    rungs: 20,
+    words: 160,
+    machines: [],
+  };
+
+  for (let n = 1; n <= TOTAL_MACHINES; n++) {
+    const tag = String(n).padStart(2, '0');
+    const name = `IMM-${tag}`;
+    const dvp = `${name}_DVP10SX.dvp`;
+    const il = `${name}_DVP10SX.il`;
+    const lines = buildIL(n);
+    const words = lines.flatMap(([, w]) => w);
+    const dvpBytes = patchCompiledProject(base, n);
+    fs.writeFileSync(path.join(outDir, dvp), dvpBytes);
+    fs.writeFileSync(path.join(outDir, il), lines.map(([text]) => text).join('\n') + '\n', 'utf8');
+    manifest.machines.push({
+      machine: n,
+      name,
+      machineId: n,
+      slaveId: n,
+      input: machineInput(n),
+      inputIndex: n - 1,
+      onboardInput: n <= 4,
+      programVersion: 102,
+      rungs: 20,
+      words: words.length,
+      dvp,
+      il,
+      dvpUrl: `/plc/machines/${dvp}`,
+      ilUrl: `/plc/machines/${il}`,
+    });
+  }
+
+  fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  return manifest;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const opt = (name, fallback) => {
     const i = args.indexOf(name);
     return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
   };
+
+  if (args.includes('--all')) {
+    const basePath = opt('--base', path.join(HERE, 'IMM-01_DVP10SX.dvp'));
+    const outDir = opt('--out-dir', MACHINES_DIR);
+    const manifest = buildAllMachines({ basePath, outDir });
+    console.log(`Built ${manifest.machines.length} compiled machine programs in ${outDir}`);
+    console.log(`  IMM-01 … IMM-${TOTAL_MACHINES}: COM2 slave address = Machine ID = 1..${TOTAL_MACHINES}`);
+    console.log('  manifest.json + .dvp + .il written for every machine');
+    return;
+  }
+
+  const machineNo = Number(opt('--machine', 1));
   const templatePath = opt('--template', DEFAULT_TEMPLATE);
   const outPath = opt('--out', DEFAULT_OUT);
   const ilPath = opt('--il', DEFAULT_IL);
@@ -337,13 +491,14 @@ function main() {
   if (template[0x4A + 0] !== 0x01 || template[0x4A + 2] !== 0xd8 || template[0x4A + 3] !== 0x00) {
     throw new Error('template is not the WPLSoft 2.53 DVP-SX blank project');
   }
-  const lines = buildIL();
+  const program = buildProgram(machineNo);
+  const lines = buildIL(machineNo);
   const words = lines.flatMap(([, w]) => w);
-  const out = patchProject(template, words, DEVICE_COMMENTS);
+  const out = patchProject(template, words, buildDeviceComments(machineNo));
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, out);
   fs.writeFileSync(ilPath, lines.map(([text]) => text).join('\n') + '\n', 'utf8');
-  console.log(`Encoded ${PROGRAM.length} rungs, ${words.length} instruction words (${words.length * 2} bytes)`);
+  console.log(`Encoded ${program.length} rungs, ${words.length} instruction words (${words.length * 2} bytes) for IMM-${machineTag(machineNo)}`);
   console.log(`Wrote ${outPath}`);
   console.log(`Wrote ${ilPath}`);
   if (path.resolve(outPath) === path.join(HERE, 'IMM-01_DVP10SX.dvp')) {
@@ -360,4 +515,19 @@ if (require.main === module) {
   }
 }
 
-module.exports = { PROGRAM, DEVICE_COMMENTS, encodeRung, encodeInstruction, buildIL, patchProject };
+module.exports = {
+  PROGRAM,
+  DEVICE_COMMENTS,
+  TOTAL_MACHINES,
+  MACHINES_DIR,
+  buildProgram,
+  buildDeviceComments,
+  machineInput,
+  buildIL,
+  buildAllMachines,
+  patchProject,
+  patchCompiledProject,
+  decodeProgramWords,
+  encodeRung,
+  encodeInstruction,
+};

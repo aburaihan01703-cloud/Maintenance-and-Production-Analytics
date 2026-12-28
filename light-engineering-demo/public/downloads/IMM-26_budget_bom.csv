@@ -1,0 +1,24 @@
+﻿Category,Item,Qty,Unit,Unit low (USD),Unit high (USD),Low (USD),High (USD),Remark
+Chilled-water plant,Water-cooled screw chiller (100 TR),3,each,28000,42000,84000,126000,"2 duty + 1 standby; supply, delivery to site within 50 km"
+Chilled-water plant,"Chilled-water pump (7.5 kW, 65 m³/h)",3,each,1000,2000,3000,5500,VFD panel included in electrical/controls allowance
+Chilled-water plant,"Condenser-water pump (11 kW, 95 m³/h)",3,each,1500,2500,4000,7000,VFD panel included in electrical/controls allowance
+Chilled-water plant,FRP cooling-tower cell (150 TR),3,each,6500,10000,19500,30000,"FRP body, fill, drift eliminator, fan, basin; excludes civil basin/steel"
+Chilled-water plant,"Insulated buffer tank (5,000 L)",1,lot,3500,6000,3500,6000,"PUF insulated, vapour barrier"
+Chilled-water plant,"Hydronic accessories, water treatment & side-stream filter",1,lot,6000,10000,6000,10000,"Expansion tank, air separator, dosing pot, filter, valves, gauges"
+Chilled-water plant,"Chilled & condenser water piping, valves, insulation, supports and installation",1,lot,37000,60000,37000,60000,Allowance; final quantity from routed isometrics
+Chilled-water plant,"Chiller plant electrical, controls, BMS integration & commissioning",1,lot,15000,25000,15000,25000,"Local panels, sensors, PLC/BMS points, sequence testing"
+Chilled-water plant,"Cooling-tower make-up water, softener, treatment & basin works",1,lot,8000,14000,8000,14000,"Make-up line, softener, chemical dosing, basin/plinth allowance"
+Compressed air,"Rotary screw compressor (30 kW, 5 m³/min, VFD)",3,each,6000,10000,18000,30000,"2 duty + 1 standby; oil-flooded, 7.5 bar"
+Compressed air,Refrigerated air dryer (6.5 m³/min),3,each,2000,3000,5500,9000,2 duty + 1 standby; 3°C PDP
+Compressed air,Filter sets with bypass (pre + coalescing),3,set,1000,1500,2500,4000,General plant air quality
+Compressed air,Air receiver (3 m³),2,each,2000,3000,4000,6500,"Vertical, 10 bar design"
+Compressed air,"Condensate oil-water separators, drains & oil management",1,lot,2000,3500,2000,3500,One separator per compressor
+Compressed air,"Compressed-air ring main, drops, valves and installation",1,lot,12000,22000,12000,22000,Galvanised steel / aluminium; DN65 ring main allowance
+Compressed air,Compressor-room ventilation,1,lot,2500,4500,2500,4500,"Exhaust fans, louvres, starters/interlocks"
+Electrical,"Distribution transformer (1600 kVA, 11/0.415 kV)",1,each,29000,45000,29000,45000,"ONAN, Dyn11; excludes HT connection/deposit"
+Electrical,"HT switchgear, metering, protection and HT cabling",1,lot,22000,38000,22000,38000,"11 kV incoming, VCB, CT/PT, relay, surge protection"
+Electrical,"Main LT panel, busbar, MCCs, distribution boards and cabling",1,lot,45000,75000,45000,75000,"Main ACB, MCC-01/02, VFDs, final sub-circuits allowance"
+Electrical,"APFC panel (350 kvar, detuned)",1,lot,9000,14000,9000,14000,Target PF ≥ 0.97
+Electrical,Standby diesel generator (320 kVA) with AMF,1,lot,35000,51000,35000,51000,Essential loads only; excludes full-production backup
+Civil & controls,"Utility building, chiller/compressor/electrical rooms, plinths, trenches & tower yard",1,lot,75000,130000,75000,130000,Only utility areas; main factory building excluded
+Civil & controls,"BMS, energy meters, commissioning, training & documentation",1,lot,18000,30000,18000,30000,"Metering, training, as-built documentation, recommended operating consumables list"

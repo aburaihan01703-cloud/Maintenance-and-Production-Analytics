@@ -1,0 +1,8 @@
+﻿Category,Connected (kW),Demand factor,Demand (kW)
+IMM drive motors,695,0.65,451.8
+Barrel heaters,433,0.55,238.2
+Mold temperature controllers (heaters),141,0.35,49.3
+"Machine auxiliaries (dryers, robots, loaders, granulators)",152,0.6,91.2
+"Chiller plant (chillers, pumps, tower fans)",289,0.667,192.7
+"Compressed-air plant (compressors, dryers, ventilation)",99,0.543,53.8
+"Workshop HVAC, lighting, office & IT (provisional)",80,0.7,56

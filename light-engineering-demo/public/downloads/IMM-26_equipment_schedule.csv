@@ -1,0 +1,18 @@
+﻿Tag,Item,Specification,Qty,Duty/Standby,Unit,Rated kW each
+CH-01…CH-03,Water-cooled screw chiller,100 TR (352 kW) each; CHW 12/17°C; condenser water 37/32°C; COP 5; 70.3 kW input at full load,3,2 duty + 1 standby,each,70.3
+CHWP-01…CHWP-03,"Chilled-water pump (VFD, primary variable flow)",65 m³/h at 28 m head; 7.5 kW motor; 6.9 kW shaft; efficiency 72%,3,2 duty + 1 standby,each,7.5
+CWP-01…CWP-03,Condenser-water pump (VFD),95 m³/h at 28 m head; 11 kW motor; 10.1 kW shaft,3,2 duty + 1 standby,each,11
+CT-01…CT-03,Induced-draft FRP cooling-tower cell,150 TR heat rejection each; 90.7 m³/h rated; 37/32°C; design 35°C DB / 28°C WB; 7.5 kW fan,3,2 duty + 1 standby,each,7.5
+BUF-01,Insulated chilled-water buffer tank,"5,000 L (5.0 m³), closed/vented according to vendor, PUF insulated with vapour barrier, drain and air vent",1,1 duty,lot,0
+HYD-01,Hydronic accessories & water treatment,"Expansion tank ~400 L, air separator, chemical dosing pot, side-stream filter, strainers, pressure/temperature gauges, flow meter, valves and insulation",1,1 duty,lot,0
+AC-01…AC-03,Oil-flooded rotary screw air compressor (VFD),30 kW; 5.0 m³/min FAD at 7.5 bar; integrated aftercooler & moisture separator; 6.00 kW/(m³/min) specific power,3,2 duty + 1 standby,each,30
+DRY-01…DRY-03,Refrigerated compressed-air dryer (air-cooled),6.5 m³/min capacity each; pressure dew point 3°C; 1.5 kW,3,2 duty + 1 standby,each,1.5
+FLT-01…FLT-03,Compressed-air filter set with bypass,"Pre-filter (3 µm) + coalescing/oil-removal filter (0.01 µm, 0.01 mg/m³) + differential-pressure indicators; general plant air to ISO 8573-1:2010 Class 2.4.1",3,2 duty + 1 standby,set,0
+REC-01…REC-02,Vertical compressed-air receiver,"3 m³ each, 10 bar design, ASME/CE or equivalent, automatic drain; total 6 m³ (600 L per m³/min FAD)",2,2 duty,each,0
+COND-01,Condensate oil-water separators & zero-loss drains,"One oil-water separator per compressor plus automatic drains at dryers, filters and receivers; oil-free condensate to drain",1,1 duty,lot,0
+FAN-01…FAN-03,Compressor-room exhaust fan (axial),"9,000 m³/h each; 1.5 kW; interlocked with compressors; low-level inlet louvres on opposite wall",3,2 duty + 1 standby,each,1.5
+TR-01,"Distribution transformer (ONAN, Dyn11)","1600 kVA, 11/0.415 kV, 50 Hz, 3-phase, 4-wire; impedance ~6%; off-load tap changer ±5%; load ~73% at design demand (PF 0.97)",1,1 duty,each,0
+ACB-01,Main LT incomer / busbar,"2500 A ACB, 2500 A busbar, 415 V, 50 Hz, 3-phase 4-wire, Icu ≥ 50 kA; digital power meter with Modbus RTU/TCP",1,1 duty,lot,0
+MCC-01/02,Motor control centres & distribution boards,"MCC-01 IMM auxiliary loads; MCC-02 chiller/air plant; VFDs for pumps, tower fans, compressors; DOL/star-delta/VFD starters; Type-2 coordination study required",1,1 duty,lot,0
+APFC-01,Automatic power-factor correction panel (detuned),"350 kvar in 50 kvar steps (or finer), 7% detuned reactors, microprocessor PF controller, target PF ≥ 0.97, forced ventilation",1,1 duty,lot,0
+DG-01,Standby diesel generator (essential loads),"320 kVA / 256 kW at 0.8 PF, 415 V, 50 Hz, silent canopy, AMF panel, day tank; carries essential building load + one chiller train + one compressor/dryer (187.8 kW, ~73% of DG rating)",1,1 standby,lot,0

@@ -1,0 +1,30 @@
+{
+  "name": "imm26-utility-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IMM-26 Light Engineering Plant — editable utility concept design demo for 26 injection moulding machines: chiller plant, cooling tower, compressed air, electrical demand, equipment schedule, budget, interactive dashboard and printable report. Zero external dependencies.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "build": "node scripts/build-report.mjs",
+    "test": "node --test test/model.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "dev": "node --watch src/server.mjs"
+  },
+  "keywords": [
+    "injection-molding",
+    "utility-sizing",
+    "chiller",
+    "cooling-tower",
+    "compressed-air",
+    "transformer",
+    "engineering-demo",
+    "concept-design"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
