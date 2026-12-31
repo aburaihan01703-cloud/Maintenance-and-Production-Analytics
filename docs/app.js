@@ -34,20 +34,20 @@ function num(v, fallback = 0) { const n = Number(v); return Number.isFinite(n) ?
 // stopFrac: share of the production day lost to planned/unplanned stops (running machines)
 // runShare: share of the day a non-running machine has actually produced
 
-// 12 Ethernet machines — ETH-01 -> ETH-12 (Modbus TCP; IP addresses to be set later)
+// 12 Ethernet machines — numbered 1 -> 12 (Modbus TCP; IP addresses to be set later)
 const ETH_MACHINES = [
-  { id: 'ETH-01', source: 'eth', ip: '', mold: 'LED Bulb Housing 9W',      ct: 19.96, cavity: 1, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 14, running: true },
-  { id: 'ETH-02', source: 'eth', ip: '', mold: 'Round Batten Holder B22',   ct: 36.40, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 22, running: true },
-  { id: 'ETH-03', source: 'eth', ip: '', mold: 'Pendent Holder Body',       ct: 30.35, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 38, running: true },
-  { id: 'ETH-04', source: 'eth', ip: '', mold: 'Ceiling Rose Base',         ct: 88.84, cavity: 2, perf: 0.90, stopFrac: 0.45, runShare: 0.45, reject: 6,  running: false },
-  { id: 'ETH-05', source: 'eth', ip: '', mold: '2-Gang Switch Frame',       ct: 48.88, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 24, running: true },
-  { id: 'ETH-06', source: 'eth', ip: '', mold: 'Distribution Board Door',   ct: 74.67, cavity: 2, perf: 0.89, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
-  { id: 'ETH-07', source: 'eth', ip: '', mold: 'Junction Box Lid',          ct: 30.87, cavity: 2, perf: 0.91, stopFrac: 0.48, runShare: 0.48, reject: 10, running: false },
-  { id: 'ETH-08', source: 'eth', ip: '', mold: 'Modular Switch Rocker',     ct: 46.18, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
-  { id: 'ETH-09', source: 'eth', ip: '', mold: 'Fan Regulator Knob',        ct: 37.21, cavity: 2, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
-  { id: 'ETH-10', source: 'eth', ip: '', mold: 'Plug Top Cover',            ct: 31.42, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 80, running: true },
-  { id: 'ETH-11', source: 'eth', ip: '', mold: 'MCB Enclosure Cover',       ct: 28.03, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 18, running: true },
-  { id: 'ETH-12', source: 'eth', ip: '', mold: 'Cable Gland Nut',           ct: 62.42, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 16, running: true },
+  { id: '1',  source: 'eth', ip: '', mold: 'LED Bulb Housing 9W',      ct: 19.96, cavity: 1, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 14, running: true },
+  { id: '2',  source: 'eth', ip: '', mold: 'Round Batten Holder B22',  ct: 36.40, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 22, running: true },
+  { id: '3',  source: 'eth', ip: '', mold: 'Pendent Holder Body',      ct: 30.35, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 38, running: true },
+  { id: '4',  source: 'eth', ip: '', mold: 'Ceiling Rose Base',        ct: 88.84, cavity: 2, perf: 0.90, stopFrac: 0.45, runShare: 0.45, reject: 6,  running: false },
+  { id: '5',  source: 'eth', ip: '', mold: '2-Gang Switch Frame',      ct: 48.88, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 24, running: true },
+  { id: '6',  source: 'eth', ip: '', mold: 'Distribution Board Door',  ct: 74.67, cavity: 2, perf: 0.89, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
+  { id: '7',  source: 'eth', ip: '', mold: 'Junction Box Lid',         ct: 30.87, cavity: 2, perf: 0.91, stopFrac: 0.48, runShare: 0.48, reject: 10, running: false },
+  { id: '8',  source: 'eth', ip: '', mold: 'Modular Switch Rocker',    ct: 46.18, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
+  { id: '9',  source: 'eth', ip: '', mold: 'Fan Regulator Knob',       ct: 37.21, cavity: 2, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
+  { id: '10', source: 'eth', ip: '', mold: 'Plug Top Cover',           ct: 31.42, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 80, running: true },
+  { id: '11', source: 'eth', ip: '', mold: 'MCB Enclosure Cover',      ct: 28.03, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 18, running: true },
+  { id: '12', source: 'eth', ip: '', mold: 'Cable Gland Nut',          ct: 62.42, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 16, running: true },
 ];
 
 // 15 PLC pulse machines (IMM-01 -> IMM-15): 1 pulse = 1 completed part.
@@ -107,8 +107,8 @@ function defaultConfig() {
   });
   c.breakdownRecords['IMM-05'] = { 'Load/Unload': 25 };
   c.breakdownRecords['IMM-13'] = { 'Maintenance': 40 };
-  c.breakdownRecords['ETH-11'] = { 'Maintenance': 75 };
-  c.breakdownRecords['ETH-05'] = { 'Load/Unload': 20 };
+  c.breakdownRecords['11'] = { 'Maintenance': 75 };
+  c.breakdownRecords['5'] = { 'Load/Unload': 20 };
   return c;
 }
 
