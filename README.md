@@ -6,6 +6,20 @@ Real-time multi-machine IoT dashboard and 15 WPLSoft 2.53 PLC ladder programs fo
 
 ![IMM-01 … IMM-15 Fleet Dashboard](injection-molding-iot/docs/dashboard.png)
 
+## GitHub Pages dashboard (static, no server)
+
+**Live site:** <https://aburaihan01703-cloud.github.io/new-imm-iot/>
+
+The [`docs/`](docs/index.html) folder is a self-contained static production-overview dashboard published with GitHub Pages:
+
+- Top-bar KPI cards: machine status, Overall OEE, Availability, Performance, Quality, Running Time and Downtime
+- Production summary, day-wise OEE trend and day-wise production bar charts (bundled Chart.js, no CDN)
+- Machine-wise table for **IMM-01 → IMM-15** (mold, CT, cavity, shots, pieces, run/stop time, OEE) and Top-5 OEE ranking (best, worst, stopped)
+- Data entry modals for Mold Load/Unload, Breakdown Time and Rejection Entry — edits persist in the browser (`localStorage`), with **Reset demo data** in the footer
+- Fullscreen slideshow mode, Dhaka (UTC+6) clock and responsive layout
+
+It runs entirely in the browser using the same fleet profile as the simulator (IMM-06 Idle, IMM-09 and IMM-14 Stalled, 12 machines producing), so no PLC or Node server is needed for the hosted demo. For real PLC data run the Node dashboard in [`injection-molding-iot/`](injection-molding-iot/README.md). Pages is served from `main` → `/docs`; edit `docs/` and push to update the site.
+
 ## 26-IMM plant utility demo
 
 A separate, editable concept-design demo for a complete light-engineering plant with **all 26 injection moulding machines** lives in [`light-engineering-demo/`](light-engineering-demo/README.md):
@@ -23,6 +37,7 @@ A separate, editable concept-design demo for a complete light-engineering plant 
 
 | Path | Contents |
 | --- | --- |
+| [`docs/`](docs/index.html) | Static GitHub Pages dashboard (client-side simulator, charts, data-entry modals) |
 | [`injection-molding-iot/`](injection-molding-iot/README.md) | The 15-machine IoT dashboard, simulator, Modbus fleet client, tests and documentation |
 | [`injection-molding-iot/plc/machines/`](injection-molding-iot/plc/machines/) | 15 compiled WPLSoft 2.53 projects `IMM-01…IMM-15_DVP10SX.dvp` + `.il` + `manifest.json` (20 rungs / 160 words each; variant n has station = Machine ID = n) |
 | [`injection-molding-iot/plc/IMM-01_DVP10SX.dvp`](injection-molding-iot/plc/IMM-01_DVP10SX.dvp) | Original WPLSoft-saved base project for PLC type **SX** (machine 01) |

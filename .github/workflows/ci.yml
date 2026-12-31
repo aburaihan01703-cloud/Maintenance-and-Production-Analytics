@@ -48,6 +48,7 @@ jobs:
         run: |
           node --check server.js
           for f in src/*.js public/app.js plc/build-dvp.js scripts/smoke.js; do node --check "$f"; done
+          node --check ../docs/app.js
 
       - name: Automated tests (X0-only codec, .dvp parity, Modbus, simulator, poller, settings)
         run: npm test

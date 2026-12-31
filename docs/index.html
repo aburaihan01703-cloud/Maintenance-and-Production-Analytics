@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Injection Molding Machine Overview - Real Time Production Monitoring</title>
+<meta name="description" content="Real-time injection molding machine overview dashboard for IMM-01 to IMM-15 - OEE, production, downtime and rejection monitoring." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1726'/%3E%3Cpath d='M6 22V10h6l4 7 4-7h6v12h-4v-6l-4 7h-4l-4-7v6z' fill='%23f7b733'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="slideshow-btn" id="slideshowBtn" title="Fullscreen slideshow" aria-label="Fullscreen slideshow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <rect x="1" y="1" width="38" height="38" rx="9" fill="#0f1c30" stroke="#24395a" />
+            <rect x="7" y="14" width="10" height="12" rx="2" fill="#f7b733" />
+            <rect x="19" y="16" width="7" height="8" rx="1.5" fill="#ff7a8a" />
+            <rect x="28" y="12" width="5" height="16" rx="1.5" fill="#8ba0bd" />
+          </svg>
+        </div>
+        <div>
+          <strong>Injection Molding Machine Overview</strong>
+          <div class="topbar-sub">Real Time Production Monitoring &middot; IMM-01 &rarr; IMM-15</div>
+        </div>
+      </div>
+      <div class="topright">
+        <span class="clock-wrap"><span class="clock-dot"></span><span id="clock">--:--:--</span></span>
+        <span class="live" title="Built-in simulator running in your browser"><i class="live-dot" id="liveDot"></i><span id="liveText">LIVE</span></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- KPI cards -->
+      <section class="kpis" id="kpis" aria-label="Key performance indicators">
+        <div class="kpi top-amber">
+          <div style="flex:1">
+            <div class="kpi-label">Machine Status</div>
+            <div class="status-list">
+              <div class="status-row"><span class="kpi-label" style="margin:0">Total Machines</span><span class="kpi-value blue" id="machineTotal">--</span></div>
+              <div class="status-row"><span class="kpi-label" style="margin:0">Running</span><span class="kpi-value green" id="machineRunning">--</span></div>
+              <div class="status-row"><span class="kpi-label" style="margin:0">Stop</span><span class="kpi-value red" id="machineStopped">--</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi top-sky">
+          <div class="kpi-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="kpi-label">Overall OEE</div>
+            <div class="kpi-value blue" id="oeeVal">--%</div>
+            <div class="kpi-target">Target: 85.0%</div>
+            <div class="progress"><i id="oeeBar" style="width:0%;background:var(--sky)"></i></div>
+          </div>
+        </div>
+        <div class="kpi top-green">
+          <div class="kpi-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="kpi-label">Availability</div>
+            <div class="kpi-value green" id="availVal">--%</div>
+            <div class="kpi-target">Target: 90.0%</div>
+            <div class="progress"><i id="availBar" style="width:0%;background:var(--green)"></i></div>
+          </div>
+        </div>
+        <div class="kpi top-amber">
+          <div class="kpi-icon yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="kpi-label">Performance</div>
+            <div class="kpi-value yellow" id="perfVal">--%</div>
+            <div class="kpi-target">Target: 95.0%</div>
+            <div class="progress"><i id="perfBar" style="width:0%;background:var(--amber)"></i></div>
+          </div>
+        </div>
+        <div class="kpi top-violet">
+          <div class="kpi-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="kpi-label">Quality</div>
+            <div class="kpi-value purple" id="qualityVal">--%</div>
+            <div class="kpi-target">Target: 98.0%</div>
+            <div class="progress"><i id="qualityBar" style="width:0%;background:var(--violet)"></i></div>
+          </div>
+        </div>
+        <div class="kpi top-sky">
+          <div class="kpi-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="kpi-label">Running Time</div>
+            <div class="kpi-value cyan" id="runTimeVal">--</div>
+            <div class="kpi-target">Today</div>
+          </div>
+        </div>
+        <div class="kpi top-rose">
+          <div class="kpi-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="kpi-label">Downtime</div>
+            <div class="kpi-value red" id="downTimeVal">--</div>
+            <div class="kpi-target">Today</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row: production summary + OEE trend + production trend -->
+      <section class="row row-3">
+        <div class="panel" id="summary">
+          <h3>Production Summary <span>(Today)</span></h3>
+          <div class="summary-list">
+            <div class="summary-item"><span><i class="dot amber"></i>Total Shot</span><strong id="prodShots">--</strong></div>
+            <div class="summary-item"><span><i class="dot sky"></i>Total Pieces</span><strong id="prodPieces">--</strong></div>
+            <div class="summary-item"><span><i class="dot green"></i>Good Pieces</span><strong class="green" id="prodGood">--</strong></div>
+            <div class="summary-item"><span><i class="dot rose"></i>Reject Pieces</span><strong class="red" id="prodReject">--</strong></div>
+          </div>
+        </div>
+
+        <div class="panel top-sky">
+          <h3>OEE Trend <span>(Day-wise)</span></h3>
+          <div class="chart-box"><canvas id="oeeTrendChart" aria-label="OEE trend chart"></canvas></div>
+        </div>
+
+        <div class="panel top-green">
+          <h3>Production <span>(Day-wise)</span></h3>
+          <div class="chart-box"><canvas id="prodTrendChart" aria-label="Production trend chart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Row: machine table + ranking -->
+      <section class="row row-2">
+        <div class="panel" id="machines">
+          <h3>Machine Wise <span>(15 Machines)</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Machine Name</th><th>Mold Name</th><th>CT</th><th>Cavity</th>
+                  <th>Total Shot</th><th>Total Pieces</th><th>Run Time</th><th>Stop Time</th><th>OEE</th>
+                </tr>
+              </thead>
+              <tbody id="machineWiseBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel top-amber" id="ranking">
+          <h3>Top 5 OEE Ranking <span>(OEE)</span></h3>
+          <div class="rank-body">
+            <div class="rank-title"><i class="dot green"></i>BEST OEE</div>
+            <div class="rank-list" id="bestOeeList"></div>
+            <div class="rank-title"><i class="dot rose"></i>WORST OEE</div>
+            <div class="rank-list" id="worstOeeList"></div>
+            <div class="rank-title"><i class="dot amber"></i>STOPPED MACHINES</div>
+            <div class="rank-list" id="stoppedList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row: data entry -->
+      <section class="row row-1" id="entry">
+        <div class="panel">
+          <h3>Data Entry <span>(saved in this browser)</span></h3>
+          <div class="entry-grid">
+            <div class="entry-box top-green" id="moldLoadUnloadCard" role="button" tabindex="0">
+              <h4>Mold Load/Unload</h4>
+              <div class="entry-row"><button class="btn green" id="moldSelectBtn" type="button">SELECT MACHINE</button></div>
+              <div class="hint">Set mold name, actual &amp; running cavity.</div>
+            </div>
+            <div class="entry-box">
+              <h4>Breakdown Time</h4>
+              <div class="entry-row">
+                <button class="btn orange small" id="bdLoadUnloadBtn" type="button">LOAD/UNLOAD</button>
+                <button class="btn orange small" id="bdMaintenanceBtn" type="button">MAINTENANCE</button>
+              </div>
+              <div class="hint">Current breakdown: <b id="breakdownVal" style="color:var(--amber-2)">--</b></div>
+            </div>
+            <div class="entry-box top-sky" id="rejectionEntryCard" role="button" tabindex="0">
+              <h4>Rejection Entry</h4>
+              <div class="entry-row"><button class="btn" id="rejectionSelectBtn" type="button">SELECT MACHINE</button></div>
+              <div class="hint">Set rejection qty per machine.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 IMM-01 &rarr; IMM-15 &middot; Injection Molding IoT Monitoring System
+      <span class="footer-sep">|</span>
+      Static GitHub Pages demo &middot; data simulated in your browser
+      <span class="footer-sep">|</span>
+      <button class="link-btn" id="resetBtn" type="button">Reset demo data</button>
+    </div>
+  </main>
+</div>
+
+<!-- Machine Selector Modal -->
+<div class="modal-overlay" id="machineModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="modalTitle">SELECT MACHINE</span>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="machineListView"><div class="machine-grid" id="machineList"></div></div>
+
+      <div id="moldEntryView" style="display:none">
+        <div class="mold-entry-title" id="selectedMachineName">--</div>
+        <div class="entry-form">
+          <div>
+            <div class="field-label">Mold Name</div>
+            <input id="moldNameInput" type="text" placeholder="Enter mold name" autocomplete="off" />
+          </div>
+          <div>
+            <div class="field-label">Actual Cavity</div>
+            <input id="moldActualCtInput" type="number" min="0" step="1" placeholder="Actual cavity" />
+          </div>
+          <div>
+            <div class="field-label">Running Cavity</div>
+            <input id="moldRunningCtInput" type="number" min="0" step="1" placeholder="Running cavity" />
+          </div>
+          <button class="btn" id="moldNameSaveBtn" type="button">SAVE</button>
+        </div>
+      </div>
+
+      <div id="rejectionEntryView" style="display:none">
+        <div class="mold-entry-title" id="rejectionSelectedMachineName">--</div>
+        <div class="entry-form">
+          <div>
+            <div class="field-label">Rejection Qty</div>
+            <input id="rejectionQtyInput" type="number" min="0" step="1" placeholder="Rejection qty" />
+          </div>
+          <button class="btn" id="rejectionSaveBtn" type="button">SAVE</button>
+        </div>
+      </div>
+
+      <div id="bdTimeView" style="display:none">
+        <div class="mold-entry-title" id="bdSelectedMachineName">--</div>
+        <div class="mold-entry-title" id="bdTypeLabel" style="color:var(--muted);font-size:11px">--</div>
+        <div class="entry-row">
+          <input id="bdHourInput" type="number" min="0" step="1" placeholder="Hour" style="flex:1" />
+          <input id="bdMinInput" type="number" min="0" max="59" step="1" placeholder="Min" style="flex:1" />
+          <button class="btn" id="bdTimeSaveBtn" type="button">SAVE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
