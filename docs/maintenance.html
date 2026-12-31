@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maintenance Workspace · IMM Portal</title>
+<meta name="description" content="Daily maintenance, daily checking and preventive maintenance workspace for the injection molding IIoT portal." />
+<meta name="theme-color" content="#00565c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300565c'/%3E%3Cpath d='M7 22V10h5l4 6 4-6h5v12h-4v-6l-3 5h-4l-3-5v6z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="maintenance.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="portal-back" href="index.html" title="Back to the portal" aria-label="Back to portal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+      <span>Portal</span>
+    </a>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 21V9l6 4V9l6 4V5h4v16H3z" fill="#ffffff" opacity=".95"/><path d="M7 17h2M12 17h2M17 17h1" stroke="#00565c" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong id="topTitle">Maintenance Workspace</strong>
+        <small id="topSub">Injection Molding &middot; IIoT Portal</small>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="save-pill" title="Changes are stored in this browser using localStorage"><i></i>Saved locally</span>
+      <span class="clock" id="clock">--</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow"><i></i><span id="eyebrow">Maintenance</span></span>
+      <h1 id="pageTitle">Maintenance Workspace</h1>
+      <p id="pageDesc">Record maintenance work and review the latest status.</p>
+    </div>
+    <nav class="view-tabs" aria-label="Workspace view">
+      <a class="view-tab" id="tabEntry" href="#">Data Entry</a>
+      <a class="view-tab" id="tabStatus" href="#">Status Dashboard</a>
+    </nav>
+  </div>
+
+  <!-- ============ Data entry view ============ -->
+  <section id="entryView" class="view-section" aria-labelledby="formTitle" hidden>
+    <div class="entry-grid">
+      <form class="panel accent-teal" id="entryForm" novalidate autocomplete="off">
+        <div class="panel-head">
+          <div>
+            <h2 id="formTitle">New Entry</h2>
+            <p id="formSub">Fill in the details below and save.</p>
+          </div>
+          <span class="badge" id="entryBadge">Local entry</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="entryDate">Date <span class="req">*</span></label>
+            <input type="date" id="entryDate" required />
+          </div>
+          <div class="field" id="shiftField">
+            <label for="entryShift">Shift</label>
+            <select id="entryShift">
+              <option value="A">Shift A</option>
+              <option value="B">Shift B</option>
+              <option value="C">Shift C</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="entryTarget" id="targetLabel">Machine / Area <span class="req">*</span></label>
+            <select id="entryTarget" required></select>
+          </div>
+          <div class="field task-field">
+            <label for="entryTask" id="taskLabel">Task / Check Item <span class="req">*</span></label>
+            <select id="entryTask" required></select>
+          </div>
+          <div class="field full">
+            <span class="field-label" id="statusLabel">Status</span>
+            <div class="status-options" id="statusOptions" role="radiogroup" aria-labelledby="statusLabel"></div>
+          </div>
+          <div class="field full">
+            <label for="entryRemarks">Remarks / observations</label>
+            <textarea id="entryRemarks" rows="3" maxlength="400" placeholder="Add details, root cause, action taken or follow-up..."></textarea>
+          </div>
+          <p class="form-hint">Saved in this browser only using <b>localStorage</b> &mdash; no server or PLC connection is required.</p>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="saveBtn" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/></svg>
+              Save Entry
+            </button>
+            <button class="btn btn-ghost" id="resetFormBtn" type="reset">Reset Form</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="panel accent-amber" aria-labelledby="recentTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="recentTitle">Recent Entries</h2>
+            <p id="recentSub">Latest records saved in this browser</p>
+          </div>
+          <span class="badge">Latest 5</span>
+        </div>
+        <div class="recent-stats" aria-label="Quick summary">
+          <div class="mini-stat"><b id="statTotal">0</b><span id="statTotalLabel">Entries</span></div>
+          <div class="mini-stat"><b id="statGood">0</b><span id="statGoodLabel">OK</span></div>
+          <div class="mini-stat"><b id="statOpen">0</b><span id="statOpenLabel">Open issues</span></div>
+        </div>
+        <div class="recent-list" id="recentList"></div>
+        <a class="recent-more" id="recentMore" href="#">Open full status dashboard &#8594;</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ Status dashboard view ============ -->
+  <section id="statusView" class="view-section" aria-label="Status dashboard" hidden>
+    <div class="kpi-grid">
+      <div class="kpi k-teal" id="kpiCardTotal">
+        <div class="kpi-label" id="kpiTotalLabel">Total Entries</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">All saved records</div>
+      </div>
+      <div class="kpi k-good" id="kpiCardGood">
+        <div class="kpi-label" id="kpiGoodLabel">OK</div>
+        <div class="kpi-value" id="kpiGood">0</div>
+        <div class="kpi-sub" id="kpiGoodSub">No action needed</div>
+      </div>
+      <div class="kpi k-warn" id="kpiCardWarn">
+        <div class="kpi-label" id="kpiWarnLabel">Monitor</div>
+        <div class="kpi-value" id="kpiWarn">0</div>
+        <div class="kpi-sub" id="kpiWarnSub">Keep under observation</div>
+      </div>
+      <div class="kpi k-bad" id="kpiCardBad">
+        <div class="kpi-label" id="kpiBadLabel">Issues</div>
+        <div class="kpi-value" id="kpiBad">0</div>
+        <div class="kpi-sub" id="kpiBadSub">Requires follow-up</div>
+      </div>
+    </div>
+
+    <div class="status-grid">
+      <div class="panel accent-teal rate-panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="rateTitle">Completion Rate</h2>
+            <p id="rateSub">Share of records in good standing</p>
+          </div>
+          <span class="badge" id="rateBadge">All time</span>
+        </div>
+        <div class="rate-big"><b id="rateValue">0%</b><span id="rateLabel">of entries are OK</span></div>
+        <div class="progress" role="progressbar" aria-label="Completion rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rateProgress"><i id="rateBar" style="width:0%"></i></div>
+        <p class="rate-note" id="rateNote">Save entries to see the completion trend.</p>
+      </div>
+
+      <div class="panel accent-amber">
+        <div class="panel-head">
+          <div>
+            <h2>Status Breakdown</h2>
+            <p>Record count and share by status</p>
+          </div>
+          <span class="badge" id="breakdownBadge">Local data</span>
+        </div>
+        <div class="bars" id="statusBars"></div>
+      </div>
+    </div>
+
+    <div class="panel records-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Maintenance Records</h2>
+          <p id="recordsSub">Search, filter, export or remove saved entries</p>
+        </div>
+        <span class="badge" id="recordScopeBadge">All records</span>
+      </div>
+
+      <div class="table-tools">
+        <div class="tool-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input type="search" id="filterSearch" placeholder="Search machine, task or remarks..." aria-label="Search records" />
+        </div>
+        <select class="tool-select" id="filterStatus" aria-label="Filter by status"></select>
+        <select class="tool-select" id="filterTarget" aria-label="Filter by machine or section"></select>
+        <span class="tool-spacer"></span>
+        <span class="tool-count" id="tableCount">0 records</span>
+        <button class="btn btn-soft btn-sm" id="exportBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+          Export CSV
+        </button>
+        <button class="btn btn-danger-soft btn-sm" id="resetDataBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset demo data
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="records">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Shift</th>
+              <th scope="col" id="thTarget">Machine / Section</th>
+              <th scope="col" id="thTask">Task / Check</th>
+              <th scope="col">Status</th>
+              <th scope="col">Remarks</th>
+              <th scope="col"><span class="sr-only">Action</span></th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+        <div class="table-empty" id="tableEmpty" hidden>
+          <b>No matching records</b>
+          Adjust the filters, or add a new entry from the Data Entry tab.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>&copy; 2026 Injection Molding &middot; IIoT Portal</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="maintenance.js"></script>
+</body>
+</html>

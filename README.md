@@ -6,17 +6,21 @@ Real-time multi-machine IoT dashboard and 15 WPLSoft 2.53 PLC ladder programs fo
 
 ![IMM-01 … IMM-15 Fleet Dashboard](injection-molding-iot/docs/dashboard.png)
 
-## GitHub Pages dashboard (static, no server)
+## GitHub Pages portal (static, no server)
 
 **Live site:** <https://aburaihan01703-cloud.github.io/new-imm-iot/>
 
-The [`docs/`](docs/index.html) folder is a self-contained static production-overview dashboard published with GitHub Pages:
+The [`docs/`](docs/index.html) folder is a self-contained static portal published with GitHub Pages, themed around the teal **Maintenance & Production Analytics** landing page.
 
-- Top-bar KPI cards: machine status, Overall OEE, Availability, Performance, Quality, Running Time and Downtime
-- Production summary, day-wise OEE trend and day-wise production bar charts (bundled Chart.js, no CDN)
-- Machine-wise table for **27 machines** — **12 Ethernet** (numbered `1 → 12`, Modbus TCP, IP addresses to be set later) + **15 PLC pulse** (`IMM-01 … IMM-15`) — with source/signal column, mold, CT, cavity, shots, pieces, run/stop time, OEE, plus Top-5 OEE ranking (best, worst, stopped)
-- Data entry modals for Mold Load/Unload, Breakdown Time and Rejection Entry over all 27 machines — edits persist in the browser (`localStorage`), with **Reset demo data** in the footer
-- Fullscreen slideshow mode, Dhaka (UTC+6) clock and responsive layout
+- **Portal home** ([`docs/index.html`](docs/index.html)) — module cards for Overall Dashboard, Daily Maintenance, Daily Checking, Preventive Maintenance and Development, with animated sub-menus and hash-based back/forward navigation
+- **Overall Dashboard** ([`docs/overview.html`](docs/overview.html)) — the 27-machine production overview:
+  - Top-bar KPI cards: machine status, Overall OEE, Availability, Performance, Quality, Running Time and Downtime
+  - Production summary, day-wise OEE trend and day-wise production bar charts (bundled Chart.js, no CDN)
+  - Machine-wise table for **27 machines** — **12 Ethernet** (numbered `1 → 12`, Modbus TCP, IP addresses to be set later) + **15 PLC pulse** (`IMM-01 … IMM-15`) — with source/signal column, mold, CT, cavity, shots, pieces, run/stop time, OEE, plus Top-5 OEE ranking (best, worst, stopped)
+  - Data entry modals for Mold Load/Unload, Breakdown Time and Rejection Entry over all 27 machines — edits persist in the browser (`localStorage`), with **Reset demo data** in the footer
+  - Fullscreen slideshow mode, Dhaka (UTC+6) clock, a **Portal** back button and responsive layout
+- **Maintenance workspace** ([`docs/maintenance.html`](docs/maintenance.html)) — Daily Maintenance, Daily Checking (Injection Molding, Chiller Plant, Compressor & Air, Power & Generator) and Preventive Maintenance, each with a data-entry form, recent entries, a status dashboard (KPIs, completion rate, status breakdown), search/status/machine filters, CSV export, delete/reset and seeded demo records saved in the browser (`localStorage`)
+- **Development** — links to the [source repository](https://github.com/aburaihan01703-cloud/new-imm-iot), documentation, PLC ladder/registers, 15 PLC programs and the plant utility concept demo
 
 ### PLC pulse signal — 15 machines on the `LOT_IMM_ISP` ladder
 
@@ -31,7 +35,7 @@ The 15 PLC machines use **1 pulse = 1 completed part** on the 20-channel `LOT_IM
 
 `CH16–CH20` (`X17, X20–X23`) are spare channels on the ladder for future machines. For live data a later RS-485 → gateway/JSON feed can replace the browser simulator; GitHub Pages alone cannot read PLC registers.
 
-It runs entirely in the browser using a 27-machine demo profile (21 running: 9 Ethernet + 12 PLC; 6 stopped: Ethernet 4/6/7 and PLC IMM-06/IMM-09/IMM-14), so no PLC or Node server is needed for the hosted demo. For real PLC data run the Node dashboard in [`injection-molding-iot/`](injection-molding-iot/README.md). Pages is served from `main` → `/docs`; edit `docs/` and push to update the site.
+The overview runs entirely in the browser using a 27-machine demo profile (21 running: 9 Ethernet + 12 PLC; 6 stopped: Ethernet 4/6/7 and PLC IMM-06/IMM-09/IMM-14), and the maintenance workspace uses browser `localStorage` demo records, so no PLC or Node server is needed for the hosted portal. For real PLC data run the Node dashboard in [`injection-molding-iot/`](injection-molding-iot/README.md). Pages is served from `main` → `/docs`; edit `docs/` and push to update the site.
 
 ## 26-IMM plant utility demo
 
@@ -50,7 +54,7 @@ A separate, editable concept-design demo for a complete light-engineering plant 
 
 | Path | Contents |
 | --- | --- |
-| [`docs/`](docs/index.html) | Static GitHub Pages dashboard — 27 machines (12 Ethernet + 15 PLC pulse), charts, data-entry modals |
+| [`docs/`](docs/index.html) | Static GitHub Pages portal — teal landing page, 27-machine [overview dashboard](docs/overview.html), maintenance workspace and Development module |
 | [`injection-molding-iot/`](injection-molding-iot/README.md) | The 15-machine IoT dashboard, simulator, Modbus fleet client, tests and documentation |
 | [`injection-molding-iot/plc/machines/`](injection-molding-iot/plc/machines/) | 15 compiled WPLSoft 2.53 projects `IMM-01…IMM-15_DVP10SX.dvp` + `.il` + `manifest.json` (20 rungs / 160 words each; variant n has station = Machine ID = n) |
 | [`injection-molding-iot/plc/IMM-01_DVP10SX.dvp`](injection-molding-iot/plc/IMM-01_DVP10SX.dvp) | Original WPLSoft-saved base project for PLC type **SX** (machine 01) |

@@ -3,280 +3,328 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Injection Molding Machine Overview - Real Time Production Monitoring</title>
-<meta name="description" content="Real-time injection molding machine overview dashboard for IMM-01 to IMM-15 - OEE, production, downtime and rejection monitoring." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1726'/%3E%3Cpath d='M6 22V10h6l4 7 4-7h6v12h-4v-6l-4 7h-4l-4-7v6z' fill='%23f7b733'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css" />
+<title>IMM Portal — Maintenance &amp; Production Analytics</title>
+<meta name="description" content="Injection Molding IoT portal: overall production dashboard, daily maintenance, daily checking, preventive maintenance and development resources." />
+<meta name="theme-color" content="#00565c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300565c'/%3E%3Cpath d='M7 22V10h5l4 6 4-6h5v12h-4v-6l-3 5h-4l-3-5v6z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="portal.css" />
 </head>
 <body>
-<div class="app">
-  <main>
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="slideshow-btn" id="slideshowBtn" title="Fullscreen slideshow" aria-label="Fullscreen slideshow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg>
-        </button>
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="38" height="38">
-            <rect x="1" y="1" width="38" height="38" rx="9" fill="#0f1c30" stroke="#24395a" />
-            <rect x="7" y="14" width="10" height="12" rx="2" fill="#f7b733" />
-            <rect x="19" y="16" width="7" height="8" rx="1.5" fill="#ff7a8a" />
-            <rect x="28" y="12" width="5" height="16" rx="1.5" fill="#8ba0bd" />
-          </svg>
-        </div>
-        <div>
-          <strong>Injection Molding Machine Overview</strong>
-          <div class="topbar-sub">Real Time Production Monitoring &middot; 12 Ethernet + 15 PLC Pulse (IMM-01 &rarr; IMM-15)</div>
-        </div>
-      </div>
-      <div class="topright">
-        <span class="clock-wrap"><span class="clock-dot"></span><span id="clock">--:--:--</span></span>
-        <span class="live" title="Built-in simulator running in your browser"><i class="live-dot" id="liveDot"></i><span id="liveText">LIVE</span></span>
-      </div>
-    </header>
 
-    <div class="content">
-      <!-- KPI cards -->
-      <section class="kpis" id="kpis" aria-label="Key performance indicators">
-        <div class="kpi top-amber">
-          <div style="flex:1">
-            <div class="kpi-label">Machine Status</div>
-            <div class="status-list">
-              <div class="status-row"><span class="kpi-label" style="margin:0">Total Machines</span><span class="kpi-value blue" id="machineTotal">--</span></div>
-              <div class="status-row"><span class="kpi-label" style="margin:0">Running</span><span class="kpi-value green" id="machineRunning">--</span></div>
-              <div class="status-row"><span class="kpi-label" style="margin:0">Stop</span><span class="kpi-value red" id="machineStopped">--</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="kpi top-sky">
-          <div class="kpi-icon blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div class="kpi-label">Overall OEE</div>
-            <div class="kpi-value blue" id="oeeVal">--%</div>
-            <div class="kpi-target">Target: 85.0%</div>
-            <div class="progress"><i id="oeeBar" style="width:0%;background:var(--sky)"></i></div>
-          </div>
-        </div>
-        <div class="kpi top-green">
-          <div class="kpi-icon green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div class="kpi-label">Availability</div>
-            <div class="kpi-value green" id="availVal">--%</div>
-            <div class="kpi-target">Target: 90.0%</div>
-            <div class="progress"><i id="availBar" style="width:0%;background:var(--green)"></i></div>
-          </div>
-        </div>
-        <div class="kpi top-amber">
-          <div class="kpi-icon yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div class="kpi-label">Performance</div>
-            <div class="kpi-value yellow" id="perfVal">--%</div>
-            <div class="kpi-target">Target: 95.0%</div>
-            <div class="progress"><i id="perfBar" style="width:0%;background:var(--amber)"></i></div>
-          </div>
-        </div>
-        <div class="kpi top-violet">
-          <div class="kpi-icon purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div class="kpi-label">Quality</div>
-            <div class="kpi-value purple" id="qualityVal">--%</div>
-            <div class="kpi-target">Target: 98.0%</div>
-            <div class="progress"><i id="qualityBar" style="width:0%;background:var(--violet)"></i></div>
-          </div>
-        </div>
-        <div class="kpi top-sky">
-          <div class="kpi-icon cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div class="kpi-label">Running Time</div>
-            <div class="kpi-value cyan" id="runTimeVal">--</div>
-            <div class="kpi-target">Today</div>
-          </div>
-        </div>
-        <div class="kpi top-rose">
-          <div class="kpi-icon red">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div class="kpi-label">Downtime</div>
-            <div class="kpi-value red" id="downTimeVal">--</div>
-            <div class="kpi-target">Today</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Row: production summary + OEE trend + production trend -->
-      <section class="row row-3">
-        <div class="panel" id="summary">
-          <h3>Production Summary <span>(Today)</span></h3>
-          <div class="summary-list">
-            <div class="summary-item"><span><i class="dot amber"></i>Total Shot</span><strong id="prodShots">--</strong></div>
-            <div class="summary-item"><span><i class="dot sky"></i>Total Pieces</span><strong id="prodPieces">--</strong></div>
-            <div class="summary-item"><span><i class="dot green"></i>Good Pieces</span><strong class="green" id="prodGood">--</strong></div>
-            <div class="summary-item"><span><i class="dot rose"></i>Reject Pieces</span><strong class="red" id="prodReject">--</strong></div>
-          </div>
-        </div>
-
-        <div class="panel top-sky">
-          <h3>OEE Trend <span>(Day-wise)</span></h3>
-          <div class="chart-box"><canvas id="oeeTrendChart" aria-label="OEE trend chart"></canvas></div>
-        </div>
-
-        <div class="panel top-green">
-          <h3>Production <span>(Day-wise)</span></h3>
-          <div class="chart-box"><canvas id="prodTrendChart" aria-label="Production trend chart"></canvas></div>
-        </div>
-      </section>
-
-      <!-- Row: machine table + ranking -->
-      <section class="row row-2">
-        <div class="panel" id="machines">
-          <h3>Machine Wise <span>(27 Machines)</span></h3>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Machine Name</th><th>Source / Signal</th><th>Mold Name</th><th>CT</th><th>Cavity</th>
-                  <th>Total Shot</th><th>Total Pieces</th><th>Run Time</th><th>Stop Time</th><th>OEE</th>
-                </tr>
-              </thead>
-              <tbody id="machineWiseBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel top-amber" id="ranking">
-          <h3>Top 5 OEE Ranking <span>(OEE)</span></h3>
-          <div class="rank-body">
-            <div class="rank-title"><i class="dot green"></i>BEST OEE</div>
-            <div class="rank-list" id="bestOeeList"></div>
-            <div class="rank-title"><i class="dot rose"></i>WORST OEE</div>
-            <div class="rank-list" id="worstOeeList"></div>
-            <div class="rank-title"><i class="dot amber"></i>STOPPED MACHINES</div>
-            <div class="rank-list" id="stoppedList"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Row: data entry -->
-      <section class="row row-1" id="entry">
-        <div class="panel">
-          <h3>Data Entry <span>(saved in this browser)</span></h3>
-          <div class="entry-grid">
-            <div class="entry-box top-green" id="moldLoadUnloadCard" role="button" tabindex="0">
-              <h4>Mold Load/Unload</h4>
-              <div class="entry-row"><button class="btn green" id="moldSelectBtn" type="button">SELECT MACHINE</button></div>
-              <div class="hint">Set mold name, actual &amp; running cavity.</div>
-            </div>
-            <div class="entry-box">
-              <h4>Breakdown Time</h4>
-              <div class="entry-row">
-                <button class="btn orange small" id="bdLoadUnloadBtn" type="button">LOAD/UNLOAD</button>
-                <button class="btn orange small" id="bdMaintenanceBtn" type="button">MAINTENANCE</button>
-              </div>
-              <div class="hint">Current breakdown: <b id="breakdownVal" style="color:var(--amber-2)">--</b></div>
-            </div>
-            <div class="entry-box top-sky" id="rejectionEntryCard" role="button" tabindex="0">
-              <h4>Rejection Entry</h4>
-              <div class="entry-row"><button class="btn" id="rejectionSelectBtn" type="button">SELECT MACHINE</button></div>
-              <div class="hint">Set rejection qty per machine.</div>
-            </div>
-          </div>
-
-          <div class="plc-info">
-            <div class="plc-info-title">
-              <span class="src-badge plc">PLC</span>
-              Pulse counter ladder &mdash; <b>LOT_IMM_ISP</b> (Delta DVP-10SX, 20 channels, 1 pulse = 1 completed part)
-            </div>
-            <div class="plc-info-body">
-              <span><b>15 machines</b> IMM-01 &rarr; IMM-15 &middot; CH01&ndash;CH15</span>
-              <span><b>Inputs</b> X0&ndash;X7, X10&ndash;X16</span>
-              <span><b>Total counters</b> D240&ndash;D268 (32-bit)</span>
-              <span><b>Shift M0 / M1</b> D280&ndash;D308 / D320&ndash;D348</span>
-              <span><b>Archive</b> D400&ndash;D428 / D440&ndash;D468</span>
-              <span><b>Spare channels</b> CH16&ndash;CH20 (X17, X20&ndash;X23)</span>
-              <span><span class="src-badge eth">ETH</span> 12 machines &middot; 1 &rarr; 12 &middot; IP to be set later</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="footer">
-      &copy; 2026 &middot; 12 Ethernet + 15 PLC Pulse (IMM-01 &rarr; IMM-15) &middot; Injection Molding IoT Monitoring System
-      <span class="footer-sep">|</span>
-      Static GitHub Pages demo &middot; data simulated in your browser
-      <span class="footer-sep">|</span>
-      <button class="link-btn" id="resetBtn" type="button">Reset demo data</button>
-    </div>
-  </main>
-</div>
-
-<!-- Machine Selector Modal -->
-<div class="modal-overlay" id="machineModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-head">
-      <span class="modal-title" id="modalTitle">SELECT MACHINE</span>
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div id="machineListView"><div class="machine-grid" id="machineList"></div></div>
-
-      <div id="moldEntryView" style="display:none">
-        <div class="mold-entry-title" id="selectedMachineName">--</div>
-        <div class="entry-form">
-          <div>
-            <div class="field-label">Mold Name</div>
-            <input id="moldNameInput" type="text" placeholder="Enter mold name" autocomplete="off" />
-          </div>
-          <div>
-            <div class="field-label">Actual Cavity</div>
-            <input id="moldActualCtInput" type="number" min="0" step="1" placeholder="Actual cavity" />
-          </div>
-          <div>
-            <div class="field-label">Running Cavity</div>
-            <input id="moldRunningCtInput" type="number" min="0" step="1" placeholder="Running cavity" />
-          </div>
-          <button class="btn" id="moldNameSaveBtn" type="button">SAVE</button>
-        </div>
-      </div>
-
-      <div id="rejectionEntryView" style="display:none">
-        <div class="mold-entry-title" id="rejectionSelectedMachineName">--</div>
-        <div class="entry-form">
-          <div>
-            <div class="field-label">Rejection Qty</div>
-            <input id="rejectionQtyInput" type="number" min="0" step="1" placeholder="Rejection qty" />
-          </div>
-          <button class="btn" id="rejectionSaveBtn" type="button">SAVE</button>
-        </div>
-      </div>
-
-      <div id="bdTimeView" style="display:none">
-        <div class="mold-entry-title" id="bdSelectedMachineName">--</div>
-        <div class="mold-entry-title" id="bdTypeLabel" style="color:var(--muted);font-size:11px">--</div>
-        <div class="entry-row">
-          <input id="bdHourInput" type="number" min="0" step="1" placeholder="Hour" style="flex:1" />
-          <input id="bdMinInput" type="number" min="0" max="59" step="1" placeholder="Min" style="flex:1" />
-          <button class="btn" id="bdTimeSaveBtn" type="button">SAVE</button>
-        </div>
-      </div>
-    </div>
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-text">Injection Molding &middot; Light Engineering</div>
   </div>
-</div>
+</header>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<main>
+  <!-- ============ Landing ============ -->
+  <section id="landing" aria-labelledby="landingTitle">
+    <h1 class="landing-title" id="landingTitle">Maintenance &amp; Production Analytics</h1>
+    <p class="landing-sub"><b>27 machines</b> &middot; 12 Ethernet + 15 PLC pulse &middot; Select a module to begin</p>
 
-<script src="chart.umd.min.js"></script>
-<script src="app.js"></script>
+    <div class="cards">
+      <a class="card-btn" href="overview.html" title="Open the 27-machine production overview">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="26" r="16" fill="#e5f2f2" stroke="#00565c" stroke-width="3"/>
+            <path d="M11.5 31a13.2 13.2 0 0 1 25 0" stroke="#2b9aa0" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M24 26l7.5-8" stroke="#f2a33a" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="24" cy="26" r="3.2" fill="#00565c"/>
+            <path d="M10 42h28" stroke="#00565c" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="label">Overall Dashboard</span>
+        <span class="sub-label">27-machine production overview</span>
+      </a>
+
+      <button class="card-btn" type="button" data-route="daily" aria-controls="daily">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 7.5l3.1 2.3 3.8-.4 1.5 3.5 3.5 1.5-.4 3.8L37.8 24l-2.3 3.1.4 3.8-3.5 1.5-1.5 3.5-3.8-.4L24 38.5l-3.1-2.3-3.8.4-1.5-3.5-3.5-1.5.4-3.8L10.2 24l2.3-3.1-.4-3.8 3.5-1.5 1.5-3.5 3.8.4L24 7.5z" fill="#e5f2f2" stroke="#00565c" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="24" cy="23" r="6.6" fill="#ffffff" stroke="#2b9aa0" stroke-width="3"/>
+            <path d="M24 18.5v5l3.2 2.1" stroke="#f2a33a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="label">Daily Maintenance</span>
+        <span class="sub-label">Log tasks &amp; view status</span>
+      </button>
+
+      <button class="card-btn" type="button" data-route="checking" aria-controls="checking">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="11" y="10" width="26" height="31" rx="5" fill="#ffffff" stroke="#00565c" stroke-width="3"/>
+            <rect x="17.5" y="6" width="13" height="8" rx="3" fill="#2b9aa0" stroke="#00565c" stroke-width="2.2"/>
+            <path d="M17.5 22.5l2.6 2.6 5-5.2M17.5 31.5l2.6 2.6 5-5.2" stroke="#f2a33a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M29 23.5h3.5M29 32.5h3.5" stroke="#00565c" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="label">Daily Checking</span>
+        <span class="sub-label">IMM, chiller, air &amp; power</span>
+      </button>
+
+      <button class="card-btn" type="button" data-route="preventive" aria-controls="preventive">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 6.5l13 5v9.2c0 8.2-5.2 13.8-13 17.3-7.8-3.5-13-9.1-13-17.3v-9.2l13-5z" fill="#e5f2f2" stroke="#00565c" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M17.2 24.2l5 5 9.3-10.2" stroke="#2b9aa0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36.5" cy="10.5" r="4.2" fill="#f2a33a" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="label">Preventive<br>Maintenance</span>
+        <span class="sub-label">Plan, track &amp; complete PM</span>
+      </button>
+
+      <button class="card-btn dev-card" type="button" data-route="development" aria-controls="development">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="6.5" y="9" width="35" height="30" rx="6" fill="#0f2e35"/>
+            <path d="M7 18h34" stroke="#2b9aa0" stroke-width="2.2"/>
+            <circle cx="12.5" cy="13.5" r="1.5" fill="#ff8c9a"/>
+            <circle cx="17.5" cy="13.5" r="1.5" fill="#f2a33a"/>
+            <circle cx="22.5" cy="13.5" r="1.5" fill="#7fe3b0"/>
+            <path d="M18.5 24l-4.2 4 4.2 4M29.5 24l4.2 4-4.2 4M25.8 22.5l-3.6 11" stroke="#b9eef0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="label">Development</span>
+        <span class="sub-label">Repos, docs &amp; PLC resources</span>
+      </button>
+    </div>
+
+    <div class="stat-pills" aria-label="Project highlights">
+      <span class="stat-pill"><i></i><b>27</b> machines monitored</span>
+      <span class="stat-pill"><i></i><b>15</b> PLC ladder programs</span>
+      <span class="stat-pill"><i></i><b>100%</b> static &amp; browser-based</span>
+    </div>
+  </section>
+
+  <!-- ============ Daily Maintenance ============ -->
+  <section id="daily" class="sub-panel" aria-labelledby="dailyTitle">
+    <h2 class="sub-title" id="dailyTitle">Daily Maintenance Task</h2>
+    <p class="sub-desc">Select an option &middot; saved in this browser</p>
+    <div class="sub-cards">
+      <a class="sub-btn" href="maintenance.html?module=daily&amp;view=entry">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M15.5 16h17M15.5 24h10M15.5 32h6"/><path d="M30.5 28.5l5.5-5.5 3.5 3.5-5.5 5.5-4.5.9 1-4.4z" fill="#e5f2f2"/></svg>
+        </span>
+        <span class="slabel">Data Entry</span>
+        <span class="ssub">Log maintenance work</span>
+      </a>
+      <a class="sub-btn" href="maintenance.html?module=daily&amp;view=status">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="6"/><path d="M15 32v-8M24 32V16M33 32v-5"/><path d="M13 12h6" stroke="#f2a33a"/></svg>
+        </span>
+        <span class="slabel">Daily Status</span>
+        <span class="ssub">KPIs &amp; recent records</span>
+      </a>
+    </div>
+    <button class="sub-back" type="button" data-back="landing">&#8592; Back to Main Menu</button>
+  </section>
+
+  <!-- ============ Daily Checking ============ -->
+  <section id="checking" class="sub-panel" aria-labelledby="checkingTitle">
+    <h2 class="sub-title" id="checkingTitle">Daily Checking</h2>
+    <p class="sub-desc">Select a section to record checks or open its dashboard</p>
+    <div class="sub-cards">
+      <button class="sub-btn" type="button" data-route="dc-imm">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="13" height="14" rx="2.5"/><rect x="21.5" y="21" width="10" height="8" rx="2"/><path d="M34 13h7v24h-7z"/><path d="M11 34v5M39 34v5M10 23h5"/></svg>
+        </span>
+        <span class="slabel">Injection Molding</span>
+        <span class="ssub">27 machines</span>
+      </button>
+      <button class="sub-btn" type="button" data-route="dc-chiller">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v34M9.3 15.5l29.4 17M38.7 15.5l-29.4 17"/><path d="M18.5 9.5L24 14l5.5-4.5M18.5 38.5L24 34l5.5 4.5"/></svg>
+        </span>
+        <span class="slabel">Chiller Plant</span>
+        <span class="ssub">Chiller &amp; cooling tower</span>
+      </button>
+      <button class="sub-btn" type="button" data-route="dc-air">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h21a5 5 0 1 0-5-5M7 25h30a5 5 0 1 1-5 5M7 32h15a4 4 0 1 1-4 4"/></svg>
+        </span>
+        <span class="slabel">Compressor &amp; Air</span>
+        <span class="ssub">Compressor, dryer &amp; ring main</span>
+      </button>
+      <button class="sub-btn" type="button" data-route="dc-power">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 6L11 27h11l-2 15 17-22H26l1-14z" fill="#e5f2f2"/></svg>
+        </span>
+        <span class="slabel">Power &amp; Generator</span>
+        <span class="ssub">Substation, APFC &amp; DG</span>
+      </button>
+    </div>
+    <button class="sub-back" type="button" data-back="landing">&#8592; Back to Main Menu</button>
+  </section>
+
+  <!-- Daily checking section panels -->
+  <section id="dc-imm" class="sub-panel" aria-labelledby="dcImmTitle">
+    <h2 class="sub-title" id="dcImmTitle">Injection Molding</h2>
+    <p class="sub-desc">Select an option</p>
+    <div class="sub-cards">
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=entry&amp;section=Injection%20Molding">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M15.5 16h17M15.5 24h10M15.5 32h6"/><path d="M30.5 28.5l5.5-5.5 3.5 3.5-5.5 5.5-4.5.9 1-4.4z" fill="#e5f2f2"/></svg>
+        </span>
+        <span class="slabel">Data Entry</span>
+        <span class="ssub">Record daily checks</span>
+      </a>
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=status&amp;section=Injection%20Molding">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="6"/><path d="M15 32v-8M24 32V16M33 32v-5"/><path d="M13 12h6" stroke="#f2a33a"/></svg>
+        </span>
+        <span class="slabel">Dashboard</span>
+        <span class="ssub">Check status &amp; history</span>
+      </a>
+    </div>
+    <button class="sub-back" type="button" data-back="checking">&#8592; Back to Daily Checking</button>
+  </section>
+
+  <section id="dc-chiller" class="sub-panel" aria-labelledby="dcChillerTitle">
+    <h2 class="sub-title" id="dcChillerTitle">Chiller Plant</h2>
+    <p class="sub-desc">Select an option</p>
+    <div class="sub-cards">
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=entry&amp;section=Chiller%20Plant">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M15.5 16h17M15.5 24h10M15.5 32h6"/><path d="M30.5 28.5l5.5-5.5 3.5 3.5-5.5 5.5-4.5.9 1-4.4z" fill="#e5f2f2"/></svg>
+        </span>
+        <span class="slabel">Data Entry</span>
+        <span class="ssub">Record daily checks</span>
+      </a>
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=status&amp;section=Chiller%20Plant">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="6"/><path d="M15 32v-8M24 32V16M33 32v-5"/><path d="M13 12h6" stroke="#f2a33a"/></svg>
+        </span>
+        <span class="slabel">Dashboard</span>
+        <span class="ssub">Check status &amp; history</span>
+      </a>
+    </div>
+    <button class="sub-back" type="button" data-back="checking">&#8592; Back to Daily Checking</button>
+  </section>
+
+  <section id="dc-air" class="sub-panel" aria-labelledby="dcAirTitle">
+    <h2 class="sub-title" id="dcAirTitle">Compressor &amp; Air</h2>
+    <p class="sub-desc">Select an option</p>
+    <div class="sub-cards">
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=entry&amp;section=Compressor%20%26%20Air">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M15.5 16h17M15.5 24h10M15.5 32h6"/><path d="M30.5 28.5l5.5-5.5 3.5 3.5-5.5 5.5-4.5.9 1-4.4z" fill="#e5f2f2"/></svg>
+        </span>
+        <span class="slabel">Data Entry</span>
+        <span class="ssub">Record daily checks</span>
+      </a>
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=status&amp;section=Compressor%20%26%20Air">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="6"/><path d="M15 32v-8M24 32V16M33 32v-5"/><path d="M13 12h6" stroke="#f2a33a"/></svg>
+        </span>
+        <span class="slabel">Dashboard</span>
+        <span class="ssub">Check status &amp; history</span>
+      </a>
+    </div>
+    <button class="sub-back" type="button" data-back="checking">&#8592; Back to Daily Checking</button>
+  </section>
+
+  <section id="dc-power" class="sub-panel" aria-labelledby="dcPowerTitle">
+    <h2 class="sub-title" id="dcPowerTitle">Power &amp; Generator</h2>
+    <p class="sub-desc">Select an option</p>
+    <div class="sub-cards">
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=entry&amp;section=Power%20%26%20Generator">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M15.5 16h17M15.5 24h10M15.5 32h6"/><path d="M30.5 28.5l5.5-5.5 3.5 3.5-5.5 5.5-4.5.9 1-4.4z" fill="#e5f2f2"/></svg>
+        </span>
+        <span class="slabel">Data Entry</span>
+        <span class="ssub">Record daily checks</span>
+      </a>
+      <a class="sub-btn" href="maintenance.html?module=dc&amp;view=status&amp;section=Power%20%26%20Generator">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="6"/><path d="M15 32v-8M24 32V16M33 32v-5"/><path d="M13 12h6" stroke="#f2a33a"/></svg>
+        </span>
+        <span class="slabel">Dashboard</span>
+        <span class="ssub">Check status &amp; history</span>
+      </a>
+    </div>
+    <button class="sub-back" type="button" data-back="checking">&#8592; Back to Daily Checking</button>
+  </section>
+
+  <!-- ============ Preventive Maintenance ============ -->
+  <section id="preventive" class="sub-panel" aria-labelledby="preventiveTitle">
+    <h2 class="sub-title" id="preventiveTitle">Preventive Maintenance</h2>
+    <p class="sub-desc">Plan, track and close out scheduled maintenance</p>
+    <div class="sub-cards">
+      <a class="sub-btn" href="maintenance.html?module=pm&amp;view=entry">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="11" width="32" height="29" rx="5"/><path d="M8 20h32M16 7v8M32 7v8"/><path d="M17 28l5 5 9-10" stroke="#2b9aa0"/></svg>
+        </span>
+        <span class="slabel">PM Data Entry</span>
+        <span class="ssub">Schedule or complete a task</span>
+      </a>
+      <a class="sub-btn" href="maintenance.html?module=pm&amp;view=status">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6.5l13 5v9.2c0 8.2-5.2 13.8-13 17.3-7.8-3.5-13-9.1-13-17.3v-9.2l13-5z" fill="#e5f2f2"/><path d="M18 24l4.5 4.5 8-9" stroke="#f2a33a"/></svg>
+        </span>
+        <span class="slabel">PM Dashboard</span>
+        <span class="ssub">Completion status &amp; records</span>
+      </a>
+    </div>
+    <button class="sub-back" type="button" data-back="landing">&#8592; Back to Main Menu</button>
+  </section>
+
+  <!-- ============ Development ============ -->
+  <section id="development" class="sub-panel" aria-labelledby="developmentTitle">
+    <h2 class="sub-title" id="developmentTitle">Development</h2>
+    <p class="sub-desc">Source code, documentation and engineering resources</p>
+    <div class="sub-cards dense">
+      <a class="sub-btn" href="https://github.com/aburaihan01703-cloud/new-imm-iot" target="_blank" rel="noopener noreferrer">
+        <span class="sicon dark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </span>
+        <span class="slabel">Source Repository</span>
+        <span class="ssub">new-imm-iot &middot; main</span>
+        <span class="sub-target">Open GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
+      </a>
+      <a class="sub-btn" href="https://github.com/aburaihan01703-cloud/new-imm-iot/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a4 4 0 0 1 4-4h26v31H13a4 4 0 0 0-4 4V11z"/><path d="M9 39a4 4 0 0 1 4-4h26"/><path d="M17 15h13M17 22h9" stroke="#2b9aa0"/></svg>
+        </span>
+        <span class="slabel">Documentation</span>
+        <span class="ssub">Project guide &amp; architecture</span>
+        <span class="sub-target">Read on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
+      </a>
+      <a class="sub-btn" href="https://github.com/aburaihan01703-cloud/new-imm-iot/blob/main/injection-molding-iot/plc/LADDER.md" target="_blank" rel="noopener noreferrer">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="22" height="22" rx="4"/><rect x="19" y="19" width="10" height="10" rx="2" stroke="#2b9aa0"/><path d="M18 6v7M24 6v7M30 6v7M18 35v7M24 35v7M30 35v7M6 18h7M6 24h7M6 30h7M35 18h7M35 24h7M35 30h7"/></svg>
+        </span>
+        <span class="slabel">PLC Ladder &amp; Registers</span>
+        <span class="ssub">DVP-10SX &middot; X0 pulse input</span>
+        <span class="sub-target">View on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
+      </a>
+      <a class="sub-btn" href="https://github.com/aburaihan01703-cloud/new-imm-iot/tree/main/injection-molding-iot/plc/machines" target="_blank" rel="noopener noreferrer">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 4-4h10l5 6h11a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V13z"/><path d="M7 21h34" stroke="#2b9aa0"/></svg>
+        </span>
+        <span class="slabel">PLC Program Library</span>
+        <span class="ssub">IMM-01 &rarr; IMM-15 WPLSoft files</span>
+        <span class="sub-target">Browse files <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
+      </a>
+      <a class="sub-btn" href="https://github.com/aburaihan01703-cloud/new-imm-iot/tree/main/light-engineering-demo" target="_blank" rel="noopener noreferrer">
+        <span class="sicon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 41V21l10 6v-6l10 6v-6l10 6V13h6v28H6z" fill="#e5f2f2"/><path d="M13 34h5M25 34h4M36 24h1"/></svg>
+        </span>
+        <span class="slabel">Plant Utility Concept</span>
+        <span class="ssub">IMM-26 utilities &amp; budget demo</span>
+        <span class="sub-target">View on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
+      </a>
+    </div>
+
+    <button class="sub-back" type="button" data-back="landing">&#8592; Back to Main Menu</button>
+  </section>
+
+  <footer class="site-foot">
+    <span>&copy; 2026 Injection Molding &middot; IIoT Portal</span>
+  </footer>
+</main>
+
+<script src="portal.js"></script>
 </body>
 </html>
