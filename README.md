@@ -8,7 +8,7 @@ Real-time multi-machine IoT dashboard and 15 WPLSoft 2.53 PLC ladder programs fo
 
 ## GitHub Pages portal (static, no server)
 
-**Live site:** <https://aburaihan01703-cloud.github.io/new-imm-iot/>
+**Live site:** <https://aburaihan01703-cloud.github.io/Maintenance-Dashboard/>
 
 The [`docs/`](docs/index.html) folder is a self-contained static portal published with GitHub Pages, themed around the teal **Maintenance & Production Analytics** landing page.
 
@@ -20,7 +20,7 @@ The [`docs/`](docs/index.html) folder is a self-contained static portal publishe
   - Data entry modals for Mold Load/Unload, Breakdown Time and Rejection Entry over all 27 machines — edits persist in the browser (`localStorage`), with **Reset demo data** in the footer
   - Fullscreen slideshow mode, Dhaka (UTC+6) clock, a **Portal** back button and responsive layout
 - **Maintenance workspace** ([`docs/maintenance.html`](docs/maintenance.html)) — Daily Maintenance, Daily Checking (Injection Molding, Chiller Plant, Compressor & Air, Power & Generator) and Preventive Maintenance, each with a data-entry form, recent entries, a status dashboard (KPIs, completion rate, status breakdown), search/status/machine filters, CSV export, delete/reset and seeded demo records saved in the browser (`localStorage`)
-- **Development** — links to the [source repository](https://github.com/aburaihan01703-cloud/new-imm-iot), documentation, PLC ladder/registers, 15 PLC programs and the plant utility concept demo
+- **Development** — links to the [source repository](https://github.com/aburaihan01703-cloud/Maintenance-Dashboard), documentation, PLC ladder/registers, 15 PLC programs and the plant utility concept demo
 
 ### PLC pulse signal — 15 machines on the `LOT_IMM_ISP` ladder
 
