@@ -8,7 +8,7 @@ Real-time multi-machine IoT dashboard and 15 WPLSoft 2.53 PLC ladder programs fo
 
 ## GitHub Pages portal (static, no server)
 
-**Live site:** <https://aburaihan01703-cloud.github.io/Maintenance-Dashboard/>
+**Live site:** <https://aburaihan01703-cloud.github.io/Maintenance-and-Production-Analytics/>
 
 The [`docs/`](docs/index.html) folder is a self-contained static portal published with GitHub Pages, themed around the teal **Maintenance & Production Analytics** landing page.
 
