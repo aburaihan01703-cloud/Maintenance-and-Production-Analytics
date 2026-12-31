@@ -1,6 +1,6 @@
 'use strict';
 /*
- * IMM Portal — hash routing for the landing page and sub-menus.
+ * Maintenance Dashboard — hash routing for the landing page and sub-menus.
  * Routes: #daily, #checking, #preventive, #development, #dc-imm,
  *         #dc-chiller, #dc-air, #dc-power
  *
@@ -11,7 +11,7 @@
   const landing = document.getElementById('landing');
   const panels = Array.from(document.querySelectorAll('.sub-panel'));
   const panelIds = new Set(panels.map((p) => p.id));
-  const baseTitle = 'IMM Portal — Maintenance & Production Analytics';
+  const baseTitle = 'Maintenance Dashboard';
 
   // ---------- Development access ----------
   // Default password: dev2026  (SHA-256 below; fallback is XOR-masked for old browsers)
@@ -153,7 +153,7 @@
       void landing.offsetWidth;
       landing.hidden = false;
       landing.removeAttribute('aria-hidden');
-      document.title = 'Development Access · IMM Portal';
+      document.title = 'Development Access · Maintenance Dashboard';
       window.scrollTo(0, 0);
       openGate();
       return;
@@ -171,7 +171,7 @@
       target.classList.add('show');
       const heading = target.querySelector('.sub-title');
       const label = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : 'Module';
-      document.title = label + ' · IMM Portal';
+      document.title = label + ' · Maintenance Dashboard';
     } else {
       document.title = baseTitle;
     }

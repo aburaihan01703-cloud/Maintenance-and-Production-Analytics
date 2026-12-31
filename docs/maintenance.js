@@ -1,6 +1,6 @@
 'use strict';
 /*
- * IMM Portal — maintenance workspace
+ * Maintenance Dashboard — maintenance workspace
  * One static page powers Daily Maintenance, Daily Checking and Preventive
  * Maintenance in two views (Data Entry / Status Dashboard). Records are stored
  * in localStorage per browser; demo records are seeded on first use.
@@ -347,7 +347,7 @@
     $('eyebrow').textContent = meta.eyebrow + ' · ' + viewLabel;
     $('pageTitle').textContent = meta.pageBase + ' — ' + viewLabel;
     $('pageDesc').textContent = view === 'status' ? meta.statusDesc : meta.entryDesc;
-    document.title = meta.topTitle + (section ? ' · ' + section : '') + ' · ' + viewLabel + ' · IMM Portal';
+    document.title = meta.topTitle + (section ? ' · ' + section : '') + ' · ' + viewLabel + ' · Maintenance Dashboard';
 
     $('thTarget').textContent = meta.targetHeader;
     $('thTask').textContent = meta.taskHeader;
