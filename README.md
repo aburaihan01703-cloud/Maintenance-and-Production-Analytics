@@ -14,7 +14,7 @@ The [`docs/`](docs/index.html) folder is a self-contained static production-over
 
 - Top-bar KPI cards: machine status, Overall OEE, Availability, Performance, Quality, Running Time and Downtime
 - Production summary, day-wise OEE trend and day-wise production bar charts (bundled Chart.js, no CDN)
-- Machine-wise table for **27 machines** — **12 Ethernet** (`IMM-208T-PC-C1 … IMM-358T-PC-A2`, Modbus TCP `192.168.0.151–162`) + **15 PLC pulse** (`IMM-01 … IMM-15`) — with source/signal column, mold, CT, cavity, shots, pieces, run/stop time, OEE, plus Top-5 OEE ranking (best, worst, stopped)
+- Machine-wise table for **27 machines** — **12 Ethernet** (`ETH-01 → ETH-12`, Modbus TCP, IP addresses to be set later) + **15 PLC pulse** (`IMM-01 … IMM-15`) — with source/signal column, mold, CT, cavity, shots, pieces, run/stop time, OEE, plus Top-5 OEE ranking (best, worst, stopped)
 - Data entry modals for Mold Load/Unload, Breakdown Time and Rejection Entry over all 27 machines — edits persist in the browser (`localStorage`), with **Reset demo data** in the footer
 - Fullscreen slideshow mode, Dhaka (UTC+6) clock and responsive layout
 
@@ -31,7 +31,7 @@ The 15 PLC machines use **1 pulse = 1 completed part** on the 20-channel `LOT_IM
 
 `CH16–CH20` (`X17, X20–X23`) are spare channels on the ladder for future machines. For live data a later RS-485 → gateway/JSON feed can replace the browser simulator; GitHub Pages alone cannot read PLC registers.
 
-It runs entirely in the browser using a 27-machine demo profile (21 running: 9 Ethernet + 12 PLC; 6 stopped: Ethernet C4/C6/C7 and PLC IMM-06/IMM-09/IMM-14), so no PLC or Node server is needed for the hosted demo. For real PLC data run the Node dashboard in [`injection-molding-iot/`](injection-molding-iot/README.md). Pages is served from `main` → `/docs`; edit `docs/` and push to update the site.
+It runs entirely in the browser using a 27-machine demo profile (21 running: 9 Ethernet + 12 PLC; 6 stopped: Ethernet ETH-04/ETH-06/ETH-07 and PLC IMM-06/IMM-09/IMM-14), so no PLC or Node server is needed for the hosted demo. For real PLC data run the Node dashboard in [`injection-molding-iot/`](injection-molding-iot/README.md). Pages is served from `main` → `/docs`; edit `docs/` and push to update the site.
 
 ## 26-IMM plant utility demo
 

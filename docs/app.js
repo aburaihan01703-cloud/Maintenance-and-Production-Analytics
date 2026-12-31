@@ -34,20 +34,20 @@ function num(v, fallback = 0) { const n = Number(v); return Number.isFinite(n) ?
 // stopFrac: share of the production day lost to planned/unplanned stops (running machines)
 // runShare: share of the day a non-running machine has actually produced
 
-// 12 Ethernet machines (Modbus TCP, 192.168.0.151 -> .162)
+// 12 Ethernet machines — ETH-01 -> ETH-12 (Modbus TCP; IP addresses to be set later)
 const ETH_MACHINES = [
-  { id: 'IMM-208T-PC-C1', source: 'eth', ip: '192.168.0.151', mold: 'LED Bulb Housing 9W',      ct: 19.96, cavity: 1, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 14, running: true },
-  { id: 'IMM-208T-PC-C2', source: 'eth', ip: '192.168.0.152', mold: 'Round Batten Holder B22',   ct: 36.40, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 22, running: true },
-  { id: 'IMM-208T-PC-C3', source: 'eth', ip: '192.168.0.153', mold: 'Pendent Holder Body',       ct: 30.35, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 38, running: true },
-  { id: 'IMM-208T-PC-C4', source: 'eth', ip: '192.168.0.154', mold: 'Ceiling Rose Base',         ct: 88.84, cavity: 2, perf: 0.90, stopFrac: 0.45, runShare: 0.45, reject: 6,  running: false },
-  { id: 'IMM-208T-PC-C5', source: 'eth', ip: '192.168.0.155', mold: '2-Gang Switch Frame',       ct: 48.88, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 24, running: true },
-  { id: 'IMM-258T-PC-C6', source: 'eth', ip: '192.168.0.156', mold: 'Distribution Board Door',   ct: 74.67, cavity: 2, perf: 0.89, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
-  { id: 'IMM-258T-PC-C7', source: 'eth', ip: '192.168.0.157', mold: 'Junction Box Lid',          ct: 30.87, cavity: 2, perf: 0.91, stopFrac: 0.48, runShare: 0.48, reject: 10, running: false },
-  { id: 'IMM-258T-PC-C8', source: 'eth', ip: '192.168.0.158', mold: 'Modular Switch Rocker',     ct: 46.18, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
-  { id: 'IMM-258T-PC-C9', source: 'eth', ip: '192.168.0.159', mold: 'Fan Regulator Knob',        ct: 37.21, cavity: 2, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
-  { id: 'IMM-128T-PC-B1', source: 'eth', ip: '192.168.0.160', mold: 'Plug Top Cover',            ct: 31.42, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 80, running: true },
-  { id: 'IMM-358T-PC-A1', source: 'eth', ip: '192.168.0.161', mold: 'MCB Enclosure Cover',       ct: 28.03, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 18, running: true },
-  { id: 'IMM-358T-PC-A2', source: 'eth', ip: '192.168.0.162', mold: 'Cable Gland Nut',           ct: 62.42, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 16, running: true },
+  { id: 'ETH-01', source: 'eth', ip: '', mold: 'LED Bulb Housing 9W',      ct: 19.96, cavity: 1, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 14, running: true },
+  { id: 'ETH-02', source: 'eth', ip: '', mold: 'Round Batten Holder B22',   ct: 36.40, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 22, running: true },
+  { id: 'ETH-03', source: 'eth', ip: '', mold: 'Pendent Holder Body',       ct: 30.35, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 38, running: true },
+  { id: 'ETH-04', source: 'eth', ip: '', mold: 'Ceiling Rose Base',         ct: 88.84, cavity: 2, perf: 0.90, stopFrac: 0.45, runShare: 0.45, reject: 6,  running: false },
+  { id: 'ETH-05', source: 'eth', ip: '', mold: '2-Gang Switch Frame',       ct: 48.88, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 24, running: true },
+  { id: 'ETH-06', source: 'eth', ip: '', mold: 'Distribution Board Door',   ct: 74.67, cavity: 2, perf: 0.89, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
+  { id: 'ETH-07', source: 'eth', ip: '', mold: 'Junction Box Lid',          ct: 30.87, cavity: 2, perf: 0.91, stopFrac: 0.48, runShare: 0.48, reject: 10, running: false },
+  { id: 'ETH-08', source: 'eth', ip: '', mold: 'Modular Switch Rocker',     ct: 46.18, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
+  { id: 'ETH-09', source: 'eth', ip: '', mold: 'Fan Regulator Knob',        ct: 37.21, cavity: 2, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
+  { id: 'ETH-10', source: 'eth', ip: '', mold: 'Plug Top Cover',            ct: 31.42, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 80, running: true },
+  { id: 'ETH-11', source: 'eth', ip: '', mold: 'MCB Enclosure Cover',       ct: 28.03, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 18, running: true },
+  { id: 'ETH-12', source: 'eth', ip: '', mold: 'Cable Gland Nut',           ct: 62.42, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 16, running: true },
 ];
 
 // 15 PLC pulse machines (IMM-01 -> IMM-15): 1 pulse = 1 completed part.
@@ -89,7 +89,7 @@ const PLC_MACHINES = PLC_BASE.map((m, i) => ({
 const MACHINES = [...ETH_MACHINES, ...PLC_MACHINES];
 
 function machineTitle(def) {
-  if (def.source === 'eth') return 'Ethernet Modbus TCP · ' + def.ip;
+  if (def.source === 'eth') return 'Ethernet Modbus TCP · ' + (def.ip || 'IP to be set later');
   return 'PLC ' + def.plc.channel + ' · input ' + def.plc.input + ' · Total ' + def.plc.totalReg + ' · M0 ' + def.plc.m0Reg + ' · M1 ' + def.plc.m1Reg + ' · ARC0 ' + def.plc.arc0Reg + ' · ARC1 ' + def.plc.arc1Reg + ' · 1 pulse = 1 part';
 }
 
@@ -107,8 +107,8 @@ function defaultConfig() {
   });
   c.breakdownRecords['IMM-05'] = { 'Load/Unload': 25 };
   c.breakdownRecords['IMM-13'] = { 'Maintenance': 40 };
-  c.breakdownRecords['IMM-358T-PC-A1'] = { 'Maintenance': 75 };
-  c.breakdownRecords['IMM-208T-PC-C5'] = { 'Load/Unload': 20 };
+  c.breakdownRecords['ETH-11'] = { 'Maintenance': 75 };
+  c.breakdownRecords['ETH-05'] = { 'Load/Unload': 20 };
   return c;
 }
 
@@ -364,7 +364,7 @@ function renderOeeRanking(d) {
 
 function sourceCell(def) {
   if (def.source === 'eth') {
-    return `<td class="src-cell"><span class="src-badge eth">ETH</span><span class="src-sub">${esc(def.ip || '')}</span></td>`;
+    return `<td class="src-cell"><span class="src-badge eth">ETH</span><span class="src-sub">${esc(def.ip || 'IP to set')}</span></td>`;
   }
   return `<td class="src-cell"><span class="src-badge plc">PLC</span><span class="src-sub">${esc(def.plc.channel)} &middot; ${esc(def.plc.input)}</span></td>`;
 }
@@ -518,7 +518,7 @@ function renderMachineList() {
     const running = !!m.running;
     const mold = (cfg.moldNames || {})[m.id] || '';
     const isEth = m.source === 'eth';
-    const sub = (isEth ? m.ip : m.plc.channel + ' · ' + m.plc.input) + (mold ? ' · ' + mold : '');
+    const sub = (isEth ? (m.ip || 'IP to set') : m.plc.channel + ' · ' + m.plc.input) + (mold ? ' · ' + mold : '');
     return `<div class="machine-item" data-machine="${esc(m.id)}" role="button" tabindex="0" title="${esc(machineTitle(m))}">
       <span class="mi-top"><span class="src-badge ${isEth ? 'eth' : 'plc'}">${isEth ? 'ETH' : 'PLC'}</span><span class="mi-name">${esc(m.id)}</span></span>
       <span class="mi-state${running ? '' : ' stop'}"><i></i>${running ? 'RUNNING' : 'STOPPED'}</span>
