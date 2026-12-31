@@ -26,7 +26,7 @@
         </div>
         <div>
           <strong>Injection Molding Machine Overview</strong>
-          <div class="topbar-sub">Real Time Production Monitoring &middot; IMM-01 &rarr; IMM-15</div>
+          <div class="topbar-sub">Real Time Production Monitoring &middot; 12 Ethernet + 15 PLC Pulse (IMM-01 &rarr; IMM-15)</div>
         </div>
       </div>
       <div class="topright">
@@ -140,12 +140,12 @@
       <!-- Row: machine table + ranking -->
       <section class="row row-2">
         <div class="panel" id="machines">
-          <h3>Machine Wise <span>(15 Machines)</span></h3>
+          <h3>Machine Wise <span>(27 Machines)</span></h3>
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Machine Name</th><th>Mold Name</th><th>CT</th><th>Cavity</th>
+                  <th>Machine Name</th><th>Source / Signal</th><th>Mold Name</th><th>CT</th><th>Cavity</th>
                   <th>Total Shot</th><th>Total Pieces</th><th>Run Time</th><th>Stop Time</th><th>OEE</th>
                 </tr>
               </thead>
@@ -191,12 +191,28 @@
               <div class="hint">Set rejection qty per machine.</div>
             </div>
           </div>
+
+          <div class="plc-info">
+            <div class="plc-info-title">
+              <span class="src-badge plc">PLC</span>
+              Pulse counter ladder &mdash; <b>LOT_IMM_ISP</b> (Delta DVP-10SX, 20 channels, 1 pulse = 1 completed part)
+            </div>
+            <div class="plc-info-body">
+              <span><b>15 machines</b> IMM-01 &rarr; IMM-15 &middot; CH01&ndash;CH15</span>
+              <span><b>Inputs</b> X0&ndash;X7, X10&ndash;X16</span>
+              <span><b>Total counters</b> D240&ndash;D268 (32-bit)</span>
+              <span><b>Shift M0 / M1</b> D280&ndash;D308 / D320&ndash;D348</span>
+              <span><b>Archive</b> D400&ndash;D428 / D440&ndash;D468</span>
+              <span><b>Spare channels</b> CH16&ndash;CH20 (X17, X20&ndash;X23)</span>
+              <span><span class="src-badge eth">ETH</span> 12 machines &middot; Modbus TCP 192.168.0.151&ndash;162</span>
+            </div>
+          </div>
         </div>
       </section>
     </div>
 
     <div class="footer">
-      &copy; 2026 IMM-01 &rarr; IMM-15 &middot; Injection Molding IoT Monitoring System
+      &copy; 2026 &middot; 12 Ethernet + 15 PLC Pulse (IMM-01 &rarr; IMM-15) &middot; Injection Molding IoT Monitoring System
       <span class="footer-sep">|</span>
       Static GitHub Pages demo &middot; data simulated in your browser
       <span class="footer-sep">|</span>

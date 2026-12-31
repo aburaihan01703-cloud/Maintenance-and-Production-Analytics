@@ -30,26 +30,68 @@ const setHTML = (id, v) => { const n = el(id); if (n) n.innerHTML = v; };
 function setBar(id, v) { const n = el(id); if (n) n.style.width = Math.max(0, Math.min(100, v)).toFixed(1) + '%'; }
 function num(v, fallback = 0) { const n = Number(v); return Number.isFinite(n) ? n : fallback; }
 
-// ---------- machine master data (IMM-01 -> IMM-15) ----------
+// ---------- machine master data (12 Ethernet + 15 PLC pulse = 27 machines) ----------
 // stopFrac: share of the production day lost to planned/unplanned stops (running machines)
 // runShare: share of the day a non-running machine has actually produced
-const MACHINES = [
-  { id: 'IMM-01', mold: 'Round Batten Holder B22', ct: 24.5, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 36, running: true },
-  { id: 'IMM-02', mold: 'Pendant Holder Body',      ct: 28.0, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 18, running: true },
-  { id: 'IMM-03', mold: 'Ceiling Rose Cover',       ct: 22.0, cavity: 4, perf: 0.91, stopFrac: 0.11, runShare: 0.55, reject: 44, running: true },
-  { id: 'IMM-04', mold: '2-Gang Switch Frame',      ct: 31.5, cavity: 2, perf: 0.96, stopFrac: 0.05, runShare: 0.55, reject: 12, running: true },
-  { id: 'IMM-05', mold: '3-Pin Socket Housing',     ct: 34.0, cavity: 2, perf: 0.90, stopFrac: 0.12, runShare: 0.55, reject: 28, running: true },
-  { id: 'IMM-06', mold: 'LED Bulb Diffuser 9W',     ct: 19.8, cavity: 4, perf: 0.94, stopFrac: 0.30, runShare: 0.45, reject: 15, running: false },
-  { id: 'IMM-07', mold: 'Tube Light End Cap',       ct: 21.0, cavity: 4, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 30, running: true },
-  { id: 'IMM-08', mold: 'MCB Enclosure Cover',      ct: 26.5, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
-  { id: 'IMM-09', mold: 'Distribution Board Door',  ct: 42.0, cavity: 1, perf: 0.90, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
-  { id: 'IMM-10', mold: 'Cable Gland Nut',          ct: 18.5, cavity: 6, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 40, running: true },
-  { id: 'IMM-11', mold: 'Fan Regulator Knob',       ct: 20.5, cavity: 6, perf: 0.92, stopFrac: 0.10, runShare: 0.55, reject: 52, running: true },
-  { id: 'IMM-12', mold: 'Bell Push Button',         ct: 23.0, cavity: 4, perf: 0.94, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
-  { id: 'IMM-13', mold: 'Plug Top Cover',           ct: 27.5, cavity: 2, perf: 0.91, stopFrac: 0.11, runShare: 0.55, reject: 32, running: true },
-  { id: 'IMM-14', mold: 'Junction Box Lid',         ct: 38.0, cavity: 1, perf: 0.89, stopFrac: 0.55, runShare: 0.38, reject: 10, running: false },
-  { id: 'IMM-15', mold: 'Modular Switch Rocker',    ct: 21.5, cavity: 4, perf: 0.96, stopFrac: 0.05, runShare: 0.55, reject: 24, running: true },
+
+// 12 Ethernet machines (Modbus TCP, 192.168.0.151 -> .162)
+const ETH_MACHINES = [
+  { id: 'IMM-208T-PC-C1', source: 'eth', ip: '192.168.0.151', mold: 'LED Bulb Housing 9W',      ct: 19.96, cavity: 1, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 14, running: true },
+  { id: 'IMM-208T-PC-C2', source: 'eth', ip: '192.168.0.152', mold: 'Round Batten Holder B22',   ct: 36.40, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 22, running: true },
+  { id: 'IMM-208T-PC-C3', source: 'eth', ip: '192.168.0.153', mold: 'Pendent Holder Body',       ct: 30.35, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 38, running: true },
+  { id: 'IMM-208T-PC-C4', source: 'eth', ip: '192.168.0.154', mold: 'Ceiling Rose Base',         ct: 88.84, cavity: 2, perf: 0.90, stopFrac: 0.45, runShare: 0.45, reject: 6,  running: false },
+  { id: 'IMM-208T-PC-C5', source: 'eth', ip: '192.168.0.155', mold: '2-Gang Switch Frame',       ct: 48.88, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 24, running: true },
+  { id: 'IMM-258T-PC-C6', source: 'eth', ip: '192.168.0.156', mold: 'Distribution Board Door',   ct: 74.67, cavity: 2, perf: 0.89, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
+  { id: 'IMM-258T-PC-C7', source: 'eth', ip: '192.168.0.157', mold: 'Junction Box Lid',          ct: 30.87, cavity: 2, perf: 0.91, stopFrac: 0.48, runShare: 0.48, reject: 10, running: false },
+  { id: 'IMM-258T-PC-C8', source: 'eth', ip: '192.168.0.158', mold: 'Modular Switch Rocker',     ct: 46.18, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
+  { id: 'IMM-258T-PC-C9', source: 'eth', ip: '192.168.0.159', mold: 'Fan Regulator Knob',        ct: 37.21, cavity: 2, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
+  { id: 'IMM-128T-PC-B1', source: 'eth', ip: '192.168.0.160', mold: 'Plug Top Cover',            ct: 31.42, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 80, running: true },
+  { id: 'IMM-358T-PC-A1', source: 'eth', ip: '192.168.0.161', mold: 'MCB Enclosure Cover',       ct: 28.03, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 18, running: true },
+  { id: 'IMM-358T-PC-A2', source: 'eth', ip: '192.168.0.162', mold: 'Cable Gland Nut',           ct: 62.42, cavity: 2, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 16, running: true },
 ];
+
+// 15 PLC pulse machines (IMM-01 -> IMM-15): 1 pulse = 1 completed part.
+// Wired to the 20-channel LOT_IMM_ISP ladder (Delta DVP-10SX): channels CH01 -> CH15,
+// inputs X0 -> X7, X10 -> X16; total counters D240, D242 ... D268 (32-bit).
+const PLC_INPUTS = ['X0', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7', 'X10', 'X11', 'X12', 'X13', 'X14', 'X15', 'X16'];
+const PLC_BASE = [
+  { mold: 'Round Batten Holder B22', ct: 24.5, cavity: 4, perf: 0.93, stopFrac: 0.08, runShare: 0.55, reject: 36, running: true },
+  { mold: 'Pendant Holder Body',     ct: 28.0, cavity: 2, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 18, running: true },
+  { mold: 'Ceiling Rose Cover',      ct: 22.0, cavity: 4, perf: 0.91, stopFrac: 0.11, runShare: 0.55, reject: 44, running: true },
+  { mold: '2-Gang Switch Frame',     ct: 31.5, cavity: 2, perf: 0.96, stopFrac: 0.05, runShare: 0.55, reject: 12, running: true },
+  { mold: '3-Pin Socket Housing',    ct: 34.0, cavity: 2, perf: 0.90, stopFrac: 0.12, runShare: 0.55, reject: 28, running: true },
+  { mold: 'LED Bulb Diffuser 9W',    ct: 19.8, cavity: 4, perf: 0.94, stopFrac: 0.30, runShare: 0.45, reject: 15, running: false },
+  { mold: 'Tube Light End Cap',      ct: 21.0, cavity: 4, perf: 0.92, stopFrac: 0.09, runShare: 0.55, reject: 30, running: true },
+  { mold: 'MCB Enclosure Cover',     ct: 26.5, cavity: 2, perf: 0.94, stopFrac: 0.07, runShare: 0.55, reject: 20, running: true },
+  { mold: 'Distribution Board Door', ct: 42.0, cavity: 1, perf: 0.90, stopFrac: 0.50, runShare: 0.40, reject: 8,  running: false },
+  { mold: 'Cable Gland Nut',         ct: 18.5, cavity: 6, perf: 0.95, stopFrac: 0.06, runShare: 0.55, reject: 40, running: true },
+  { mold: 'Fan Regulator Knob',      ct: 20.5, cavity: 6, perf: 0.92, stopFrac: 0.10, runShare: 0.55, reject: 52, running: true },
+  { mold: 'Bell Push Button',        ct: 23.0, cavity: 4, perf: 0.94, stopFrac: 0.08, runShare: 0.55, reject: 26, running: true },
+  { mold: 'Plug Top Cover',          ct: 27.5, cavity: 2, perf: 0.91, stopFrac: 0.11, runShare: 0.55, reject: 32, running: true },
+  { mold: 'Junction Box Lid',        ct: 38.0, cavity: 1, perf: 0.89, stopFrac: 0.55, runShare: 0.38, reject: 10, running: false },
+  { mold: 'Modular Switch Rocker',   ct: 21.5, cavity: 4, perf: 0.96, stopFrac: 0.05, runShare: 0.55, reject: 24, running: true },
+];
+const PLC_MACHINES = PLC_BASE.map((m, i) => ({
+  id: 'IMM-' + String(i + 1).padStart(2, '0'),
+  source: 'plc',
+  mold: m.mold, ct: m.ct, cavity: m.cavity, perf: m.perf, stopFrac: m.stopFrac, runShare: m.runShare, reject: m.reject, running: m.running,
+  plc: {
+    channel: 'CH' + String(i + 1).padStart(2, '0'),
+    input: PLC_INPUTS[i],
+    totalReg: 'D' + (240 + 2 * i),
+    m0Reg: 'D' + (280 + 2 * i),
+    m1Reg: 'D' + (320 + 2 * i),
+    arc0Reg: 'D' + (400 + 2 * i),
+    arc1Reg: 'D' + (440 + 2 * i),
+  },
+}));
+
+const MACHINES = [...ETH_MACHINES, ...PLC_MACHINES];
+
+function machineTitle(def) {
+  if (def.source === 'eth') return 'Ethernet Modbus TCP · ' + def.ip;
+  return 'PLC ' + def.plc.channel + ' · input ' + def.plc.input + ' · Total ' + def.plc.totalReg + ' · M0 ' + def.plc.m0Reg + ' · M1 ' + def.plc.m1Reg + ' · ARC0 ' + def.plc.arc0Reg + ' · ARC1 ' + def.plc.arc1Reg + ' · 1 pulse = 1 part';
+}
 
 // ---------- editable configuration (localStorage overlay on defaults) ----------
 const CFG_KEY = 'imm-dashboard-config-v1';
@@ -65,6 +107,8 @@ function defaultConfig() {
   });
   c.breakdownRecords['IMM-05'] = { 'Load/Unload': 25 };
   c.breakdownRecords['IMM-13'] = { 'Maintenance': 40 };
+  c.breakdownRecords['IMM-358T-PC-A1'] = { 'Maintenance': 75 };
+  c.breakdownRecords['IMM-208T-PC-C5'] = { 'Load/Unload': 20 };
   return c;
 }
 
@@ -318,6 +362,13 @@ function renderOeeRanking(d) {
   el('stoppedList').innerHTML = stopped.length ? stopped.map((r, i) => item(r, i, 'worst', 'STOP')).join('') : '<div class="rank-item"><span class="rank-name">NO STOPPED MACHINES</span></div>';
 }
 
+function sourceCell(def) {
+  if (def.source === 'eth') {
+    return `<td class="src-cell"><span class="src-badge eth">ETH</span><span class="src-sub">${esc(def.ip || '')}</span></td>`;
+  }
+  return `<td class="src-cell"><span class="src-badge plc">PLC</span><span class="src-sub">${esc(def.plc.channel)} &middot; ${esc(def.plc.input)}</span></td>`;
+}
+
 function renderMachineWiseTable(d) {
   const bd = d.breakdownRecords || {};
   const moldNames = d.moldNames || {};
@@ -332,6 +383,8 @@ function renderMachineWiseTable(d) {
     const nameColor = running ? 'var(--green)' : 'var(--red)';
     const moldCell = mold ? `<td>${esc(mold)}</td>` : `<td style="color:var(--muted)">--</td>`;
     const rowBg = running ? 'background:rgba(61,220,151,.08)' : 'background:rgba(255,122,138,.06)';
+    const srcCell = sourceCell(def);
+    const nameCell = `<td class="mw-name" style="color:${nameColor}" title="${esc(machineTitle(def))}">${esc(m)}</td>`;
 
     if (info && info.ok) {
       const c = info.computed || {};
@@ -342,11 +395,11 @@ function renderMachineWiseTable(d) {
       const run = c.runMs == null ? '--' : hms(c.runMs);
       const stop = c.stopMs == null ? '--' : hms(c.stopMs);
       const oee = c.oee == null ? '--' : Math.round(c.oee * 100) + '%';
-      return `<tr style="${rowBg}"><td class="mw-name" style="color:${nameColor}">${esc(m)}</td>${moldCell}<td>${ct}</td><td>${cavity}</td><td>${shots}</td><td>${pieces}</td><td>${run}</td><td>${stop}</td><td>${oee}</td></tr>`;
+      return `<tr style="${rowBg}">${nameCell}${srcCell}${moldCell}<td>${ct}</td><td>${cavity}</td><td>${shots}</td><td>${pieces}</td><td>${run}</td><td>${stop}</td><td>${oee}</td></tr>`;
     }
     const rec = bd[m] || {};
     const total = (rec['Load/Unload'] || 0) + (rec['Maintenance'] || 0);
-    return `<tr><td class="mw-name" style="color:${nameColor}">${esc(m)}</td>${moldCell}<td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>${fmtBd(total)}</td><td>--</td></tr>`;
+    return `<tr>${nameCell}${srcCell}${moldCell}<td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>${fmtBd(total)}</td><td>--</td></tr>`;
   }).join('');
   el('machineWiseBody').innerHTML = rows;
 }
@@ -464,10 +517,12 @@ function renderMachineList() {
   grid.innerHTML = MACHINES.map(m => {
     const running = !!m.running;
     const mold = (cfg.moldNames || {})[m.id] || '';
-    return `<div class="machine-item" data-machine="${esc(m.id)}" role="button" tabindex="0">
-      <span class="mi-name">${esc(m.id)}</span>
+    const isEth = m.source === 'eth';
+    const sub = (isEth ? m.ip : m.plc.channel + ' · ' + m.plc.input) + (mold ? ' · ' + mold : '');
+    return `<div class="machine-item" data-machine="${esc(m.id)}" role="button" tabindex="0" title="${esc(machineTitle(m))}">
+      <span class="mi-top"><span class="src-badge ${isEth ? 'eth' : 'plc'}">${isEth ? 'ETH' : 'PLC'}</span><span class="mi-name">${esc(m.id)}</span></span>
       <span class="mi-state${running ? '' : ' stop'}"><i></i>${running ? 'RUNNING' : 'STOPPED'}</span>
-      ${mold ? `<span class="mi-mold">${esc(mold)}</span>` : ''}
+      <span class="mi-mold">${esc(sub)}</span>
     </div>`;
   }).join('');
   grid.querySelectorAll('.machine-item').forEach(item => {
