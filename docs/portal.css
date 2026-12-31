@@ -308,7 +308,6 @@ svg{display:block}
   line-height:1.25;
   word-break:break-word;
 }
-.sub-btn .sicon.dark{background:linear-gradient(160deg,#12363d 0%,#0a252b 100%);border-color:rgba(0,86,92,.4);color:#b9eef0}
 .sub-target{
   display:inline-flex;
   align-items:center;
