@@ -20,7 +20,7 @@ The [`docs/`](docs/index.html) folder is a self-contained static portal publishe
   - Data entry modals for Mold Load/Unload, Breakdown Time and Rejection Entry over all 27 machines — edits persist in the browser (`localStorage`), with **Reset demo data** in the footer
   - Fullscreen slideshow mode, Dhaka (UTC+6) clock, a **Portal** back button and responsive layout
 - **Maintenance workspace** ([`docs/maintenance.html`](docs/maintenance.html)) — Daily Maintenance, Daily Checking (Injection Molding, Chiller Plant, Compressor & Air, Power & Generator) and Preventive Maintenance, each with a data-entry form, recent entries, a status dashboard (KPIs, completion rate, status breakdown), search/status/machine filters, CSV export, delete/reset and seeded demo records saved in the browser (`localStorage`)
-- **Development** — links to the [source repository](https://github.com/aburaihan01703-cloud/Maintenance-Dashboard), documentation, PLC ladder/registers, 15 PLC programs and the plant utility concept demo
+- **Development** — password-protected view (access gate in `docs/portal.js`) linking to the [source repository](https://github.com/aburaihan01703-cloud/Maintenance-Dashboard), documentation, PLC ladder/registers, 15 PLC programs and the plant utility concept demo. Access is remembered until you leave the view; the password itself is not stored in the page.
 
 ### PLC pulse signal — 15 machines on the `LOT_IMM_ISP` ladder
 

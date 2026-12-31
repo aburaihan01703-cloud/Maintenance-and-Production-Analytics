@@ -370,7 +370,174 @@ svg{display:block}
 .site-foot a:hover{text-decoration:underline;text-underline-offset:2px}
 .site-foot .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.45}
 
+/* ---------- Development password gate ---------- */
+body.gate-open{overflow:hidden}
+.gate-overlay{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:20px 16px;
+  background:rgba(4,28,34,.58);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  animation:gateFade .22s ease both;
+}
+.gate-overlay[hidden],.gate-error[hidden]{display:none}
+.gate-box{
+  position:relative;
+  width:min(100%,420px);
+  padding:30px 28px 26px;
+  border-radius:24px;
+  border-top:5px solid var(--teal);
+  background:var(--surface);
+  box-shadow:0 32px 70px -18px rgba(0,28,34,.7),0 8px 20px rgba(0,28,34,.2);
+  text-align:center;
+  animation:gateIn .3s var(--ease) both;
+}
+.gate-box.shake{animation:gateShake .36s ease both}
+.gate-close{
+  position:absolute;
+  top:13px;
+  right:13px;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:none;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:23px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+.gate-close:hover{background:var(--teal-soft);color:var(--teal)}
+.gate-close:focus-visible{outline:3px solid var(--teal-light);outline-offset:1px}
+.gate-icon{
+  width:66px;
+  height:66px;
+  margin:0 auto 14px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(0,86,92,.16);
+  background:linear-gradient(155deg,#fbfdfd 0%,#e0f1f1 100%);
+  color:var(--teal);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 8px 18px rgba(0,86,92,.12);
+}
+.gate-icon svg{width:31px;height:31px}
+.gate-box h2{
+  margin:0;
+  color:var(--teal);
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.2;
+}
+.gate-box > p{
+  margin:8px auto 0;
+  max-width:330px;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.55;
+}
+.gate-box form{margin-top:18px;text-align:left}
+.gate-label{
+  display:block;
+  margin-bottom:6px;
+  color:var(--muted);
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.gate-input-wrap{position:relative}
+.gate-input-wrap input{
+  width:100%;
+  min-height:46px;
+  padding:11px 48px 11px 14px;
+  border:1.5px solid #d5e2e8;
+  border-radius:13px;
+  background:#fbfdfe;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.gate-input-wrap input::placeholder{color:#93a6b5}
+.gate-input-wrap input:focus{
+  border-color:var(--teal-light);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(43,154,160,.15);
+}
+.gate-eye{
+  position:absolute;
+  top:50%;
+  right:6px;
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border:none;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  transform:translateY(-50%);
+  transition:background .18s ease,color .18s ease;
+}
+.gate-eye:hover{background:var(--teal-soft);color:var(--teal)}
+.gate-eye:focus-visible{outline:3px solid var(--teal-light);outline-offset:0}
+.gate-eye svg{width:18px;height:18px}
+.gate-eye .eye-closed{display:none}
+.gate-eye.revealed .eye-open{display:none}
+.gate-eye.revealed .eye-closed{display:block}
+.gate-error{
+  margin:8px 0 0;
+  color:#b42f40;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1.4;
+}
+.gate-actions{display:flex;gap:10px;margin-top:16px}
+.gate-btn{
+  flex:1 1 0;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.2;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease;
+}
+.gate-btn svg{width:15px;height:15px;flex:0 0 15px}
+.gate-btn:focus-visible{outline:3px solid var(--teal-light);outline-offset:2px}
+.gate-btn.ghost{background:#fff;border-color:#d5e2e8;color:var(--muted)}
+.gate-btn.ghost:hover{border-color:var(--teal-light);color:var(--teal);background:var(--teal-faint)}
+.gate-btn.primary{
+  color:#fff;
+  background:linear-gradient(135deg,var(--teal-mid) 0%,var(--teal) 100%);
+  box-shadow:0 8px 18px -8px rgba(0,86,92,.65);
+}
+.gate-btn.primary:hover{transform:translateY(-1px);box-shadow:0 11px 22px -8px rgba(0,86,92,.7)}
+.gate-btn:disabled{opacity:.65;cursor:wait;transform:none}
+
 /* ---------- Animations ---------- */
+@keyframes gateFade{from{opacity:0}to{opacity:1}}
+@keyframes gateIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gateShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes cardIn{0%{opacity:0;transform:translateY(24px) rotate(-1.6deg)}65%{opacity:1;transform:translateY(-3px) rotate(.6deg)}100%{opacity:1;transform:none}}
 @keyframes popIn{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}80%{transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
